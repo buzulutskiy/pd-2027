@@ -1,102 +1,173 @@
-# Единый курс: Продуктовый дизайнер 2027 (9 спринтов · 54 урока + 9 итоговых практик)
+# Единый курс: Продуктовый дизайнер 2027 (4 ступени · 14 спринтов · 100 шагов)
 
-*Строго 1 урок = 1 материал = 1 автономное задание (без привязки к текущей работе). В конце каждого спринта — **🏆 Итог спринта**, объединяющий все 6 уроков в одну взрослую продуктовую историю.*
+*Цель курса — ответить делом на вопрос: «Кто я как продуктовый дизайнер в 2027 году, и чему я научился, чтобы не быть просто рисовальщиком макетов, которого заменит ИИ?»*
 
-## Спринт 1 · Старт: вопросы, роль в ИИ и взгляд лида
-*Мягкий вход: сильные вопросы, трезвый взгляд на ИИ и критерии вайтборда*
+*Строго 1 урок = 1 материал = 1 автономное задание (без привязки к текущей работе). Внутри спринтов темы чередуются, а в конце каждого спринта — **🏆 Итог спринта**, объединяющий все уроки в одну взрослую продуктовую историю. Финал — **🎓 Большой выпускной проект** из 6 этапов.*
+
+## Ступень 1 · База
+*Вопросы, словарь метрик, анти-штамп, 7 шагов и фундамент ИИ*
+
+### Спринт 1 · Старт: вопросы, роль в ИИ, метрики и взгляд лида
+*Сильные вопросы, фильтр делегирования ИИ, словарь метрик с нуля и рамка вайтборда*
 
 - [ ] **1. Хороший и плохой вопрос** `🧭 Продукт · 25 мин · RU` — Книга «Спроси маму» · Глава 1 «Тест для мамы»
 - [ ] **2. Кто такой AI-native дизайнер на самом деле** `🤖 ИИ-стек · 20 мин · EN` — Статья · Кай Вонг «Being an AI-native designer isn't what you think it is» (28 дизайн-лидов) — https://thedesignersfieldguide.substack.com/p/being-an-ai-native-designer-isnt
-- [ ] **3. Вайтборд глазами нанимающего лида** `🎯 Вайтборд / UI · 20 мин · RU` — Статья · Habr «Whiteboard Challenge для дизайнеров: как нанимать быстрее» — https://habr.com/ru/articles/713366/
-- [ ] **4. Исследовательский вопрос ≠ вопрос на интервью** `🧭 Продукт · 20 мин · EN` — Статья · Эрика Холл «Research Questions Are Not Interview Questions» — https://medium.com/mule-design/research-questions-are-not-interview-questions-7f90602eb533
-- [ ] **5. 3 роли контекста для ИИ-агентов** `🤖 ИИ-стек · 20 мин · EN` — Статья · NN/g «The 3 Roles of Context for AI Agents» (окт 2026) — https://www.nngroup.com/articles/3-agent-context-roles/
-- [ ] **6. Конкретика вместо воды и комплиментов** `🧭 Продукт · 25 мин · RU` — Книга «Спроси маму» · Глава 2
+- [ ] **3. Словарь метрик с нуля: AARRR, North Star, дерево и когорты** `📊 Метрики · 30 мин · RU` — Авторская шпаргалка · базовый словарь продуктовых метрик
+- [ ] **4. Вайтборд глазами нанимающего лида** `🎯 Вайтборд / UI · 20 мин · RU` — Статья · Habr «Whiteboard Challenge для дизайнеров: как нанимать быстрее» — https://habr.com/ru/articles/713366/
+- [ ] **5. Исследовательский вопрос ≠ вопрос на интервью** `🧭 Продукт · 20 мин · EN` — Статья · Эрика Холл «Research Questions Are Not Interview Questions» — https://medium.com/mule-design/research-questions-are-not-interview-questions-7f90602eb533
+- [ ] **6. 3 роли контекста для ИИ-агентов** `🤖 ИИ-стек · 20 мин · EN` — Статья · NN/g «The 3 Roles of Context for AI Agents» (окт 2026) — https://www.nngroup.com/articles/3-agent-context-roles/
 - [ ] **🏆 7. Итог спринта 1 · Старт разбора в онлайн-клинике «МедЛиния»** `🏆 Итог спринта · 30 мин · RU` — Синтез-практика · объединяет уроки 1–6 Спринта 1
 
-## Спринт 2 · Наблюдение, контекст и скелет 7 шагов
-*Первые шаги Дашинского, контекстные интервью и работа агента до экранов*
+### Спринт 2 · Наблюдение, первые цифры, анти-штамп и шаги 1–3
+*Дашинский шаги 1–3, вопросы аналитику, Mode Collapse, CLAUDE.md и граница Figma/код*
 
 - [ ] **8. Шаги 1–3 Дашинского: цель, аудитория, боли (Kiosk)** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Гл. 2 (стр. 25–42) + условие Кейса 3.1 (стр. 63)
-- [ ] **9. Гигиена CLAUDE.md и модульные SKILL.md** `🤖 ИИ-стек · 25 мин · EN` — Статья · Эдди Османи «Audit your Agent files» (окт 2026) — https://addyosmani.com/blog/audit-your-agent-files/
-- [ ] **10. Почему люди искажают рассказ (контекстное интервью)** `🧭 Продукт · 25 мин · RU` — Статья · Habr «Почему пользователи врут на интервью» (май 2026) — https://habr.com/ru/companies/ncloudtech/articles/1022916/
-- [ ] **11. Шаги 4–7 Дашинского: идеи, выбор, метрики (Freelancer)** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Гл. 2 (стр. 43–62) + условие Кейса 3.3 (стр. 89)
-- [ ] **12. Layers: работа с агентом ДО рисования экранов** `🤖 ИИ-стек · 30 мин · EN` — Инструмент · Layers (9 бесплатных продуктовых скиллов, авг 2026) — https://layers.jamiemill.com/
-- [ ] **13. 4 уровня понимания пользователя** `🧭 Продукт · 20 мин · EN` — Статья · В. Фридман «Four Levels Of Customer Understanding» (июнь 2026) — https://www.smashingmagazine.com/2026/05/four-levels-customer-understanding/
-- [ ] **🏆 14. Итог спринта 2 · Заказ спецтехники на стройке («СпецПарк»)** `🏆 Итог спринта · 30 мин · RU` — Синтез-практика · объединяет уроки 1–6 Спринта 2
+- [ ] **9. Аналитика данных по-босяцки: зачем цифры дизайнеру** `📊 Метрики · 25 мин · RU` — Статья · Design Spot «Аналитика данных по-босяцки» — https://medium.com/design-spot/%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%BF%D0%BE-%D0%B1%D0%BE%D1%81%D1%8F%D1%86%D0%BA%D0%B8-e1c798ce2d15
+- [ ] **10. Mode Collapse: почему мозг и ИИ выдают один штамп** `💡 Идеи · 20 мин · EN` — Статья · LessWrong «You Are Not Immune To Mode Collapse» — https://www.lesswrong.com/posts/vKtuRbo4e3ffixmee/you-are-not-immune-to-mode-collapse
+- [ ] **11. Конкретика вместо воды и комплиментов** `🧭 Продукт · 25 мин · RU` — Книга «Спроси маму» · Глава 2
+- [ ] **12. Гигиена CLAUDE.md и модульные SKILL.md** `🤖 ИИ-стек · 25 мин · EN` — Статья · Эдди Османи «Audit your Agent files» (окт 2026) — https://addyosmani.com/blog/audit-your-agent-files/
+- [ ] **13. Инструменты команды Vercel: где граница Figma и кода** `⚙️ Код и стек · 20 мин · EN` — Статья · Ханна Херт «Tools the Vercel Product Design Team Actually Uses» — https://www.hannahhearth.com/posts/tools-the-vercel-product-design-team-actually-uses
+- [ ] **🏆 14. Итог спринта 2 · Заказ спецтехники на стройку («СпецПарк»)** `🏆 Итог спринта · 30 мин · RU` — Синтез-практика · объединяет уроки 8–13 Спринта 2
 
-## Спринт 3 · JTBD, сборка процесса и DESIGN.md
-*Сегментация, первый полный прогон, стандарт DESIGN.md и анти-slop*
+### Спринт 3 · Контекст, ментальные модели, HEART и шаги 4–7
+*Контекстное интервью, инверсия, шаги 4–7, метрики HEART, Layers и DevTools*
 
-- [ ] **15. Сегментация и план короткого интервью** `🧭 Продукт · 25 мин · RU` — Книга «Спроси маму» · Глава 3 + Глава 7 «Сегментация»
-- [ ] **16. DESIGN.md: стандарт описания ДС для агентов** `🤖 ИИ-стек · 30 мин · EN` — Инструмент · Google Labs «DESIGN.md» (май 2026) — https://github.com/google-labs-code/design.md
-- [ ] **17. Все 7 шагов целиком по таймеру (Банкомат)** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Кейс 3.5 «Improving the ATM experience» (стр. 118)
-- [ ] **18. Давайте разбираться в JTBD** `🧭 Продукт · 25 мин · RU` — Статья · vc.ru «Давайте разбираться в этом вашем JTBD» (янв 2025) — https://vc.ru/marketing/1654161
-- [ ] **19. Impeccable: анти-slop скилл для чистого UI** `🤖 ИИ-стек · 30 мин · EN` — Инструмент · Impeccable (23 команды дизайна и 27 запретов на клише) — https://impeccable.style/
-- [ ] **20. Тренажёр голоса: 10-минутный старт на диктофон** `🎯 Вайтборд / UI · 20 мин · RU` — Практический тренажёр · привычка думать вслух
-- [ ] **🏆 21. Итог спринта 3 · Контроль SaaS-подписок («ЛицензУчёт»)** `🏆 Итог спринта · 30 мин · RU` — Синтез-практика · объединяет уроки 1–6 Спринта 3
+- [ ] **15. Почему люди искажают рассказ (контекстное интервью)** `🧭 Продукт · 25 мин · RU` — Статья · Habr «Почему пользователи врут на интервью» (май 2026) — https://habr.com/ru/companies/ncloudtech/articles/1022916/
+- [ ] **16. Ментальные модели: первые принципы, инверсия, абстракция** `💡 Идеи · 25 мин · EN` — Статья · Dropbox Design «Mental models for designers» — https://dropbox.design/article/mental-models-for-designers?ref=uxdesignweekly
+- [ ] **17. Шаги 4–7 Дашинского: идеи, выбор, метрики (Freelancer)** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Гл. 2 (стр. 43–62) + условие Кейса 3.3 (стр. 89)
+- [ ] **18. HEART Metrics на практике: Goals → Signals → Metrics** `📊 Метрики · 25 мин · EN` — Статья · Керри Родден (соавтор HEART в Google) «How to Make HEART Metrics Work in Practice» — https://quantuxblog.com/how-to-make-heart-metrics-work-in-practice
+- [ ] **19. Layers: работа с агентом ДО рисования экранов** `🤖 ИИ-стек · 30 мин · EN` — Инструмент · Layers (9 бесплатных продуктовых скиллов, авг 2026) — https://layers.jamiemill.com/
+- [ ] **20. DevTools для дизайнера: Elements и Network в браузере** `⚙️ Код и стек · 25 мин · RU` — Статья · Voximplant (Habr) «DevTools для дизайнера. Быстрый старт» — https://habr.com/ru/companies/Voximplant/articles/961608/
+- [ ] **🏆 21. Итог спринта 3 · Учёт смен и выплат курьерам («ТаймЧек»)** `🏆 Итог спринта · 30 мин · RU` — Синтез-практика · объединяет уроки 15–20 Спринта 3
 
-## Спринт 4 · Неопределённость, плотность UI и Guardrails
-*Роли, первая боевая задача, B2B-плотность и контракты для ДС*
+### Спринт 4 · Сегментация, ловушки NPS, первый прогон и DESIGN.md
+*Финал Базы: 4 уровня понимания, DESIGN.md, анти-NPS, Банкомат по таймеру и голос*
 
-- [ ] **22. Personas и JTBD: разные этажи одного здания** `🧭 Продукт · 20 мин · RU` — Статья · Павел Шерер «Personas и JTBD» (июнь 2026) — https://sherer.pro/blog/personas-i-jtbd-raznye-etazhi-odnogo-zdaniya/
-- [ ] **23. Задача 1 (лёгкая): Приложение для тренера йоги** `🎯 Вайтборд / UI · 30 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 148
-- [ ] **24. Guardrails для дизайн-системы при работе с агентами** `🤖 ИИ-стек · 30 мин · EN` — Статья · Evil Martians «AI makes design system guardrails mandatory» (окт 2026) — https://evilmartians.com/chronicles/ai-makes-design-system-guardrails-mandatory-this-framework-delivers-them
-- [ ] **25. Вопрошание: как сжигать неопределённость с нуля** `🧭 Продукт · 25 мин · RU` — Статья · А. Шапиро «Вопрошание. Вопросы, направляющие проектирование» — https://ashapiro.ru/writing/tpost/om8sv0iy91-voproshanie-voprosi-napravlyayuschie-pro
-- [ ] **26. UI Density: плотность сложных B2B-экранов** `🎯 Вайтборд / UI · 25 мин · EN` — Статья · Мэтью Стрём «UI Density» (классика B2B-крафта) — https://matthewstrom.com/writing/ui-density/
-- [ ] **27. Сценарий юзабилити-теста без ошибок** `🧭 Продукт · 25 мин · RU` — Статья · СКБ Контур «Как составить сценарий юзабилити-тестирования» — https://habr.com/ru/companies/skbkontur/articles/843938/
-- [ ] **🏆 28. Итог спринта 4 · Реестр рейсов и штрафы («ГрузКонтроль»)** `🏆 Итог спринта · 30 мин · RU` — Синтез-практика · объединяет уроки 1–6 Спринта 4
+- [ ] **22. 4 уровня понимания пользователя** `🧭 Продукт · 20 мин · EN` — Статья · В. Фридман «Four Levels Of Customer Understanding» (июнь 2026) — https://www.smashingmagazine.com/2026/05/four-levels-customer-understanding/
+- [ ] **23. DESIGN.md: стандарт описания ДС для агентов** `🤖 ИИ-стек · 30 мин · EN` — Инструмент · Google Labs «DESIGN.md» (май 2026) — https://github.com/google-labs-code/design.md
+- [ ] **24. Ловушки метрик: почему NPS и «красивые» графики врут** `📊 Метрики · 20 мин · RU` — Статья · Hardclient «Почему я не фанат NPS» — https://hardclient.com/nps-pitfalls
+- [ ] **25. Все 7 шагов целиком по таймеру (Банкомат)** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Кейс 3.5 «Improving the ATM experience» (стр. 118)
+- [ ] **26. Сегментация и план короткого интервью** `🧭 Продукт · 25 мин · RU` — Книга «Спроси маму» · Глава 3 + Глава 7 «Сегментация»
+- [ ] **27. Тренажёр голоса: 10-минутный старт на диктофон** `🎯 Вайтборд / UI · 20 мин · RU` — Практический тренажёр · привычка думать вслух
+- [ ] **🏆 28. Итог спринта 4 · Контроль SaaS-подписок («ЛицензУчёт») — финал Ступени 1** `🏆 Итог спринта · 30 мин · RU` — Синтез-практика · объединяет уроки 22–27 Спринта 4
 
-## Спринт 5 · Старт без ТЗ, Figma MCP и контейнеры UI
-*Первые 40 часов, сценарии без кнопок, дерево модалок и Mobbin MCP*
+## Ступень 2 · Расширение
+*Глубокие идеи, ручной UI-крафт, анимации, метрики поведения и код*
 
-- [ ] **29. Первые 40 часов в проекте без ТЗ** `🧭 Продукт · 25 мин · RU` — Статья · Елена Плинер «Первые 40 часов UX/UI-дизайна» (март 2026) — https://habr.com/ru/articles/958586/
-- [ ] **30. Figma MCP и Figma Agent: связка с библиотекой** `🤖 ИИ-стек · 25 мин · EN` — Статья · «How to make Claude Code follow your design system in Figma» (май 2026) — https://uxdesign.cc/how-to-make-claude-code-follow-your-design-system-in-figma-559618cffaa9
-- [ ] **31. Задача 2 (лёгкая+): План тренировок (две роли)** `🎯 Вайтборд / UI · 30 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 148
-- [ ] **32. Пользовательские сценарии без кнопок и экранов** `🧭 Продукт · 20 мин · RU` — Статья · Илья Бирман «Как составлять пользовательские сценарии» (авг 2026) — https://bureau.ru/soviet/20260825/
-- [ ] **33. Modal vs Separate Page: дерево UI-решений** `🎯 Вайтборд / UI · 25 мин · EN` — Статья · В. Фридман (Smashing Magazine, апр 2026) — https://www.smashingmagazine.com/2026/03/modal-separate-page-ux-decision-tree/
-- [ ] **34. Mobbin MCP: 600 000+ реальных экранов для агента** `🤖 ИИ-стек · 25 мин · EN` — Инструмент · Mobbin MCP (июнь 2026) — https://mobbin.com/mcp
-- [ ] **🏆 35. Итог спринта 5 · Выездной ремонт без ТЗ («РемСервис»)** `🏆 Итог спринта · 30 мин · RU` — Синтез-практика · объединяет уроки 1–6 Спринта 5
+### Спринт 5 · JTBD, ручная полировка UI, референсы и бенчмарк
+*Старт Расширения: JTBD, оптика UI руками, выход из Dribbble, Impeccable и Task Success Rate*
 
-## Спринт 6 · Write-first, ИА и визуальные правки кода
-*Логика текстом до Figma, Agentation, Notate и комбинации состояний*
+- [ ] **29. Давайте разбираться в JTBD** `🧭 Продукт · 25 мин · RU` — Статья · vc.ru «Давайте разбираться в этом вашем JTBD» (янв 2025) — https://vc.ru/marketing/1654161
+- [ ] **30. Details that make interfaces feel better: ручная полировка UI** `🎯 UI-крафт · 30 мин · EN` — Статья · Якуб Крехель «Details that make interfaces feel better» — https://jakub.kr/writing/details-that-make-interfaces-feel-better
+- [ ] **31. Культура референсов: выход из пузыря Dribbble и Mobbin** `💡 Идеи · 20 мин · EN` — Статья · Readymag «Is reference culture changing how designers think?» — https://blog.readymag.com/is-reference-culture-changing-how-designers-think/
+- [ ] **32. Impeccable: анти-slop скилл для чистого UI** `🤖 ИИ-стек · 30 мин · EN` — Инструмент · Impeccable (23 команды дизайна и 27 запретов на клише) — https://impeccable.style/
+- [ ] **33. Task Success Rate и UX-бенчмаркинг интерфейсов** `📊 Метрики · 25 мин · RU` — Статья · Selectel (Habr) «UX-бенчмаркинг и Task Success Rate» — https://habr.com/ru/companies/selectel/articles/892244/
+- [ ] **34. Задача 1 (лёгкая): Приложение для тренера йоги** `🎯 Вайтборд / UI · 30 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 148
+- [ ] **🏆 35. Итог спринта 5 · Личный кабинет автосервиса («АвтоБокс»)** `🏆 Итог спринта · 35 мин · RU` — Синтез-практика · объединяет уроки 29–34 Спринта 5
 
-- [ ] **36. Write-first design: логика текстом до Figma** `🧭 Продукт · 25 мин · EN` — Статья · Карл Кох (DuckDuckGo) «Write-first design» (июнь 2026) — https://karlkoch.me/writing/write-first-design
-- [ ] **37. Agentation: точечные правки поверх React-прототипа** `🤖 ИИ-стек · 25 мин · EN` — Инструмент · Agentation (фев 2026) — https://agentation.dev/
-- [ ] **38. Задача 3 (средняя): Календарь Valentina** `🎯 Вайтборд / UI · 30 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 145–146
-- [ ] **39. Информационная архитектура на реальных данных** `🧭 Продукт · 25 мин · RU` — Статья · Павел Шерер «Информационная архитектура: практические советы» (нояб 2026) — https://sherer.pro/blog/informacionnaya-arxitektura-prakticheskie-sovety/
-- [ ] **40. Notate: ловим баги hover и анимаций на Mac** `🤖 ИИ-стек · 25 мин · EN` — Инструмент · Notate (бесплатное Mac-приложение, авг 2026) — https://usenotate.app/
-- [ ] **41. Комбинации состояний компонентов в коде** `🎯 Вайтборд / UI · 25 мин · EN` — Статья · Натан Кёртис «The Sorry State of States» (янв 2025) — https://medium.com/@nathanacurtis/the-sorry-state-of-states-89dd4668737e
-- [ ] **🏆 42. Итог спринта 6 · Согласование счетов до 16:00 («ЗакупПро»)** `🏆 Итог спринта · 35 мин · RU` — Синтез-практика · объединяет уроки 1–6 Спринта 6
+### Спринт 6 · 2 глубоких решения, плотность B2B и Container Queries
+*Personas и JTBD, Fewer Ideas, плотный B2B UI, CSS без брейкпоинтов и Вопрошание*
 
-## Спринт 7 · Узкие места, Pencil и аудит UI-кода
-*Теория ограничений, Explore vs Exploit, зрелая ДС и Storybook Audit*
+- [ ] **36. Personas и JTBD: разные этажи одного здания** `🧭 Продукт · 20 мин · RU` — Статья · Павел Шерер «Personas и JTBD» (июнь 2026) — https://sherer.pro/blog/personas-i-jtbd-raznye-etazhi-odnogo-zdaniya/
+- [ ] **37. Fewer Ideas: почему 2 глубоких решения сильнее 50 стикеров** `💡 Идеи · 25 мин · EN` — Статья · Smashing Magazine «Fewer Ideas: An Unconventional Approach To Creativity» — https://www.smashingmagazine.com/2025/05/fewer-ideas-unconventional-approach-creativity/
+- [ ] **38. UI Density: плотность сложных B2B-экранов** `🎯 UI-крафт · 25 мин · EN` — Статья · Мэтью Стрём «UI Density» (классика B2B-крафта) — https://matthewstrom.com/writing/ui-density/
+- [ ] **39. UI без брейкпоинтов: CSS Container Queries на практике** `⚙️ Код и стек · 25 мин · EN` — Статья · Frontend Masters «Building a UI Without Breakpoints» — https://frontendmasters.com/blog/building-a-ui-without-breakpoints/?utm_source=heydesigner.com
+- [ ] **40. Вопрошание: как сжигать неопределённость с нуля** `🧭 Продукт · 25 мин · RU` — Статья · А. Шапиро «Вопрошание. Вопросы, направляющие проектирование» — https://ashapiro.ru/writing/tpost/om8sv0iy91-voproshanie-voprosi-napravlyayuschie-pro
+- [ ] **41. Задача 2 (лёгкая+): План тренировок (две роли)** `🎯 Вайтборд / UI · 30 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 148
+- [ ] **🏆 42. Итог спринта 6 · Логистический реестр рейсов и штрафов («ГрузКонтроль»)** `🏆 Итог спринта · 35 мин · RU` — Синтез-практика · объединяет уроки 36–41 Спринта 6
 
-- [ ] **43. Поиск узкого места пути (Теория ограничений)** `🧭 Продукт · 25 мин · RU` — Статья · И. Макаренко (Альфа / Habr) «Почему вредно сразу начинать рисовать макеты» — https://habr.com/ru/companies/alfa/articles/1028446/
-- [ ] **44. Pencil: визуальный холст внутри агентной IDE** `🤖 ИИ-стек · 30 мин · EN` — Инструмент · Pencil (фев 2026) — https://www.pencil.dev/
-- [ ] **45. Задача 4 (средняя+): Платформа броней ресторана** `🎯 Вайтборд / UI · 30 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 142
-- [ ] **46. Explore vs Exploit: два режима Discovery** `🧭 Продукт · 20 мин · EN` — Статья · Энт Мёрфи «Exploring vs Exploiting» (июнь 2026) — https://www.antmurphy.me/newsletter/exploring-vs-exploiting-the-two-modes-of-product-discovery
-- [ ] **47. Выход с «плато однообразия» зрелой ДС** `🎯 Вайтборд / UI · 20 мин · EN` — Статья · Есения Перес-Крус «Beyond the Plateau of Sameness» (нояб 2025) — https://yeseniaperezcruz.substack.com/p/beyond-the-plateau-of-sameness
-- [ ] **48. Storybook Workbench: агентный аудит UI-кода** `🤖 ИИ-стек · 30 мин · EN` — Статья + Скилл · Evil Martians «Storybook Workbench» (июль 2026) — https://evilmartians.com/chronicles/storybook-workbench-audit-vibe-coded-uis-and-find-hidden-bugs-in-hours
-- [ ] **🏆 49. Итог спринта 7 · Пик в 7:30 утра («СменаРядом»)** `🏆 Итог спринта · 35 мин · RU` — Синтез-практика · объединяет уроки 1–6 Спринта 7
+### Спринт 7 · Старт без ТЗ, физика пружин, OKLCH и Figma MCP
+*Первые 40 часов, ловушка ИИ-идей, Fluid UI, OKLCH-цвета, юзабилити-тест и Figma MCP*
 
-## Спринт 8 · Цифры (PURE), дашборд и нативный AI UX
-*Оцифровка удобства, бизнес-метрики, AI без чата, доверие и защита решений*
+- [ ] **43. Первые 40 часов в проекте без ТЗ** `🧭 Продукт · 25 мин · RU` — Статья · Елена Плинер «Первые 40 часов UX/UI-дизайна» (март 2026) — https://habr.com/ru/articles/958586/
+- [ ] **44. Ловушка брейншторма с ИИ: эффект 94% одинаковых идей** `💡 Идеи · 20 мин · EN` — Исследование · Wharton / Nature «ChatGPT decreases idea diversity in brainstorming» — https://mackinstitute.wharton.upenn.edu/2025/new-in-nature-chatgpt-decreases-idea-diversity-in-brainstorming/
+- [ ] **45. 10 Principles for Fluid UI: физика пружин и прерываемость** `🎯 UI-крафт · 30 мин · EN` — Статья · Карл Кох «10 Principles for Fluid UI» — https://karlkoch.me/writing/10-principles-for-fluid-ui
+- [ ] **46. OKLCH в коде: параметрическая система цвета для 2 тем** `⚙️ Код и стек · 25 мин · EN` — Разбор · Lovable «A color system that disappears (OKLCH)» — https://x.com/msllrs/status/2067186699701002607
+- [ ] **47. Сценарий юзабилити-теста без ошибок** `🧭 Продукт · 25 мин · RU` — Статья · СКБ Контур «Как составить сценарий юзабилити-тестирования» — https://habr.com/ru/companies/skbkontur/articles/843938/
+- [ ] **48. Figma MCP и Figma Agent: связка с библиотекой** `🤖 ИИ-стек · 25 мин · EN` — Статья · «How to make Claude Code follow your design system in Figma» (май 2026) — https://uxdesign.cc/how-to-make-claude-code-follow-your-design-system-in-figma-559618cffaa9
+- [ ] **🏆 49. Итог спринта 7 · Выездной ремонт техники без ТЗ («РемСервис»)** `🏆 Итог спринта · 35 мин · RU` — Синтез-практика · объединяет уроки 43–48 Спринта 7
 
-- [ ] **50. Метрика PURE Score: оцифровка удобства без тестов** `🧭 Продукт · 25 мин · RU` — Статья · Павел Шечков (Habr) «Метрика Pure Score» (март 2026) — https://habr.com/ru/articles/763984/
-- [ ] **51. 8 нативных B2B AI-паттернов без чат-бокса** `🤖 ИИ-стек · 25 мин · RU` — Статья · Евгения Шамрай «Как проектировать UI-паттерны для AI-функций» (янв 2026) — https://dsgners.ru/evgeniashamray/25395
-- [ ] **52. Задача 5 (сложная): Рабочий дашборд терапевта** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 139
-- [ ] **53. Связка UX-метрик с целями бизнеса** `🧭 Продукт · 25 мин · EN` — Статья · NN/g «Aligning UX Metrics with Organizational Goals» (нояб 2025) — https://www.nngroup.com/articles/ux-metrics-goals/
-- [ ] **54. Агентный UX: предпросмотр плана, доверие и откат** `🤖 ИИ-стек · 30 мин · EN` — Статья · В. Йокко (Smashing Magazine) «Designing For Agentic AI» (март 2026) — https://www.smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns
-- [ ] **55. Спокойная аргументация решений без исследований** `🧭 Продукт · 25 мин · RU` — Статья · Selectel (Habr) «Как аргументировать дизайн-решение без исследований и конфликтов» — https://habr.com/ru/companies/selectel/articles/886650/
-- [ ] **🏆 56. Итог спринта 8 · Антифрод и пачка платежей («КазнаЧек»)** `🏆 Итог спринта · 35 мин · RU` — Синтез-практика · объединяет уроки 1–6 Спринта 8
+### Спринт 8 · Сценарии, дивергенция с ИИ, 60 fps и Retention
+*Сценарии без кнопок, 4 техники с ИИ, дерево модалок, Retention, Every Frame Perfect и Mobbin MCP*
 
-## Спринт 9 · Финал: прогоны 35 мин и продакшен-стек 2027
-*Три полных прогона вслух, Research-in-the-Loop, Model Designer и прототип*
+- [ ] **50. Пользовательские сценарии без кнопок и экранов** `🧭 Продукт · 20 мин · RU` — Статья · Илья Бирман «Как составлять пользовательские сценарии» (авг 2026) — https://bureau.ru/soviet/20260825/
+- [ ] **51. Designing With AI: 4 техники дивергенции в паре с ИИ** `💡 Идеи · 25 мин · EN` — Статья · Smashing Magazine «Designing With AI, Not Around It» — https://www.smashingmagazine.com/2025/08/designing-with-ai-practical-techniques-product-design/
+- [ ] **52. Modal vs Separate Page: дерево UI-решений** `🎯 UI-крафт · 25 мин · EN` — Статья · В. Фридман (Smashing Magazine, апр 2026) — https://www.smashingmagazine.com/2026/03/modal-separate-page-ux-decision-tree/
+- [ ] **53. Tactics for Retention: как интерфейс влияет на возврат** `📊 Метрики · 25 мин · EN` — Статья · Харшдип Пандья «Tactics for Retention» — https://hvpandya.com/retention
+- [ ] **54. Every Frame Perfect: разбор 60 fps и анимаций по кадрам** `🎯 UI-крафт · 25 мин · EN` — Статья · Никита Прокопов (Tonsky) «Every Frame Perfect» — https://tonsky.me/blog/every-frame-perfect/
+- [ ] **55. Mobbin MCP: 600 000+ реальных экранов для агента** `🤖 ИИ-стек · 25 мин · EN` — Инструмент · Mobbin MCP (июнь 2026) — https://mobbin.com/mcp
+- [ ] **🏆 56. Итог спринта 8 · Возврат после пропуска и гладкий финал урока («РитмКурс»)** `🏆 Итог спринта · 35 мин · RU` — Синтез-практика · объединяет уроки 50–55 Спринта 8
 
-- [ ] **57. Полный прогон 1 (35 мин): Каталог Spotify для Mac** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 147
-- [ ] **58. Research-in-the-Loop: исследования на скорости ИИ** `🤖 ИИ-стек · 25 мин · EN` — Статья · NN/g «Research-In-The-Loop» (дек 2026) — https://www.nngroup.com/articles/research-in-the-loop/
-- [ ] **59. Полный прогон 2 (35 мин): Воронка Enterprise Gmail** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 147–148
-- [ ] **60. The Rise of the Model Designer: проектируем evals** `🤖 ИИ-стек · 25 мин · EN` — Статья · Бэррон Вебстер (Figma) «The Rise of the Model Designer» (янв 2026) — https://www.aidesignfieldguide.com/articles/barron-webster
-- [ ] **61. Полный прогон 3 (35 мин): Редизайн LinkedIn или Airbnb** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 139 (LinkedIn) или стр. 148 (Airbnb)
-- [ ] **62. Mirror mode + сборка итогового живого прототипа** `🤖 ИИ-стек · 45 мин · EN` — Статья · Мэтт Стрём-Аун «Mirror mode» (дек 2026) — https://mattstromawn.com/writing/mirror-mode/
-- [ ] **🏆 63. Итог спринта 9 · Финальный стек 2027 («МетрикаПул»)** `🏆 Итог спринта · 35 мин · RU` — Синтез-практика · объединяет уроки 1–6 Спринта 9
+### Спринт 9 · Write-first, ИА, контракты с кодом и визуальные правки
+*Финал Расширения: логика текстом, Component Contracts, ИА на данных, Agentation и Notate*
+
+- [ ] **57. Write-first design: логика текстом до Figma** `🧭 Продукт · 25 мин · EN` — Статья · Карл Кох (DuckDuckGo) «Write-first design» (июнь 2026) — https://karlkoch.me/writing/write-first-design
+- [ ] **58. Component Contracts & Schemas: один язык с фронтендером** `⚙️ Код и стек · 25 мин · EN` — Статья · Натан Кёртис «Component Contracts and Schemas» — https://nathanacurtis.substack.com/p/component-contracts-and-schemas
+- [ ] **59. Задача 3 (средняя): Календарь Valentina** `🎯 Вайтборд / UI · 30 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 145–146
+- [ ] **60. Agentation: точечные правки поверх React-прототипа** `🤖 ИИ-стек · 25 мин · EN` — Инструмент · Agentation (фев 2026) — https://agentation.dev/
+- [ ] **61. Информационная архитектура на реальных данных** `🧭 Продукт · 25 мин · RU` — Статья · Павел Шерер «Информационная архитектура: практические советы» (нояб 2026) — https://sherer.pro/blog/informacionnaya-arxitektura-prakticheskie-sovety/
+- [ ] **62. Notate: ловим баги hover и анимаций на Mac** `🤖 ИИ-стек · 25 мин · EN` — Инструмент · Notate (бесплатное Mac-приложение, авг 2026) — https://usenotate.app/
+- [ ] **🏆 63. Итог спринта 9 · Согласование счетов до 16:00 («ЗакупПро»)** `🏆 Итог спринта · 35 мин · RU` — Синтез-практика · объединяет уроки 57–62 Спринта 9
+
+## Ступень 3 · Мастерство 2027
+*Зрелые системы, API и Supabase, нативный AI UX, A/B, evals и 3 прогона*
+
+### Спринт 10 · Узкие места, состояния в коде, свой вкус и REST API
+*Старт Мастерства: Теория ограничений, состояния, Guardrails, REST API/.env и Agents with Taste*
+
+- [ ] **64. Поиск узкого места пути (Теория ограничений)** `🧭 Продукт · 25 мин · RU` — Статья · И. Макаренко (Альфа / Habr) «Почему вредно сразу начинать рисовать макеты» — https://habr.com/ru/companies/alfa/articles/1028446/
+- [ ] **65. Комбинации состояний компонентов в коде** `🎯 UI-крафт · 25 мин · EN` — Статья · Натан Кёртис «The Sorry State of States» (янв 2025) — https://medium.com/@nathanacurtis/the-sorry-state-of-states-89dd4668737e
+- [ ] **66. Guardrails для дизайн-системы при работе с агентами** `🤖 ИИ-стек · 30 мин · EN` — Статья · Evil Martians «AI makes design system guardrails mandatory» (окт 2026) — https://evilmartians.com/chronicles/ai-makes-design-system-guardrails-mandatory-this-framework-delivers-them
+- [ ] **67. Живые данные вместо моков: REST API, JSON, ошибки и .env** `⚙️ Код и стек · 35 мин · RU` — Авторский практикум · работа с реальным API в прототипе
+- [ ] **68. Agents with Taste: упаковать свой вкус в skill + доводка руками** `🎯 UI-крафт · 30 мин · EN` — Статья · Эмиль Ковальски «Agents with Taste» — https://emilkowal.ski/ui/agents-with-taste
+- [ ] **69. Explore vs Exploit: два режима Discovery** `🧭 Продукт · 20 мин · EN` — Статья · Энт Мёрфи «Exploring vs Exploiting» (июнь 2026) — https://www.antmurphy.me/newsletter/exploring-vs-exploiting-the-two-modes-of-product-discovery
+- [ ] **70. Задача 4 (средняя+): Платформа броней ресторана** `🎯 Вайтборд / UI · 30 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 142
+- [ ] **🏆 71. Итог спринта 10 · Утренний пик и сбойное API («СменаРядом»)** `🏆 Итог спринта · 40 мин · RU` — Синтез-практика · объединяет уроки 64–70 Спринта 10
+
+### Спринт 11 · PURE Score, Pencil, Git/PR, бизнес-метрики и аудит
+*PURE Score, Pencil в IDE, выход с плато ДС, Git/PR, цели бизнеса NN/g и Storybook Workbench*
+
+- [ ] **72. Метрика PURE Score: оцифровка удобства без тестов** `📊 Метрики · 25 мин · RU` — Статья · Павел Шечков (Habr) «Метрика Pure Score» (март 2026) — https://habr.com/ru/articles/763984/
+- [ ] **73. Pencil: визуальный холст внутри агентной IDE** `🤖 ИИ-стек · 30 мин · EN` — Инструмент · Pencil (фев 2026) — https://www.pencil.dev/
+- [ ] **74. Выход с «плато однообразия» зрелой ДС** `🎯 UI-крафт · 20 мин · EN` — Статья · Есения Перес-Крус «Beyond the Plateau of Sameness» (нояб 2025) — https://yeseniaperezcruz.substack.com/p/beyond-the-plateau-of-sameness
+- [ ] **75. Git, ветки, Pull Request и Preview-деплой для дизайнера** `⚙️ Код и стек · 30 мин · EN` — Гайд · командный цикл Git, PR и автодеплой прототипов — https://www.vibecodingacademy.ai/blog/vercel-ai-sdk-complete-workflow-for-building-ai-apps-in-2025
+- [ ] **76. Связка UX-метрик с целями бизнеса** `📊 Метрики · 25 мин · EN` — Статья · NN/g «Aligning UX Metrics with Organizational Goals» (нояб 2025) — https://www.nngroup.com/articles/ux-metrics-goals/
+- [ ] **77. Storybook Workbench: агентный аудит UI-кода** `🤖 ИИ-стек · 30 мин · EN` — Статья + Скилл · Evil Martians «Storybook Workbench» (июль 2026) — https://evilmartians.com/chronicles/storybook-workbench-audit-vibe-coded-uis-and-find-hidden-bugs-in-hours
+- [ ] **78. Задача 5 (сложная): Рабочий дашборд терапевта** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 139
+- [ ] **🏆 79. Итог спринта 11 · Кабинет врача-координатора («КлиникПульт»)** `🏆 Итог спринта · 40 мин · RU` — Синтез-практика · объединяет уроки 72–78 Спринта 11
+
+### Спринт 12 · B2C-эмоции, нативный AI UX, A/B-тесты и Supabase БД
+*Трезвый B2C, 8 AI-паттернов без чата, A/B-тесты, агентный UX, своя БД Supabase и демо-ролики*
+
+- [ ] **80. Трезвый вход в B2C: где нужна тишина, а где 1 эмоциональный пик** `🎯 UI-крафт · 25 мин · RU` — Доклад · Булат Хазимуратов «Почему вам не нужен эмоциональный дизайн» (UX/UI Conf 2026) — https://www.youtube.com/watch?v=xniSYu2kRJk
+- [ ] **81. 8 нативных B2B AI-паттернов без чат-бокса** `🤖 ИИ-стек · 25 мин · RU` — Статья · Евгения Шамрай «Как проектировать UI-паттерны для AI-функций» (янв 2026) — https://dsgners.ru/evgeniashamray/25395
+- [ ] **82. A/B-тестирование для дизайнера: гипотеза, выборка и риск** `📊 Метрики · 30 мин · RU` — Статья · Habr «Большой гайд по A/B-тестированию» — https://habr.com/ru/company/boodet_online/blog/498688/
+- [ ] **83. Агентный UX: предпросмотр плана, доверие и откат** `🤖 ИИ-стек · 30 мин · EN` — Статья · В. Йокко (Smashing Magazine) «Designing For Agentic AI» (март 2026) — https://www.smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns
+- [ ] **84. База данных и авторизация за вечер: Supabase, CRUD и RLS** `⚙️ Код и стек · 40 мин · RU` — Авторский практикум · настоящая БД и вход в живом прототипе
+- [ ] **85. Спокойная аргументация решений без исследований** `🧭 Продукт · 25 мин · RU` — Статья · Selectel (Habr) «Как аргументировать дизайн-решение без исследований и конфликтов» — https://habr.com/ru/companies/selectel/articles/886650/
+- [ ] **86. Launch Weeks: как собирать сильные демо-ролики и подачу фич** `🎯 UI-крафт · 30 мин · EN` — Статья · Evil Martians «3 smart ways to highlight features for landing pages or launch weeks» — https://evilmartians.com/chronicles/three-smart-ways-to-highlight-features-for-landing-pages-or-launch-weeks
+- [ ] **🏆 87. Итог спринта 12 · Пакетные платежи, данные и запуск («КазнаЧек 2.0»)** `🏆 Итог спринта · 45 мин · RU` — Синтез-практика · объединяет уроки 80–86 Спринта 12
+
+### Спринт 13 · Боевая готовность: 3 прогона, Evals и Mirror mode
+*3 полных прогона по 35 минут, Research-in-the-Loop, Model Designer (evals) и Mirror mode*
+
+- [ ] **88. Полный прогон 1 (35 мин): Каталог Spotify для Mac** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 147
+- [ ] **89. Research-in-the-Loop: исследования на скорости ИИ** `🤖 ИИ-стек · 25 мин · EN` — Статья · NN/g «Research-In-The-Loop» (дек 2026) — https://www.nngroup.com/articles/research-in-the-loop/
+- [ ] **90. Полный прогон 2 (35 мин): Воронка Enterprise Gmail** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 147–148
+- [ ] **91. The Rise of the Model Designer: проектируем evals** `🤖 ИИ-стек · 25 мин · EN` — Статья · Бэррон Вебстер (Figma) «The Rise of the Model Designer» (янв 2026) — https://www.aidesignfieldguide.com/articles/barron-webster
+- [ ] **92. Полный прогон 3 (35 мин): Редизайн LinkedIn или Airbnb** `🎯 Вайтборд / UI · 35 мин · EN` — Книга Дашинского (PDF) · Глава 5, стр. 139 (LinkedIn) или стр. 148 (Airbnb)
+- [ ] **93. Mirror mode + сборка итогового живого прототипа** `🤖 ИИ-стек · 45 мин · EN` — Статья · Мэтт Стрём-Аун «Mirror mode» (дек 2026) — https://mattstromawn.com/writing/mirror-mode/
+- [ ] **🏆 94. Итог спринта 13 · Генеральная репетиция стека 2027 («МетрикаПул»)** `🏆 Итог спринта · 45 мин · RU` — Синтез-практика · объединяет уроки 88–93 Спринта 13
+
+## Ступень 4 · 🎓 Выпускной проект
+*Сквозной B2B+B2C продукт от Discovery до БД, демо-ролика и манифеста 2027*
+
+### Спринт 14 · 🎓 Большой выпускной проект «Продуктовый дизайнер 2027»
+*Сквозной B2B+B2C продукт «ПульсСтудии»: 6 этапов от Discovery до живой БД, демо-ролика и манифеста 2027*
+
+- [ ] **🎓 95. Этап 1 · Discovery, JTBD и дерево метрик (до экранов)** `🎓 Выпускной · 50 мин · RU` — Выпускной проект «ПульсСтудии» · шаг 1 из 6
+- [ ] **🎓 96. Этап 2 · Анти-штамп идеи и Write-first архитектура** `🎓 Выпускной · 55 мин · RU` — Выпускной проект «ПульсСтудии» · шаг 2 из 6
+- [ ] **🎓 97. Этап 3 · UI-крафт руками, DESIGN.md, OKLCH и контракты** `🎓 Выпускной · 60 мин · RU` — Выпускной проект «ПульсСтудии» · шаг 3 из 6
+- [ ] **🎓 98. Этап 4 · Нативный AI UX, агентный откат и evals** `🎓 Выпускной · 50 мин · RU` — Выпускной проект «ПульсСтудии» · шаг 4 из 6
+- [ ] **🎓 99. Этап 5 · Живой кодовый прототип с Supabase, анимацией 60fps и PR** `🎓 Выпускной · 60 мин · RU` — Выпускной проект «ПульсСтудии» · шаг 5 из 6
+- [ ] **🎓 100. Этап 6 · Демо-ролик, защита кейса и манифест «Кто я как дизайнер 2027»** `🎓 Выпускной · 55 мин · RU` — Выпускной проект «ПульсСтудии» · шаг 6 из 6
