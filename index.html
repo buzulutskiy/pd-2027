@@ -1,0 +1,3179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Курс 2027">
+<meta name="theme-color" content="#ffffff">
+<title>Продуктовый дизайнер 2027 · Курс и Воркбук</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --sidebar-bg: #f7f7f5;
+    --surface: #ffffff;
+    --surface-soft: #f5f5f2;
+    --border: #e7e6e1;
+    --border-strong: #d0cec7;
+    --ink: #1a1b1e;
+    --ink-soft: #4a4e57;
+    --ink-dim: #7b808c;
+    --accent: #1a1b1e;
+    --t-product: #2563eb;
+    --t-product-bg: #eff5ff;
+    --t-wb: #0d9488;
+    --t-wb-bg: #edfcf9;
+    --t-ai: #7c3aed;
+    --t-ai-bg: #f5f0ff;
+    --green: #16a34a;
+    --green-bg: #eefbf2;
+  }
+  [data-theme="dark"] {
+    --bg: #111318;
+    --sidebar-bg: #161920;
+    --surface: #181b23;
+    --surface-soft: #1e222c;
+    --border: #272c38;
+    --border-strong: #394052;
+    --ink: #f1f3f7;
+    --ink-soft: #bfc5d3;
+    --ink-dim: #848c9e;
+    --accent: #f1f3f7;
+    --t-product: #60a5fa;
+    --t-product-bg: rgba(96, 165, 250, 0.14);
+    --t-wb: #2dd4bf;
+    --t-wb-bg: rgba(45, 212, 191, 0.13);
+    --t-ai: #a78bfa;
+    --t-ai-bg: rgba(167, 139, 250, 0.15);
+    --green: #4ade80;
+    --green-bg: rgba(74, 222, 128, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* APP SHELL (PRACTICUM-STYLE 2-PANE) */
+  .app {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* LEFT SIDEBAR: COURSE TREE */
+  .sidebar {
+    width: 320px;
+    flex: 0 0 320px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    transition: margin-left 0.2s ease;
+  }
+  .sidebar.collapsed {
+    margin-left: -320px;
+  }
+
+  .sb-head {
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sb-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sb-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .sb-title {
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .sb-sub {
+    font-size: 11.5px;
+    color: var(--ink-dim);
+  }
+
+  .sb-prog-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .sb-prog-track {
+    height: 5px;
+    border-radius: 99px;
+    background: var(--border);
+    overflow: hidden;
+    margin-bottom: 11px;
+  }
+  .sb-prog-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--green);
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+
+  .sb-filters {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .f-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .f-pill:hover { border-color: var(--ink-soft); color: var(--ink); }
+  .f-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .sb-tree {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 10px 28px;
+  }
+
+  .sprint-group {
+    margin-bottom: 6px;
+  }
+  .sprint-toggle {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 8px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    color: var(--ink);
+  }
+  .sprint-toggle:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .sprint-toggle-left {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+  .sprint-chev {
+    font-size: 10px;
+    color: var(--ink-dim);
+    width: 12px;
+    flex-shrink: 0;
+  }
+  .sprint-name {
+    font-size: 12.2px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .sprint-stat {
+    font-size: 11px;
+    font-weight: 750;
+    color: var(--ink-dim);
+    flex-shrink: 0;
+  }
+  .sprint-stat.all-done { color: var(--green); }
+
+  .sprint-items {
+    display: none;
+    padding: 2px 0 4px 10px;
+  }
+  .sprint-group.open .sprint-items {
+    display: block;
+  }
+
+  .les-row {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    color: var(--ink-soft);
+    transition: all 0.12s ease;
+  }
+  .les-row:hover {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+    color: var(--ink);
+  }
+  .les-row.active {
+    background: var(--surface);
+    border-color: var(--border-strong);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .les-row.dimmed { opacity: 0.28; }
+
+  .les-status {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 900;
+    margin-top: 2px;
+    flex-shrink: 0;
+    color: transparent;
+  }
+  .les-row.done .les-status {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  [data-theme="dark"] .les-row.done .les-status { color: #0c1f12; }
+  .les-row.has-note:not(.done) .les-status {
+    border-color: var(--t-product);
+    background: var(--t-product-bg);
+  }
+
+  .les-row-body { min-width: 0; flex: 1; }
+  .les-row-title {
+    font-size: 12.6px;
+    font-weight: 600;
+    line-height: 1.32;
+    color: inherit;
+  }
+  .les-row.active .les-row-title { font-weight: 750; }
+  .les-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 10.8px;
+    color: var(--ink-dim);
+  }
+  .tdot {
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    display: inline-block;
+  }
+  .tdot.product { background: var(--t-product); }
+  .tdot.whiteboard { background: var(--t-wb); }
+  .tdot.ai { background: var(--t-ai); }
+
+  /* RIGHT MAIN AREA (CLEAN SINGLE-COLUMN LESSON VIEW) */
+  .main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 54px;
+    padding: 0 24px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tb-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .crumb {
+    font-size: 12.8px;
+    color: var(--ink-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .crumb strong { color: var(--ink-soft); font-weight: 700; }
+  .tb-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.8px;
+    font-weight: 650;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: all 0.12s ease;
+  }
+  .btn:hover { border-color: var(--ink); }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn.ghost { background: transparent; border-color: transparent; color: var(--ink-soft); }
+  .btn.ghost:hover { background: var(--surface-soft); color: var(--ink); border-color: transparent; }
+  .btn.subtle { background: var(--surface-soft); border-color: var(--border); color: var(--ink); }
+  .btn.subtle:hover { border-color: var(--border-strong); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 750; padding: 9px 16px; font-size: 13.5px; }
+  .btn.primary:hover { opacity: 0.9; }
+  .btn.success { background: var(--green); color: #fff; border-color: var(--green); font-weight: 750; padding: 9px 16px; font-size: 13.5px; }
+  [data-theme="dark"] .btn.success { color: #0a1f10; }
+
+  /* LESSON CONTENT COLUMN */
+  .lesson-wrap {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 34px 28px 80px;
+  }
+
+  .lesson-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .track-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 750;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .track-badge.product { background: var(--t-product-bg); color: var(--t-product); }
+  .track-badge.whiteboard { background: var(--t-wb-bg); color: var(--t-wb); }
+  .track-badge.ai { background: var(--t-ai-bg); color: var(--t-ai); }
+  .meta-quiet {
+    font-size: 12.5px;
+    color: var(--ink-dim);
+  }
+
+  .lesson-title {
+    margin: 0 0 26px;
+    font-size: 27px;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    color: var(--ink);
+  }
+
+  /* CLEAN SEQUENTIAL SECTIONS */
+  .step-section {
+    margin-bottom: 30px;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .step-label {
+    font-size: 12px;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 99px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 850;
+  }
+
+  .card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .source-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .source-how {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.62;
+  }
+  .source-how code, .task-text code, .reveal-body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+  .source-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  /* INLINE COMPACT TIMER */
+  .mini-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 4px 8px 4px 11px;
+    border-radius: 999px;
+  }
+  .timer-clock {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px;
+    font-weight: 800;
+    min-width: 44px;
+  }
+  .timer-clock.done-ring { color: var(--green); }
+  .t-chip {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 11.8px;
+    font-weight: 750;
+    padding: 3px 7px;
+    border-radius: 99px;
+    cursor: pointer;
+  }
+  .t-chip:hover { background: var(--border); color: var(--ink); }
+  .t-chip.go { background: var(--ink); color: var(--bg); }
+
+  /* PRACTICE CARD + WORKBOOK FIELDS RIGHT INSIDE */
+  .practice-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .task-text {
+    font-size: 14.8px;
+    line-height: 1.62;
+    color: var(--ink);
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .task-text p { margin: 0 0 8px; }
+  .task-text p:last-child { margin-bottom: 0; }
+  .task-text ol, .task-text ul { margin: 6px 0 6px 20px; padding: 0; }
+  .task-text li { margin-bottom: 5px; }
+
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block;
+    font-size: 13.6px;
+    font-weight: 750;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .field .hint {
+    font-size: 12.3px;
+    color: var(--ink-dim);
+    margin-bottom: 6px;
+  }
+  .field textarea {
+    width: 100%;
+    min-height: 104px;
+    resize: vertical;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14.2px;
+    line-height: 1.55;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+  .save-line {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    font-size: 11.8px;
+    color: var(--green);
+    font-weight: 650;
+  }
+
+  /* SELF-CHECK + CHECKLIST */
+  .reveal-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px dashed var(--border-strong);
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 650;
+    padding: 11px 14px;
+    border-radius: 11px;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .reveal-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .reveal-body {
+    display: none;
+    padding: 14px 16px;
+    margin: -4px 0 14px;
+    border-radius: 11px;
+    background: var(--green-bg);
+    border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+    font-size: 14px;
+    line-height: 1.58;
+  }
+  .reveal-body.open { display: block; }
+  .reveal-body ul { margin: 0 0 0 18px; padding: 0; }
+  .reveal-body li { margin-bottom: 5px; }
+
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13.8px;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .chk-item input {
+    margin-top: 4px;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--green);
+  }
+
+  /* PRACTICUM-STYLE LESSON FOOTER */
+  .lesson-footer {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .lf-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lf-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* MODALS */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(10, 12, 18, 0.52);
+    backdrop-filter: blur(5px); z-index: 120;
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; max-width: 740px; width: 100%;
+    max-height: 85vh; display: flex; flex-direction: column;
+    overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  }
+  .modal-head {
+    padding: 15px 20px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .modal-body { padding: 18px 22px; overflow-y: auto; font-size: 14px; line-height: 1.62; }
+  .modal-body h4 { margin: 14px 0 6px; font-size: 14.5px; font-weight: 800; }
+  .modal-body h4:first-child { margin-top: 0; }
+  .modal-body p { margin: 0 0 9px; color: var(--ink-soft); }
+  .modal-body ul { margin: 0 0 10px 18px; padding: 0; color: var(--ink-soft); }
+  .modal-body li { margin-bottom: 5px; }
+
+  .journal-entry {
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 15px; margin-bottom: 12px; background: var(--surface-soft);
+  }
+  .journal-entry h4 { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+  .journal-qa { margin-bottom: 8px; font-size: 13.3px; }
+  .journal-qa b { display: block; color: var(--ink-dim); font-size: 11.8px; margin-bottom: 2px; }
+  .journal-qa div { white-space: pre-wrap; color: var(--ink); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 22px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--bg);
+    padding: 10px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .sb-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 12, 18, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 75;
+  }
+  .sb-backdrop.open { display: block; }
+  .sb-close-mob {
+    display: none;
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-soft);
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    place-items: center;
+  }
+
+  .sync-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border-radius: 11px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    font-size: 12.6px;
+    color: var(--ink-soft);
+  }
+  .sync-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  @media (max-width: 920px) {
+    .app { display: block; width: 100%; }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 80;
+      margin-left: 0 !important;
+      transform: translateX(-105%);
+      transition: transform 0.22s ease;
+      box-shadow: 6px 0 28px rgba(0,0,0,0.22);
+    }
+    .sidebar.mobile-open {
+      transform: translateX(0);
+    }
+    .sb-close-mob { display: grid; }
+    .main { width: 100%; max-width: 100vw; }
+    .lesson-wrap { padding: 18px 14px 72px; max-width: 100%; }
+    .lesson-title { font-size: 21px; margin-bottom: 18px; }
+    .topbar { padding: 0 10px; gap: 6px; }
+    .tb-left { gap: 6px; flex: 1; min-width: 0; }
+    .tb-right { gap: 3px; }
+    .tb-right .btn { padding: 6px 7px; font-size: 12px; }
+    .hide-sm { display: none; }
+    .show-sm { display: inline !important; }
+    .field textarea { font-size: 16px; min-height: 110px; }
+    .lesson-footer { flex-direction: column; align-items: stretch; }
+    .lf-left, .lf-right { width: 100%; justify-content: space-between; }
+    .lf-right .btn.primary, .lf-right .btn.success { flex: 1; justify-content: center; }
+    .card, .practice-card { padding: 15px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sb-backdrop" id="sbBackdrop"></div>
+<div class="app">
+
+  <!-- LEFT SIDEBAR: COURSE TREE -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <div class="sb-brand">
+        <div class="sb-logo">27</div>
+        <div>
+          <div class="sb-title">Продуктовый дизайнер 2027</div>
+          <div class="sb-sub">1 курс · 9 спринтов · 54 урока</div>
+        </div>
+        <button class="sb-close-mob" id="btnCloseMobSb" aria-label="Закрыть меню">✕</button>
+      </div>
+      <div class="sb-prog-row">
+        <span>Прогресс курса</span>
+        <span id="progText">0 / 54</span>
+      </div>
+      <div class="sb-prog-track"><div class="sb-prog-fill" id="progFill"></div></div>
+      <div class="sb-filters" aria-label="Подсветка тем">
+        <button class="f-pill active" data-filter="all">Все</button>
+        <button class="f-pill" data-filter="product">🧭 Продукт</button>
+        <button class="f-pill" data-filter="whiteboard">🎯 Вайтборд</button>
+        <button class="f-pill" data-filter="ai">🤖 ИИ</button>
+      </div>
+    </div>
+
+    <nav class="sb-tree" id="sidebarTree" aria-label="Программа курса"></nav>
+  </aside>
+
+  <!-- RIGHT MAIN WORKSPACE -->
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="btn ghost" id="btnToggleSb" title="Скрыть / показать оглавление">☰</button>
+        <div class="crumb" id="topCrumb">Спринт 1 · Урок 1 из 54</div>
+      </div>
+      <div class="tb-right">
+        <button class="btn ghost" id="btnGuide" title="О курсе"><span class="hide-sm">О курсе</span><span class="show-sm" style="display:none;">?</span></button>
+        <button class="btn ghost" id="btnJournal" title="Весь воркбук">📓<span class="hide-sm"> Воркбук</span></button>
+        <button class="btn ghost hide-sm" id="btnExport" title="Экспорт .md">⬇ .md</button>
+        <button class="btn ghost" id="btnTheme" title="Сменить тему">🌙</button>
+      </div>
+    </header>
+
+    <main class="lesson-wrap" id="lessonWrap">
+      <div class="lesson-meta">
+        <span class="track-badge product" id="lesTrack">🧭 Продуктовое мышление</span>
+        <span class="meta-quiet" id="lesMeta">Урок 1 из 54 · ~25 мин · RU</span>
+      </div>
+
+      <h1 class="lesson-title" id="lesTitle">Загрузка…</h1>
+
+      <!-- STEP 1: MATERIAL -->
+      <section class="step-section">
+        <div class="step-header">
+          <span class="step-label"><span class="step-num">1</span> Изучи материал</span>
+        </div>
+        <div class="card">
+          <div class="source-name" id="lesSource"></div>
+          <p class="source-how" id="lesHow"></p>
+          <div class="source-actions" id="lesActions">
+            <a class="btn subtle" id="lesLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">↗ Открыть материал</a>
+            <button class="btn subtle" id="btnTranslate" style="display:none;">🌐 Выжимка на русском</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: PRACTICE + WORKBOOK -->
+      <section class="step-section">
+        <div class="step-header">
+          <span class="step-label"><span class="step-num">2</span> Выполни практику</span>
+          <div class="mini-timer">
+            <span class="timer-clock" id="timerDisplay">15:00</span>
+            <button class="t-chip go" id="timerToggle">Старт</button>
+            <button class="t-chip" id="timerReset">Сброс</button>
+          </div>
+        </div>
+        <div class="practice-card">
+          <div class="task-text" id="lesTask"></div>
+          <div id="wbFields"></div>
+          <div class="save-line" id="saveInd">Автосохранение включено</div>
+        </div>
+      </section>
+
+      <!-- STEP 3: SELF-CHECK -->
+      <section class="step-section">
+        <div class="step-header">
+          <span class="step-label"><span class="step-num">3</span> Проверь себя</span>
+        </div>
+        <button class="reveal-btn" id="revealBtn">▸ Показать ориентир / пример разбора (открой после того, как напишешь сам)</button>
+        <div class="reveal-body" id="revealContent"></div>
+        <div class="checklist" id="auditList"></div>
+      </section>
+
+      <!-- LESSON FOOTER -->
+      <footer class="lesson-footer">
+        <div class="lf-left">
+          <button class="btn subtle" id="btnCopyReview">📋 Отдать на разбор</button>
+          <button class="btn subtle" id="btnCopyExtra">✨ Доп. мини-задание</button>
+        </div>
+        <div class="lf-right">
+          <button class="btn ghost" id="btnPrev">← Назад</button>
+          <button class="btn primary" id="btnCompleteNext">✓ Завершить и дальше →</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+</div>
+
+<!-- MODAL: ABOUT COURSE -->
+<div class="modal-bg" id="guideModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🧭 Как устроен этот курс (54 урока · 9 спринтов)</h3>
+      <button class="btn subtle" data-close="guideModal">Закрыть</button>
+    </div>
+    <div class="modal-body">
+      <h4>1. Один урок = один материал = одно короткое задание</h4>
+      <p>Здесь нет перегруженных уроков с тремя ссылками сразу. Каждый шаг занимает спокойные 20–30 минут: прочитал один материал (или открыл один инструмент) → сразу закрепил руками → пошёл дальше.</p>
+
+      <h4>2. Умное чередование вместо скуки (Interleaving)</h4>
+      <p>Внутри каждого спринта из 6 уроков форматы специально чередуются: <strong>🧭 Продуктовое мышление</strong> ↔ <strong>🤖 ИИ-инструменты 2027</strong> ↔ <strong>🎯 Вайтборд и сложный UI</strong>. Пока одна тема спокойно «откладывается» в памяти, ты переключаешься на другой тип задачи.</p>
+
+      <h4>3. Свободный темп без дедлайнов</h4>
+      <p>Никаких давящих дат — открываешь следующий урок тогда, когда есть время и ресурс. Кнопка <code>☰</code> сверху слева скрывает оглавление для чистого режима фокуса.</p>
+
+      <h4>4. Работа со мной как с ментором</h4>
+      <ul>
+        <li><strong>🌐 Выжимка на русском:</strong> для любой английской статьи копирует готовый запрос в чат.</li>
+        <li><strong>📋 Отдать на разбор:</strong> копирует твой ответ из воркбука для спокойной обратной связи.</li>
+        <li><strong>✨ Доп. мини-задание:</strong> если тема зашла — попроси ещё одну свежую задачку на 15 минут.</li>
+      </ul>
+
+      <h4>5. Резервная копия</h4>
+      <p>Записи сохраняются автоматически в браузере. Периодически нажимай <strong>«⬇ .md»</strong> вверху, чтобы скачать копию всего воркбука.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ALL WORKBOOK -->
+<div class="modal-bg" id="journalModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📓 Весь мой воркбук</h3>
+      <div style="display:flex;gap:8px;">
+        <button class="btn subtle" id="btnExportFromModal">⬇ Скачать .md</button>
+        <button class="btn subtle" data-close="journalModal">Закрыть</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="sync-bar">
+        <span><strong>Перенос между Mac и телефоном:</strong> скопируй код в Избранное Telegram и вставь на другом устройстве.</span>
+        <div class="sync-btns">
+          <button class="btn subtle" id="btnCopySync">📤 Скопировать код</button>
+          <button class="btn subtle" id="btnImportSync">📥 Загрузить код</button>
+        </div>
+      </div>
+      <div id="journalBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Готово!</div>
+
+<script>
+const COURSE = {
+  "sprints": [
+    {
+      "num": 1,
+      "title": "Спринт 1 · Старт: вопросы, роль в ИИ и взгляд лида",
+      "sub": "Мягкий вход: сильные вопросы, трезвый взгляд на ИИ и критерии вайтборда"
+    },
+    {
+      "num": 2,
+      "title": "Спринт 2 · Наблюдение, контекст и скелет 7 шагов",
+      "sub": "Первые шаги Дашинского, контекстные интервью и работа агента до экранов"
+    },
+    {
+      "num": 3,
+      "title": "Спринт 3 · JTBD, сборка процесса и DESIGN.md",
+      "sub": "Сегментация, первый полный прогон, стандарт DESIGN.md и анти-slop"
+    },
+    {
+      "num": 4,
+      "title": "Спринт 4 · Неопределённость, плотность UI и Guardrails",
+      "sub": "Роли, первая боевая задача, B2B-плотность и контракты для ДС"
+    },
+    {
+      "num": 5,
+      "title": "Спринт 5 · Старт без ТЗ, Figma MCP и контейнеры UI",
+      "sub": "Первые 40 часов, сценарии без кнопок, дерево модалок и Mobbin MCP"
+    },
+    {
+      "num": 6,
+      "title": "Спринт 6 · Write-first, ИА и визуальные правки кода",
+      "sub": "Логика текстом до Figma, Agentation, Notate и комбинации состояний"
+    },
+    {
+      "num": 7,
+      "title": "Спринт 7 · Узкие места, Pencil и аудит UI-кода",
+      "sub": "Теория ограничений, Explore vs Exploit, зрелая ДС и Storybook Audit"
+    },
+    {
+      "num": 8,
+      "title": "Спринт 8 · Цифры (PURE), дашборд и нативный AI UX",
+      "sub": "Оцифровка удобства, бизнес-метрики, AI без чата, доверие и защита решений"
+    },
+    {
+      "num": 9,
+      "title": "Спринт 9 · Финал: прогоны 35 мин и продакшен-стек 2027",
+      "sub": "Три полных прогона вслух, Research-in-the-Loop, Model Designer и прототип"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "p01",
+      "mod": "p1",
+      "title": "Хороший и плохой вопрос",
+      "source": "Книга «Спроси маму» · Глава 1 «Тест для мамы»",
+      "url": "",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Прочитай только Главу 1 (~12 мин), особенно таблицу «Хороший вопрос / плохой вопрос». Запомни 3 критерия: спрашивай про жизнь собеседника, про конкретный прошлый опыт, а не про будущее и свою идею.",
+      "task": "<p>Перепиши <strong>4 типовых слабых вопроса</strong> в сильные вопросы о прошлых фактах:</p><ol><li>«Вам было бы удобно, если мы добавим умный поиск?»</li><li>«Вы бы пользовались этим разделом каждую неделю?»</li><li>«Какую функцию вы бы хотели видеть в новом кабинете?»</li><li>«Вашей команде понравится такая утренняя сводка?»</li></ol>",
+      "check": "<ul><li><strong>1:</strong> «Как вы в последний раз искали нужную информацию — покажите шаг за шагом?»</li><li><strong>2:</strong> «Как часто на прошлой неделе возникала эта задача и чем вы её закрывали?»</li><li><strong>3:</strong> «Какая задача в продукте в последний раз отняла больше всего нервов?»</li><li><strong>4:</strong> «Как сейчас начинается рабочее утро команды — откуда вы узнаёте, что требует внимания?»</li></ul>",
+      "fields": [
+        {
+          "key": "q1",
+          "label": "Твои 4 переписанных сильных вопроса",
+          "hint": "Уходи от гипотетики «было бы удобно» к прошлой неделе."
+        }
+      ],
+      "audit": [
+        "Прочитал Главу 1 «Спроси маму»",
+        "Переписал все 4 вопроса в вопросы о фактах"
+      ],
+      "num": 1,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 1,
+      "sprint": 1
+    },
+    {
+      "id": "a01",
+      "mod": "a1",
+      "title": "Кто такой AI-native дизайнер на самом деле",
+      "source": "Статья · Кай Вонг «Being an AI-native designer isn't what you think it is» (28 дизайн-лидов)",
+      "url": "https://thedesignersfieldguide.substack.com/p/being-an-ai-native-designer-isnt",
+      "lang": "EN",
+      "duration": 20,
+      "timer": 10,
+      "how": "Трезвый срез рынка: ценят не знание 50 генераторов, а критическое мышление, разбор туманных задач и умение делегировать ИИ только то, что можешь внятно поставить и проверить.",
+      "task": "<p>Прогони <strong>4 свои регулярные задачи</strong> через фильтр из 3 вопросов статьи (ясна ли задача? понятен ли хороший результат? замечу ли ошибку?) и раздели на «отдавать ИИ» и «оставлять себе».</p>",
+      "check": "<ul><li><strong>Главный риск:</strong> делегировать ИИ то, в чём у тебя нет критериев проверки.</li></ul>",
+      "fields": [
+        {
+          "key": "f4",
+          "label": "4 рабочие задачи через фильтр делегирования + моя граница",
+          "hint": "Что точно остаётся за сеньором?"
+        }
+      ],
+      "audit": [
+        "Прочитал опрос 28 дизайн-лидов",
+        "Разделил 4 задачи по фильтру проверяемости"
+      ],
+      "num": 1,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 2,
+      "sprint": 1
+    },
+    {
+      "id": "w01",
+      "mod": "w1",
+      "title": "Вайтборд глазами нанимающего лида",
+      "source": "Статья · Habr «Whiteboard Challenge для дизайнеров: как нанимать быстрее»",
+      "url": "https://habr.com/ru/articles/713366/",
+      "lang": "RU",
+      "duration": 20,
+      "timer": 10,
+      "how": "Спокойный взгляд с другой стороны стола: что интервьюеры реально оценивают за 45–60 минут (рамка, вопросы, диалог, компромиссы), а на что можно не тратить нервы.",
+      "task": "<p>После чтения выпиши <strong>3 сигнала, которые нанимающий реально ищет на вайтборде</strong>, и <strong>2 ловушки</strong>, на которых обычно теряют время.</p>",
+      "check": "<ul><li><strong>Главное:</strong> вайтборд — это проверка партнёрства и системного мышления, а не конкурс красивого рисования на скорость.</li></ul>",
+      "fields": [
+        {
+          "key": "sig",
+          "label": "3 главных сигнала для лида + 2 ловушки, которых избегаю",
+          "hint": "Своими словами, как короткая памятка."
+        }
+      ],
+      "audit": [
+        "Понял критерии оценки глазами лида",
+        "Снизил лишнее напряжение перед форматом"
+      ],
+      "num": 1,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 3,
+      "sprint": 1
+    },
+    {
+      "id": "p02",
+      "mod": "p1",
+      "title": "Исследовательский вопрос ≠ вопрос на интервью",
+      "source": "Статья · Эрика Холл «Research Questions Are Not Interview Questions»",
+      "url": "https://medium.com/mule-design/research-questions-are-not-interview-questions-7f90602eb533",
+      "lang": "EN",
+      "duration": 20,
+      "timer": 10,
+      "how": "Короткая классическая статья о том, почему вопрос команды («Почему люди бросают корзину?») нельзя задавать пользователю в лоб — его нужно перевести в разговор о конкретном случае.",
+      "task": "<p>Придумай <strong>3 исследовательских вопроса</strong> команды про любой массовый сервис (например, доставка продуктов) и рядом с каждым напиши вопрос, который реально задашь респонденту на интервью.</p>",
+      "check": "<ul><li><strong>Команда хочет знать:</strong> «Почему бросают корзину?» → <strong>На интервью:</strong> «Вспомните последний раз, когда вы собрали заказ, но не оплатили. Что происходило в тот момент?»</li></ul>",
+      "fields": [
+        {
+          "key": "pairs",
+          "label": "3 пары: «Вопрос команды → Вопрос на интервью»",
+          "hint": "Никаких прямых вопросов «почему вы не делаете Х?»."
+        }
+      ],
+      "audit": [
+        "Понял разницу между вопросом исследования и вопросом вслух",
+        "Составил 3 чистые пары"
+      ],
+      "num": 2,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 4,
+      "sprint": 1
+    },
+    {
+      "id": "a02",
+      "mod": "a1",
+      "title": "3 роли контекста для ИИ-агентов",
+      "source": "Статья · NN/g «The 3 Roles of Context for AI Agents» (окт 2026)",
+      "url": "https://www.nngroup.com/articles/3-agent-context-roles/",
+      "lang": "EN",
+      "duration": 20,
+      "timer": 15,
+      "how": "Исследование опытных пользователей Claude: как разделение глобального, локального и фонового контекста позволяет обходиться короткими запросами вместо простыней промптов.",
+      "task": "<p>Для 1 своего проекта распиши 3 коротких блока (по 3–4 строчки): что идёт в <strong>глобальный контекст</strong>, что — в <strong>локальный</strong> под конкретный экран, и что — в <strong>фоновый</strong> справочник.</p>",
+      "check": "<ul><li><strong>Эффект:</strong> агент перестаёт «забывать» базовые правила и тонуть в лишних деталях других экранов.</li></ul>",
+      "fields": [
+        {
+          "key": "c3",
+          "label": "Глобальный / Локальный / Фоновый контекст для 1 проекта",
+          "hint": "Чёткое разделение слоёв."
+        }
+      ],
+      "audit": [
+        "Освоил модель 3 ролей контекста",
+        "Разложил свой проект по слоям"
+      ],
+      "num": 2,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 5,
+      "sprint": 1
+    },
+    {
+      "id": "p03",
+      "mod": "p1",
+      "title": "Конкретика вместо воды и комплиментов",
+      "source": "Книга «Спроси маму» · Глава 2",
+      "url": "",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Прочитай Главу 2 (~12 мин): «Уклонение от комплиментов» и «Переход от болтовни к конкретике». Как только слышишь «обычно / все хотят / неудобно» — спокойно проси один последний живой пример.",
+      "task": "<p>Напиши по <strong>2 спокойных уточняющих вопроса</strong> к трём размытым фразам:</p><ol><li>«У нас всё слишком сложно, сделай проще».</li><li>«Нам нужен ИИ-помощник, все сейчас так делают».</li><li>«Клиенты постоянно просят настраиваемые дашборды».</li></ol>",
+      "check": "<ul><li><strong>1:</strong> «Вспомните последний случай, когда застряли — что именно делали и как выкрутились?»</li><li><strong>2:</strong> «Какую конкретную повторяющуюся рутину хотим снять и где сейчас чаще ошибаются?»</li><li><strong>3:</strong> «Какое решение клиент принимает по этим цифрам и как собирает их сегодня?»</li></ul>",
+      "fields": [
+        {
+          "key": "ans",
+          "label": "Твои уточняющие вопросы ко всем 3 фразам",
+          "hint": "Уважительно, без спора — просто возвращай к конкретному примеру."
+        }
+      ],
+      "audit": [
+        "Прочитал Главу 2",
+        "Умею мягко переводить лозунги в факты"
+      ],
+      "num": 3,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 6,
+      "sprint": 1
+    },
+    {
+      "id": "w02",
+      "mod": "w1",
+      "title": "Шаги 1–3 Дашинского: цель, аудитория, боли (Kiosk)",
+      "source": "Книга Дашинского (PDF) · Гл. 2 (стр. 25–42) + условие Кейса 3.1 (стр. 63)",
+      "url": "",
+      "lang": "EN",
+      "duration": 35,
+      "timer": 15,
+      "how": "Прочитай стр. 25–42 (Why → Who → When & Where). Затем открой <strong>только условие на стр. 63 (Kiosk)</strong>, заполни воркбук сам и только после этого сверься со стр. 64–69.",
+      "task": "<p><strong>Задача 3.1 (стр. 63):</strong> <em>Design a kiosk for liquid soap and shampoo refill.</em> Пройди только Шаги 1–3 (без экранов): бизнес-цель → сегменты и выбор 1 главного → контекст и 3 боли.</p>",
+      "check": "<ul><li>Сверься со <strong>стр. 64–69</strong> в PDF Дашинского и отметь, как автор структурирует сегменты и физический контекст.</li></ul>",
+      "fields": [
+        {
+          "key": "s13",
+          "label": "Шаги 1–3: Why → Who → When & Where",
+          "hint": "Заполни сам до открытия разбора."
+        },
+        {
+          "key": "diff",
+          "label": "После сверки со стр. 64–69: что взял себе?",
+          "hint": "1–2 наблюдения."
+        }
+      ],
+      "audit": [
+        "Заполнил Шаги 1–3 до чтения разбора",
+        "Сверился со стр. 64–69"
+      ],
+      "num": 2,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 7,
+      "sprint": 2
+    },
+    {
+      "id": "a03",
+      "mod": "a1",
+      "title": "Гигиена CLAUDE.md и модульные SKILL.md",
+      "source": "Статья · Эдди Османи «Audit your Agent files» (окт 2026)",
+      "url": "https://addyosmani.com/blog/audit-your-agent-files/",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 15,
+      "how": "Почему раздутые файлы инструкций (>200 строк) и устаревшие промпты ухудшают модели конца 2026 года, а узкие правила нужно выносить в отдельные подгружаемые SKILL.md.",
+      "task": "<p>Открой свой текущий <code>CLAUDE.md</code> / правила Cursor (или создай базовый шаблон): ужми корень до <strong>&lt;100 строк</strong> конкретных проверяемых правил и выдели 1 тему в отдельный скилл.</p>",
+      "check": "<ul><li><strong>Критерий:</strong> вырезай воду («делай красиво», «думай пошагово») — оставляй только проверяемые ограничения и команды.</li></ul>",
+      "fields": [
+        {
+          "key": "cmd",
+          "label": "Скелет моего компактного CLAUDE.md + 1 вынесенный скилл",
+          "hint": "Коротко и без общих фраз."
+        }
+      ],
+      "audit": [
+        "Почистил или создал компактный файл правил",
+        "Понял роль модульных SKILL.md"
+      ],
+      "num": 3,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 8,
+      "sprint": 2
+    },
+    {
+      "id": "p04",
+      "mod": "p1",
+      "title": "Почему люди искажают рассказ (контекстное интервью)",
+      "source": "Статья · Habr «Почему пользователи врут на интервью» (май 2026)",
+      "url": "https://habr.com/ru/companies/ncloudtech/articles/1022916/",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Честный разбор, почему глубинные интервью часто дают искажённую картину, и как за 15–60 минут наблюдения за реальной работой человека (контекстного интервью) увидеть настоящие обходные пути.",
+      "task": "<p>Попроси близкого человека или коллегу выполнить при тебе <strong>1 живую задачу</strong> в любом приложении или на сайте. <strong>5 минут просто молча наблюдай</strong> без подсказок, а в конце проговори вслух, что заметил, и сверь с человеком.</p>",
+      "check": "<ul><li><strong>На что смотреть:</strong> паузы, возвраты назад, вождение мышью без клика, обходные пути через поиск или сторонние заметки.</li></ul>",
+      "fields": [
+        {
+          "key": "obs",
+          "label": "Что наблюдал: 3 места, где человек запнулся + что он ответил при сверке",
+          "hint": "Только видимые факты."
+        }
+      ],
+      "audit": [
+        "Провёл 5-минутное наблюдение без подсказок",
+        "Сверил свои наблюдения вслух"
+      ],
+      "num": 4,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 9,
+      "sprint": 2
+    },
+    {
+      "id": "w03",
+      "mod": "w1",
+      "title": "Шаги 4–7 Дашинского: идеи, выбор, метрики (Freelancer)",
+      "source": "Книга Дашинского (PDF) · Гл. 2 (стр. 43–62) + условие Кейса 3.3 (стр. 89)",
+      "url": "",
+      "lang": "EN",
+      "duration": 35,
+      "timer": 20,
+      "how": "Прочитай стр. 43–62: как накидывать 4 разные идеи до критики и выбирать лучшую через матрицу Польза / Сложность. Затем сделай Кейс 3.3 (стр. 89) и сверься со стр. 90–101.",
+      "task": "<p><strong>Задача 3.3 (стр. 89):</strong> <em>Design a business management dashboard for a freelancer.</em> Наметь контекст → <strong>сгенерируй 4 разные идеи</strong> → выбери 1 по Пользе / Сложности → шаги решения и 2 метрики.</p>",
+      "check": "<ul><li>Сверься со <strong>стр. 90–101</strong> в PDF. Проверь, что 4 идеи — это реально разные подходы, а не 4 версии одной кнопки.</li></ul>",
+      "fields": [
+        {
+          "key": "ideas",
+          "label": "4 разные идеи + выбор 1 по Пользе / Сложности",
+          "hint": "Не критикуй идеи на шаге генерации."
+        },
+        {
+          "key": "sol",
+          "label": "Ключевые шаги решения + 2 метрики успеха",
+          "hint": "Как поймём, что стало лучше?"
+        }
+      ],
+      "audit": [
+        "Сгенерировал 4 по-настоящему разные идеи",
+        "Сверился со стр. 90–101"
+      ],
+      "num": 3,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 10,
+      "sprint": 2
+    },
+    {
+      "id": "a04",
+      "mod": "a1",
+      "title": "Layers: работа с агентом ДО рисования экранов",
+      "source": "Инструмент · Layers (9 бесплатных продуктовых скиллов, авг 2026)",
+      "url": "https://layers.jamiemill.com/",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 20,
+      "how": "Набор из 9 скиллов для Claude Code / Cursor / Codex, который подключает агента на раннем продуктовом этапе: наблюдения → стратегия → объектные карты → дерево решений → схемы флоу в Mermaid.",
+      "task": "<p>Изучи структуру 9 скиллов на сайте <strong>Layers</strong> и прогони <strong>1 задачу через первые 3 слоя без единого макета</strong>: наблюдения и пробелы → 3 развилки решений → схема сущностей/флоу в Mermaid.</p>",
+      "check": "<ul><li><strong>Сдвиг:</strong> агент становится партнёром по декомпозиции до Figma, а не просто рисовальщиком экранов.</li></ul>",
+      "fields": [
+        {
+          "key": "lay",
+          "label": "Задача + 3 развилки и схема, которые вытащил через Layers",
+          "hint": "Какие 2 скилла забираешь в работу?"
+        }
+      ],
+      "audit": [
+        "Изучил 9 слоёв Layers",
+        "Прогнал 1 задачу до экранов"
+      ],
+      "num": 4,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 11,
+      "sprint": 2
+    },
+    {
+      "id": "p05",
+      "mod": "p1",
+      "title": "4 уровня понимания пользователя",
+      "source": "Статья · В. Фридман «Four Levels Of Customer Understanding» (июнь 2026)",
+      "url": "https://www.smashingmagazine.com/2026/05/four-levels-customer-understanding/",
+      "lang": "EN",
+      "duration": 20,
+      "timer": 10,
+      "how": "Рамка из 4 слоёв: что люди <strong>говорят</strong>, что <strong>думают/чувствуют</strong>, что реально <strong>делают</strong> и <strong>почему</strong> так поступают. Помогает не верить слепо опросам и NPS.",
+      "task": "<p>Возьми 1 знакомую проблему из своего продукта (или любимого сервиса) и коротко разложи её по 4 строчкам: что пользователи обычно говорят → что чувствуют → что реально делают → в чём настоящая причина.</p>",
+      "check": "<ul><li><strong>Пример:</strong> Говорят «нам нужен экспорт в Excel» → Чувствуют тревогу перед отчётом руководителю → Реально копируют цифры вручную в презентацию → Причина: в системе нет сводного экрана для планёрки.</li></ul>",
+      "fields": [
+        {
+          "key": "l4",
+          "label": "Разбор одной проблемы по 4 уровням",
+          "hint": "Говорят / Чувствуют / Делают / Почему."
+        }
+      ],
+      "audit": [
+        "Освоил модель 4 уровней понимания",
+        "Разложил 1 живой пример"
+      ],
+      "num": 5,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 12,
+      "sprint": 2
+    },
+    {
+      "id": "p06",
+      "mod": "p1",
+      "title": "Сегментация и план короткого интервью",
+      "source": "Книга «Спроси маму» · Глава 3 + Глава 7 «Сегментация»",
+      "url": "",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Прочитай Гл. 3 («Список из трёх пунктов»), раздел «Сегментация» в Гл. 7 и «Подсказки» в конце. Главы 4, 5, 6 и 8 смело пропусти.",
+      "task": "<p>Возьми широкую тему <strong>«Платформа управления бронями ресторана»</strong>. Не придумывай решение: сузь тему до <strong>1 понятного сегмента</strong>, напиши стартовую фразу и <strong>3 главных вопроса</strong>, которые могут перевернуть твоё представление о задаче.</p>",
+      "check": "<ul><li><strong>Сегмент:</strong> хостес городского ресторана с полной посадкой по вечерам. <strong>Вопросы:</strong> как вели бронь в прошлую пятницу? Когда в последний раз случилась накладка и чем закончилась? Во сколько обходится пустой стол из-за неявки?</li></ul>",
+      "fields": [
+        {
+          "key": "plan",
+          "label": "Сегмент + стартовая фраза + 3 главных вопроса",
+          "hint": "От общего контекста — в глубину главной боли."
+        }
+      ],
+      "audit": [
+        "Прочитал Гл. 3 и 7 «Спроси маму»",
+        "Собрал короткий план интервью на 1 сегмент"
+      ],
+      "num": 6,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 13,
+      "sprint": 3
+    },
+    {
+      "id": "a05",
+      "mod": "a2",
+      "title": "DESIGN.md: стандарт описания ДС для агентов",
+      "source": "Инструмент · Google Labs «DESIGN.md» (май 2026)",
+      "url": "https://github.com/google-labs-code/design.md",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 20,
+      "how": "Де-факто стандарт 2026 года для передачи токенов, сеток, типографики, плотности и состояний любым кодинг-агентам (черновик можно также снять с любого сайта через Dembrandt — dembrandt.com).",
+      "task": "<p>Собери короткий рабочий <strong><code>DESIGN.md</code></strong> под свой B2B-стиль и попроси агента собрать 1 сложный экран (таблица + фильтры + пустое состояние) строго по этому файлу.</p>",
+      "check": "<ul><li><strong>Наблюдение:</strong> сразу видно, какие формулировки агент понимает однозначно, а какие трактует слишком вольно.</li></ul>",
+      "fields": [
+        {
+          "key": "dmd",
+          "label": "Главные правила моего DESIGN.md + что агент соблюл/нарушил",
+          "hint": "2–3 точных вывода после теста."
+        }
+      ],
+      "audit": [
+        "Собрал рабочий DESIGN.md",
+        "Протестировал сборку B2B-экрана по нему"
+      ],
+      "num": 5,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 14,
+      "sprint": 3
+    },
+    {
+      "id": "w04",
+      "mod": "w1",
+      "title": "Все 7 шагов целиком по таймеру (Банкомат)",
+      "source": "Книга Дашинского (PDF) · Кейс 3.5 «Improving the ATM experience» (стр. 118)",
+      "url": "",
+      "lang": "EN",
+      "duration": 35,
+      "timer": 25,
+      "how": "Прочитай <strong>только условие на стр. 118</strong>. Поставь таймер 25 минут и пройди все 7 шагов подряд вслух, фиксируя тезисы. Потом сравни со стр. 119–131.",
+      "task": "<p><strong>Задача 3.5 (стр. 118):</strong> <em>Improve the ATM experience.</em> Пройди всю цепочку от цели до сбоев и метрик с учётом реалий 2027 года (смартфон, биометрия, предзаказ операции).</p>",
+      "check": "<ul><li>Сверься со <strong>стр. 119–131</strong> и отметь свой комфортный тайминг по этапам.</li></ul>",
+      "fields": [
+        {
+          "key": "all",
+          "label": "Тезисы по всем 7 шагам (Цель → Идеи → Решение → Сбои и метрики)",
+          "hint": "Коротко по каждому шагу."
+        }
+      ],
+      "audit": [
+        "Прошёл все 7 шагов за 25 минут",
+        "Сравнил разбор с книгой"
+      ],
+      "num": 4,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 15,
+      "sprint": 3
+    },
+    {
+      "id": "p07",
+      "mod": "p2",
+      "title": "Давайте разбираться в JTBD",
+      "source": "Статья · vc.ru «Давайте разбираться в этом вашем JTBD» (янв 2025)",
+      "url": "https://vc.ru/marketing/1654161",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Чёткий прикладной разбор Jobs To Be Done без заумной теории: разница между задачей и желаемым прогрессом, формула Job Story и готовый список вопросов.",
+      "task": "<p>Напиши <strong>3 Job Story</strong> по формуле <em>«Когда [ситуация], я хочу [прогресс], чтобы [результат]»</em> для любого знакомого сервиса — следи, чтобы внутри не было названий кнопок и экранов.</p>",
+      "check": "<ul><li><strong>Проверка:</strong> если в Job Story попало слово «нажать фильтр» или «открыть календарь» — это механика, а не работа пользователя. Поднимись на шаг выше к цели.</li></ul>",
+      "fields": [
+        {
+          "key": "js",
+          "label": "3 чистые Job Story без упоминания интерфейса",
+          "hint": "Когда…, я хочу…, чтобы…"
+        }
+      ],
+      "audit": [
+        "Понял суть JTBD без перегруза теорией",
+        "Написал 3 Job Story без механик UI"
+      ],
+      "num": 7,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 16,
+      "sprint": 3
+    },
+    {
+      "id": "a06",
+      "mod": "a2",
+      "title": "Impeccable: анти-slop скилл для чистого UI",
+      "source": "Инструмент · Impeccable (23 команды дизайна и 27 запретов на клише)",
+      "url": "https://impeccable.style/",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 20,
+      "how": "Один из самых проработанных дизайн-скиллов 2026: убирает «фиолетовый ИИ-слоп» (лишние градиенты, декоративные бейджи, карточки-в-карточках) и включает встроенный аудит.",
+      "task": "<p>Возьми экран из прошлого урока (или свой старый AI-прототип), примени правила/команды <strong>Impeccable</strong> и сделай 1 раунд чистки от клише ИИ-интерфейсов.</p>",
+      "check": "<ul><li><strong>Эффект «до / после»:</strong> интерфейс становится спокойным, плотным и похожим на зрелый продукт, а не на шаблон.</li></ul>",
+      "fields": [
+        {
+          "key": "imp",
+          "label": "Какие 4 признака слопа убрал + мои 5 постоянных стоп-правил",
+          "hint": "Что запрещаем агенту в наших проектах навсегда?"
+        }
+      ],
+      "audit": [
+        "Пощупал правила и аудит Impeccable",
+        "Собрал свой короткий список анти-slop запретов"
+      ],
+      "num": 6,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 17,
+      "sprint": 3
+    },
+    {
+      "id": "w05",
+      "mod": "w1",
+      "title": "Тренажёр голоса: 10-минутный старт на диктофон",
+      "source": "Практический тренажёр · привычка думать вслух",
+      "url": "",
+      "lang": "RU",
+      "duration": 20,
+      "timer": 12,
+      "how": "Снимаем главную причину стресса — непривычку рассуждать вслух. Без полного решения: тренируем только спокойный, уверенный старт.",
+      "task": "<p>Включи диктофон и таймер на <strong>10 минут</strong>. Задача: <em>«Пользователи бросают оформление сложной заявки на середине»</em>. Проговори вслух только старт: уточняющие вопросы, рамку, сегмент и гипотезу узкого места. Переслушай 2 минуты записи.</p>",
+      "check": "<ul><li>2–3 таких коротких записи убирают страх пауз и делают структуру старта автоматической.</li></ul>",
+      "fields": [
+        {
+          "key": "rec",
+          "label": "Твои стартовые вопросы + 1 сильный момент с записи",
+          "hint": "Без самокритики — отметь, что прозвучало уверенно."
+        }
+      ],
+      "audit": [
+        "Проговорил старт вслух на диктофон",
+        "Переслушал запись и отметил плюс"
+      ],
+      "num": 5,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 18,
+      "sprint": 3
+    },
+    {
+      "id": "p08",
+      "mod": "p2",
+      "title": "Personas и JTBD: разные этажи одного здания",
+      "source": "Статья · Павел Шерер «Personas и JTBD» (июнь 2026)",
+      "url": "https://sherer.pro/blog/personas-i-jtbd-raznye-etazhi-odnogo-zdaniya/",
+      "lang": "RU",
+      "duration": 20,
+      "timer": 10,
+      "how": "Короткий и очень точный разбор, как связывать JTBD (потребность) с реальным действующим лицом: его правами, ограничениями и ценой ошибки — вместо бесполезных анкет с возрастом и хобби.",
+      "task": "<p>Возьми один процесс (например, «согласование бюджета») и покажи, как одна и та же задача выглядит для <strong>2 разных ролей</strong> (исполнитель vs руководитель) с их правами и рисками.</p>",
+      "check": "<ul><li><strong>Смысл:</strong> в одной задаче исполнитель думает «как быстро отправить без возврата», а руководитель — «как не пропустить перерасход лимита».</li></ul>",
+      "fields": [
+        {
+          "key": "roles",
+          "label": "Две роли в одном процессе: права, ограничения, Job Story",
+          "hint": "Без возраста и любимого кофе — только рабочие ограничения."
+        }
+      ],
+      "audit": [
+        "Понял, как роли и JTBD дополняют друг друга",
+        "Разложил 1 процесс на 2 роли"
+      ],
+      "num": 8,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 19,
+      "sprint": 4
+    },
+    {
+      "id": "w06",
+      "mod": "w2",
+      "title": "Задача 1 (лёгкая): Приложение для тренера йоги",
+      "source": "Книга Дашинского (PDF) · Глава 5, стр. 148",
+      "url": "",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 25,
+      "how": "Первая самостоятельная задача без ответа в книге. Фокус: свободная генерация 4 разных идей и выбор простого v1.",
+      "task": "<p><em>Design a mobile app for yoga teachers to manage their customers.</em> 3 вопроса тренеру → 4 разные идеи → выбор v1 → сценарий, 2 сбоя и 2 метрики.</p>",
+      "check": "<ul><li><strong>Сильное v1:</strong> экран «Сегодня» с отметкой пришедших и абонементов в 1 тап + офлайн-работа и быстрая заметка о травмах.</li></ul>",
+      "fields": [
+        {
+          "key": "q",
+          "label": "Цель, сегмент, 3 вопроса + 4 идеи → выбор v1",
+          "hint": "Нужен ли тут ИИ или важнее скорость в 1 тап?"
+        },
+        {
+          "key": "s",
+          "label": "Сценарий + 2 сбоя + 2 метрики",
+          "hint": "Например: новый ученик без записи; нет сети в зале."
+        }
+      ],
+      "audit": [
+        "Сгенерировал 4 разные идеи",
+        "Продумал сбои и метрики"
+      ],
+      "num": 6,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 20,
+      "sprint": 4
+    },
+    {
+      "id": "a07",
+      "mod": "a2",
+      "title": "Guardrails для дизайн-системы при работе с агентами",
+      "source": "Статья · Evil Martians «AI makes design system guardrails mandatory» (окт 2026)",
+      "url": "https://evilmartians.com/chronicles/ai-makes-design-system-guardrails-mandatory-this-framework-delivers-them",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 20,
+      "how": "8 практик адаптации зрелой дизайн-системы под кодинг-агентов. Главное правило: жёстко разделять «сборку экрана из готовой ДС» и «обновление самой ДС», иначе агенты плодят обходные костыли.",
+      "task": "<p>Напиши короткий <strong>контракт-guardrail (15 строк)</strong> для <strong>2 базовых компонентов</strong> твоей ДС: разрешённые токены, комбинации состояний, a11y и список прямых запретов.</p>",
+      "check": "<ul><li><strong>Польза:</strong> каждая ошибка агента по контракту вскрывает негласные правила, которые раньше жили только в головах команды.</li></ul>",
+      "fields": [
+        {
+          "key": "gr",
+          "label": "Мой 15-строчный контракт-guardrail для 2 компонентов ДС",
+          "hint": "Токены, состояния, запреты."
+        }
+      ],
+      "audit": [
+        "Изучил фреймворк Evil Martians",
+        "Написал первый контракт-guardrail"
+      ],
+      "num": 7,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 21,
+      "sprint": 4
+    },
+    {
+      "id": "p10",
+      "mod": "p2",
+      "title": "Вопрошание: как сжигать неопределённость с нуля",
+      "source": "Статья · А. Шапиро «Вопрошание. Вопросы, направляющие проектирование»",
+      "url": "https://ashapiro.ru/writing/tpost/om8sv0iy91-voproshanie-voprosi-napravlyayuschie-pro",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Метод для момента «чистого листа»: сначала набросать схему деятельности, потом задавать вопросы, каждый из которых последовательно убирает неизвестность и сужает пространство решений.",
+      "task": "<p>Незнакомая задача: <strong>«Сервис управления сменами и подменами в сети кофеен»</strong>. Без экранов опиши схему деятельности в 2 предложениях и выпиши <strong>6 вопросов</strong>, подписав к каждому, какую развилку снимает ответ.</p>",
+      "check": "<ul><li><strong>Сильные развилки:</strong> кто утверждает подмену (управляющий или бариста сами)? Есть ли ограничения по квалификации (новичок не может открыть смену один)? Как часы уходят в расчёт зарплаты?</li></ul>",
+      "fields": [
+        {
+          "key": "q6",
+          "label": "Схема деятельности + 6 вопросов с развилками",
+          "hint": "Если ответ не меняет решение — вопрос лишний."
+        }
+      ],
+      "audit": [
+        "Освоил принцип «сжигания неопределённости»",
+        "Сформулировал 6 вопросов, меняющих архитектуру"
+      ],
+      "num": 10,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 22,
+      "sprint": 4
+    },
+    {
+      "id": "w11",
+      "mod": "w3",
+      "title": "UI Density: плотность сложных B2B-экранов",
+      "source": "Статья · Мэтью Стрём «UI Density» (классика B2B-крафта)",
+      "url": "https://matthewstrom.com/writing/ui-density/",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 15,
+      "how": "Разделяет визуальную, информационную и временну́ю плотность. Для рабочих инструментов важна высокая информационная плотность при низком визуальном шуме.",
+      "task": "<p>Возьми скриншот <strong>1 рабочего экрана</strong> (свой продукт, CRM или таблица) и разбери: где лишний «воздух» мешает обзору, где визуальный шум мешает считыванию, и назови 3 правки.</p>",
+      "check": "<ul><li><strong>Ориентир:</strong> убирай декоративные рамки и повторы подписей — освобождай экран под реальные данные и статусы.</li></ul>",
+      "fields": [
+        {
+          "key": "den",
+          "label": "Разбор 1 экрана: лишний воздух vs визуальный шум + 3 правки",
+          "hint": "Повышаем соотношение «сигнал / шум»."
+        }
+      ],
+      "audit": [
+        "Различаю 3 типа плотности",
+        "Разобрал 1 реальный рабочий экран"
+      ],
+      "num": 11,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 23,
+      "sprint": 4
+    },
+    {
+      "id": "p09",
+      "mod": "p2",
+      "title": "Сценарий юзабилити-теста без ошибок",
+      "source": "Статья · СКБ Контур «Как составить сценарий юзабилити-тестирования»",
+      "url": "https://habr.com/ru/companies/skbkontur/articles/843938/",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Практический гайд по всем блокам сценария юзабилити-теста (вводная, инструктаж, легенда, задания, завершение) с разбором частых ошибок на каждом шаге.",
+      "task": "<p>Напиши короткую <strong>легенду + 2 задания</strong> для проверки любого знакомого экрана (например, оформление возврата или настройка уведомлений). Проверь, что в тексте нет слов-подсказок из меню интерфейса.</p>",
+      "check": "<ul><li><strong>Типичная ошибка:</strong> написать «Зайдите в раздел Настройки и включите тихий режим». <strong>Правильно:</strong> «Вам начали приходить сообщения по ночам, и это мешает спать — сделайте так, чтобы ночью они не беспокоили».</li></ul>",
+      "fields": [
+        {
+          "key": "ut",
+          "label": "Легенда + 2 задания для юзабилити-теста без подсказок",
+          "hint": "Описывай жизненную ситуацию, а не клики."
+        }
+      ],
+      "audit": [
+        "Изучил структуру сценария юзабилити-теста",
+        "Написал 2 задания без наводящих слов"
+      ],
+      "num": 9,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 24,
+      "sprint": 4
+    },
+    {
+      "id": "p11",
+      "mod": "p2",
+      "title": "Первые 40 часов в проекте без ТЗ",
+      "source": "Статья · Елена Плинер «Первые 40 часов UX/UI-дизайна» (март 2026)",
+      "url": "https://habr.com/ru/articles/958586/",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Как превращать разрозненные сообщения, документы и устные вводные в понятную модель продукта (доска вводных → сущности → сценарии → карта экранов) ещё до начала отрисовки.",
+      "task": "<p>Собери <strong>свой личный компактный чек-лист «Первый день в мутной задаче»</strong> из 5–7 шагов — такой, который реально будешь открывать на старте новой работы или сложной фичи.</p>",
+      "check": "<ul><li><strong>Ориентир:</strong> 1) Собрать вводные на 1 доску; 2) Зафиксировать цель и ограничения; 3) Выписать роли и сущности; 4) Набросать главный сценарий; 5) Вынести противоречия заказчику.</li></ul>",
+      "fields": [
+        {
+          "key": "chk",
+          "label": "Мой личный чек-лист старта в мутной задаче (5–7 шагов)",
+          "hint": "Коротко, своими словами."
+        }
+      ],
+      "audit": [
+        "Прочитал разбор первых 40 часов",
+        "Собрал свой чек-лист старта"
+      ],
+      "num": 11,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 25,
+      "sprint": 5
+    },
+    {
+      "id": "a08",
+      "mod": "a2",
+      "title": "Figma MCP и Figma Agent: связка с библиотекой",
+      "source": "Статья · «How to make Claude Code follow your design system in Figma» (май 2026)",
+      "url": "https://uxdesign.cc/how-to-make-claude-code-follow-your-design-system-in-figma-559618cffaa9",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 15,
+      "how": "Решает главную боль Figma MCP — когда агент рисует похоже, но хардкодит стили мимо компонентов. Разбор 4 скиллов (Preflight, Reference interpreter, Component rules и проверка).",
+      "task": "<p>Прочитай гайд и выпиши <strong>2 конкретных рутинных сценария</strong> в своей работе с Figma (например, перенос фидбека, сборка состояний или документирование компонентов), где связка MCP/Agent сэкономит больше всего времени.</p>",
+      "check": "<ul><li><strong>Совет:</strong> начинай с 1 узкого повторяющегося сценария (например, аудит переменных или генерация состояний), а не с попытки автоматизировать всю Figma сразу.</li></ul>",
+      "fields": [
+        {
+          "key": "fmcp",
+          "label": "2 конкретных сценария для Figma MCP / Agent + какие правила нужны в Preflight",
+          "hint": "Что агент должен проверять до начала работы?"
+        }
+      ],
+      "audit": [
+        "Разобрался в 4 скиллах привязки к библиотеке Figma",
+        "Наметил 2 рабочих сценария"
+      ],
+      "num": 8,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 26,
+      "sprint": 5
+    },
+    {
+      "id": "w07",
+      "mod": "w2",
+      "title": "Задача 2 (лёгкая+): План тренировок (две роли)",
+      "source": "Книга Дашинского (PDF) · Глава 5, стр. 148",
+      "url": "",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 25,
+      "how": "Две стороны одного процесса: тренер собирает программу → клиент выполняет её в зале.",
+      "task": "<p><em>Design a product that allows gym trainers to create a workout plan for their clients.</em> Вопросы обеим ролям → 4 идеи (где уместен ИИ-черновик с правкой тренера?) → решение → сбои и метрики.</p>",
+      "check": "<ul><li><strong>Сильные ходы:</strong> шаблоны с учётом травм + ИИ-черновик недели за 2 мин + режим «В зале» для клиента с заменой занятого тренажёра.</li></ul>",
+      "fields": [
+        {
+          "key": "q",
+          "label": "Обе роли, вопросы + 4 идеи → выбор",
+          "hint": "Учти боли и тренера, и клиента."
+        },
+        {
+          "key": "s",
+          "label": "Сценарий обеих сторон + 2 сбоя + метрики",
+          "hint": "Занятый тренажёр; пропуск недели."
+        }
+      ],
+      "audit": [
+        "Учёл обе стороны процесса",
+        "Осмысленно оценил место ИИ"
+      ],
+      "num": 7,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 27,
+      "sprint": 5
+    },
+    {
+      "id": "p12",
+      "mod": "p2",
+      "title": "Пользовательские сценарии без кнопок и экранов",
+      "source": "Статья · Илья Бирман «Как составлять пользовательские сценарии» (авг 2026)",
+      "url": "https://bureau.ru/soviet/20260825/",
+      "lang": "RU",
+      "duration": 20,
+      "timer": 10,
+      "how": "Короткий и точный совет: сценарий пишется словами предметной области и физического контекста человека (где он, заняты ли руки, спешит ли), без единого упоминания интерфейса.",
+      "task": "<p>Напиши <strong>1 короткий безинтерфейсный сценарий</strong> для сложного рабочего контекста (спешка, шум, мобильный в одной руке, параллельный звонок) — без слов «кнопка», «экран», «окно».</p>",
+      "check": "<ul><li><strong>Пример:</strong> «Кладовщик стоит у рампы, в одной руке сканер, подъехала фура с 40 коробками, накладная помята — ему нужно быстро отметить расхождение, пока водитель не уехал».</li></ul>",
+      "fields": [
+        {
+          "key": "sc",
+          "label": "1 пользовательский сценарий с физическим контекстом",
+          "hint": "Ни одного UI-термина внутри."
+        }
+      ],
+      "audit": [
+        "Уловил разницу между сценарием и описанием экранов",
+        "Написал сценарий языком реальной жизни"
+      ],
+      "num": 12,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 28,
+      "sprint": 5
+    },
+    {
+      "id": "w12",
+      "mod": "w3",
+      "title": "Modal vs Separate Page: дерево UI-решений",
+      "source": "Статья · В. Фридман (Smashing Magazine, апр 2026)",
+      "url": "https://www.smashingmagazine.com/2026/03/modal-separate-page-ux-decision-tree/",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 15,
+      "how": "Чёткое дерево из 4 вопросов для выбора контейнера (модалка, drawer, inline, отдельная страница) — отличный образец аргументации UI-решений вслух.",
+      "task": "<p>Найди <strong>2 модальных окна</strong> в любом веб-сервисе и прогони оба через 4 вопроса статьи (контекст, сложность, сверка с фоном, выбор контейнера).</p>",
+      "check": "<ul><li><strong>Красный флаг:</strong> табы, визарды и длинные формы в модалке почти всегда требуют drawer или отдельной страницы.</li></ul>",
+      "fields": [
+        {
+          "key": "mod",
+          "label": "Проверка 2 модальных окон по 4 вопросам → вердикт",
+          "hint": "Аргументируй через контекст и риск ошибки."
+        }
+      ],
+      "audit": [
+        "Запомнил 4 вопроса дерева решений",
+        "Разобрал 2 живых примера"
+      ],
+      "num": 12,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 29,
+      "sprint": 5
+    },
+    {
+      "id": "a09",
+      "mod": "a2",
+      "title": "Mobbin MCP: 600 000+ реальных экранов для агента",
+      "source": "Инструмент · Mobbin MCP (июнь 2026)",
+      "url": "https://mobbin.com/mcp",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 20,
+      "how": "Подключает кодинг-агента напрямую к базе реальных веб- и мобильных экранов, чтобы прототипы опирались на живые индустриальные паттерны вместо абстрактных шаблонов модели.",
+      "task": "<p>Изучи возможности <strong>Mobbin MCP</strong>. Возьми <strong>1 сложную B2B-механику</strong>, сформулируй её на уровень выше (без привязки к прямым конкурентам) и найди 3 сильных референса из других индустрий.</p>",
+      "check": "<ul><li><strong>Приём:</strong> ищи не «форму договора у конкурента», а «многошаговую проверку с точечным возвратом» в финтехе или dev-инструментах.</li></ul>",
+      "fields": [
+        {
+          "key": "mob",
+          "label": "Абстрактная механика + 3 референса из других индустрий и что забрал",
+          "hint": "Конкретные UI-паттерны."
+        }
+      ],
+      "audit": [
+        "Разобрался, как работает Mobbin MCP",
+        "Подобрал 3 кросс-индустриальных референса"
+      ],
+      "num": 9,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 30,
+      "sprint": 5
+    },
+    {
+      "id": "p13",
+      "mod": "p3",
+      "title": "Write-first design: логика текстом до Figma",
+      "source": "Статья · Карл Кох (DuckDuckGo) «Write-first design» (июнь 2026)",
+      "url": "https://karlkoch.me/writing/write-first-design",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 15,
+      "how": "Макет выглядит готовым даже с дырами в логике, а один чёткий абзац текста сразу выставляет аргумент на проверку, пока менять его стоит 5 минут.",
+      "task": "<p>Возьми 1 проблему в любом приложении и опиши решение <strong>текстом</strong>: (1) гипотеза <em>«Мы верим, что [изменение] даст [результат], потому что [причина]»</em>; (2) 3 правки и причина каждой (если причины нет — вырезай).</p>",
+      "check": "<ul><li><strong>Проверка:</strong> можно ли с твоей гипотезой поспорить? Если да — она написана конкретно и по делу.</li></ul>",
+      "fields": [
+        {
+          "key": "wf",
+          "label": "Гипотеза одним предложением + 3 правки с причинами",
+          "hint": "Без общих фраз «улучшит UX»."
+        }
+      ],
+      "audit": [
+        "Сформулировал решение текстом до макетов",
+        "Вырезал лишние детали без причины"
+      ],
+      "num": 13,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 31,
+      "sprint": 6
+    },
+    {
+      "id": "a10",
+      "mod": "a3",
+      "title": "Agentation: точечные правки поверх React-прототипа",
+      "source": "Инструмент · Agentation (фев 2026)",
+      "url": "https://agentation.dev/",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 20,
+      "how": "React-оверлей поверх твоего живого прототипа: кликаешь прямо по элементу и пишешь правку — получаешь точный Markdown с DOM-селектором и строкой кода для агента без скриншотов.",
+      "task": "<p>Посмотри живую демку <strong>Agentation</strong> (или подключи к 1 своему React-прототипу): сделай <strong>3 точечные пометки</strong>, скопируй Markdown и отдай агенту — оцени точность правок с первой попытки.</p>",
+      "check": "<ul><li><strong>Главный профит:</strong> контекст агента не забивается скриншотами, и он сразу правит нужный узел кода.</li></ul>",
+      "fields": [
+        {
+          "key": "ag",
+          "label": "Впечатления от теста Agentation: 3 пометки и точность попадания",
+          "hint": "Сравни с обычным текстовым описанием бага."
+        }
+      ],
+      "audit": [
+        "Протестировал Agentation на демке или прототипе",
+        "Понял, когда он экономит время"
+      ],
+      "num": 10,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 32,
+      "sprint": 6
+    },
+    {
+      "id": "w08",
+      "mod": "w2",
+      "title": "Задача 3 (средняя): Календарь Valentina",
+      "source": "Книга Дашинского (PDF) · Глава 5, стр. 145–146",
+      "url": "",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 25,
+      "how": "Прочитай полное условие на стр. 145–146. Тренируем работу с жёсткими ограничениями и предотвращение ошибки заранее.",
+      "task": "<p>Валентина руководит продажами и 3 недели в месяц летает по разным часовым поясам. Спроектируй мобильный календарь, помогающий подбирать слоты и приходить вовремя.</p>",
+      "check": "<ul><li><strong>Сильные ходы:</strong> автоподхват билетов из почты, двойная шкала времени, автобуфер на дорогу/джетлаг, автопересчёт при задержке рейса.</li></ul>",
+      "fields": [
+        {
+          "key": "q",
+          "label": "Ограничения из условия + 4 проактивные идеи",
+          "hint": "Какие данные система уже знает?"
+        },
+        {
+          "key": "s",
+          "label": "Мобильный сценарий + 2 сбоя + метрики",
+          "hint": "Задержка рейса на 3 часа; офлайн в самолёте."
+        }
+      ],
+      "audit": [
+        "Вытащил все ограничения из условия",
+        "Продумал проактивную защиту от опозданий"
+      ],
+      "num": 8,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 33,
+      "sprint": 6
+    },
+    {
+      "id": "p14",
+      "mod": "p3",
+      "title": "Информационная архитектура на реальных данных",
+      "source": "Статья · Павел Шерер «Информационная архитектура: практические советы» (нояб 2026)",
+      "url": "https://sherer.pro/blog/informacionnaya-arxitektura-prakticheskie-sovety/",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Как перейти от абстрактной схемы сущностей и связей к живым правилам работы системы на реальных данных и в крайних случаях.",
+      "task": "<p>Для любого знакомого сервиса выпиши <strong>4 главные сущности</strong> и однозначные правила для <strong>3 крайних случаев</strong>: пустой поиск, удалённый/архивный объект и нехватка прав доступа.</p>",
+      "check": "<ul><li><strong>Эффект:</strong> продуманные правила на краях сразу снимают десятки вопросов от разработки и отличают сеньора.</li></ul>",
+      "fields": [
+        {
+          "key": "ia",
+          "label": "4 сущности сервиса + правила для 3 крайних случаев",
+          "hint": "Поиск, архив, права."
+        }
+      ],
+      "audit": [
+        "Описал систему через сущности, а не меню",
+        "Зафиксировал правила для 3 крайних случаев"
+      ],
+      "num": 14,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 34,
+      "sprint": 6
+    },
+    {
+      "id": "a11",
+      "mod": "a3",
+      "title": "Notate: ловим баги hover и анимаций на Mac",
+      "source": "Инструмент · Notate (бесплатное Mac-приложение, авг 2026)",
+      "url": "https://usenotate.app/",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 20,
+      "how": "Работает поверх любого браузера и приложения на Mac: замораживает эфемерные состояния (hover, выпадашки, переходы), даёт рисовать стрелки и отправлять правки агенту в Markdown/MCP.",
+      "task": "<p>Поставь <strong>Notate</strong> на Mac, открой любой свой локальный прототип (или даже этот воркбук), поймай <strong>3 визуальных мелочи</strong> (hover, отступ, перенос) и передай аннотации агенту.</p>",
+      "check": "<ul><li><strong>Сравнение:</strong> Notate работает на любом сайте без правки кода, а Agentation — глубже внутри React-проекта.</li></ul>",
+      "fields": [
+        {
+          "key": "not",
+          "label": "3 пойманных огреха + сравнение Notate vs Agentation под мой стек",
+          "hint": "Какой инструмент оставишь основным?"
+        }
+      ],
+      "audit": [
+        "Поставил и попробовал Notate на Mac",
+        "Определил свой инструмент визуального ревью"
+      ],
+      "num": 11,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 35,
+      "sprint": 6
+    },
+    {
+      "id": "w13",
+      "mod": "w3",
+      "title": "Комбинации состояний компонентов в коде",
+      "source": "Статья · Натан Кёртис «The Sorry State of States» (янв 2025)",
+      "url": "https://medium.com/@nathanacurtis/the-sorry-state-of-states-89dd4668737e",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 15,
+      "how": "Почему компоненты в Figma часто не покрывают реальные комбинации состояний из продакшена (`selected + hover + error + focus + loading`) и как это лечить.",
+      "task": "<p>Выбери <strong>1 сложный компонент</strong> (строка таблицы, поле ввода или карточка с выбором) и составь матрицу из <strong>6+ реальных комбинаций состояний</strong>.</p>",
+      "check": "<ul><li><strong>Польза:</strong> матрица состояний снимает 90% багов на стыке с фронтендом и сразу готовит компонент к ИИ-агентам.</li></ul>",
+      "fields": [
+        {
+          "key": "st",
+          "label": "Компонент + матрица 6+ комбинаций состояний",
+          "hint": "Включи focus, error+focus, loading, disabled, empty."
+        }
+      ],
+      "audit": [
+        "Проверил комбинации состояний, а не одиночные варианты",
+        "Увидел пробелы в привычном описании компонентов"
+      ],
+      "num": 13,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 36,
+      "sprint": 6
+    },
+    {
+      "id": "p16",
+      "mod": "p3",
+      "title": "Поиск узкого места пути (Теория ограничений)",
+      "source": "Статья · И. Макаренко (Альфа / Habr) «Почему вредно сразу начинать рисовать макеты»",
+      "url": "https://habr.com/ru/companies/alfa/articles/1028446/",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Низкие метрики почти всегда сидят не в одном экране, а в одном самом узком месте всего сквозного пути — от входа до момента получения ценности (aha moment).",
+      "task": "<p>Разложи путь пользователя в знакомом сервисе на <strong>5–6 шагов</strong> от первого касания до получения ценности и выдели <strong>ровно одно главное узкое место</strong>.</p>",
+      "check": "<ul><li><strong>Проверка:</strong> пока это узкое место не починено, ускорение остальных шагов почти не сдвинет итоговую метрику.</li></ul>",
+      "fields": [
+        {
+          "key": "bn",
+          "label": "Путь (5–6 шагов) + 1 главное узкое место",
+          "hint": "Где именно ломается конвейер?"
+        }
+      ],
+      "audit": [
+        "Посмотрел на сквозной путь целиком",
+        "Выделил одно главное узкое место"
+      ],
+      "num": 16,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 37,
+      "sprint": 7
+    },
+    {
+      "id": "a12",
+      "mod": "a3",
+      "title": "Pencil: визуальный холст внутри агентной IDE",
+      "source": "Инструмент · Pencil (фев 2026)",
+      "url": "https://www.pencil.dev/",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 20,
+      "how": "Бесконечный холст в духе Figma, встроенный прямо в Claude Code / Cursor / VS Code / Antigravity — гибрид ручного визуального редактирования и агентного кода.",
+      "task": "<p>Пощупай <strong>Pencil</strong> руками (20 мин): собери на холсте <strong>1 небольшой рабочий блок</strong> (карточка или мини-панель), часть поправь руками, часть — агентом, и честно запиши плюсы и ограничения.</p>",
+      "check": "<ul><li><strong>Зрелый вывод:</strong> важно понять реальные границы инструмента — где он быстрее Figma, а где Figma пока вне конкуренции.</li></ul>",
+      "fields": [
+        {
+          "key": "pen",
+          "label": "Что собрал в Pencil + честные плюсы и минусы против Figma",
+          "hint": "Когда бы ты реально его открыл?"
+        }
+      ],
+      "audit": [
+        "Пощупал Pencil руками",
+        "Определил его место в своём стеке"
+      ],
+      "num": 12,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 38,
+      "sprint": 7
+    },
+    {
+      "id": "w09",
+      "mod": "w2",
+      "title": "Задача 4 (средняя+): Платформа броней ресторана",
+      "source": "Книга Дашинского (PDF) · Глава 5, стр. 142",
+      "url": "",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 25,
+      "how": "Фокус на бизнес-боли (неявки = потеря выручки) и пиковом контексте (пятница вечер, шум, 10 секунд на решение у стойки).",
+      "task": "<p><em>Design a restaurant reservations management platform.</em> Бизнес-боль → 4 идеи → сценарий хостес и гостя → сбои в час пик и метрики.</p>",
+      "check": "<ul><li><strong>Сильные ходы:</strong> карта зала + таймлайн вечера; подтверждение гостя за 2 ч в мессенджере в 1 тап; лист ожидания для гостей без брони.</li></ul>",
+      "fields": [
+        {
+          "key": "q",
+          "label": "Бизнес-боль + 4 идеи → выбор",
+          "hint": "Как снизить неявки и ускорить рассадку?"
+        },
+        {
+          "key": "s",
+          "label": "Сценарий хостес + пиковые сбои + метрики",
+          "hint": "Гости задержались за столом; компания без брони."
+        }
+      ],
+      "audit": [
+        "Связал решение с деньгами ресторана",
+        "Учёл спешку и пиковую нагрузку"
+      ],
+      "num": 9,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 39,
+      "sprint": 7
+    },
+    {
+      "id": "p15",
+      "mod": "p3",
+      "title": "Explore vs Exploit: два режима Discovery",
+      "source": "Статья · Энт Мёрфи «Exploring vs Exploiting» (июнь 2026)",
+      "url": "https://www.antmurphy.me/newsletter/exploring-vs-exploiting-the-two-modes-of-product-discovery",
+      "lang": "EN",
+      "duration": 20,
+      "timer": 10,
+      "how": "Почему после долгой работы в одном продукте легко застрять в режиме Exploit (докрутка известного) и забыть режим Explore (поиск новых, ещё не сформулированных проблем).",
+      "task": "<p>Вспомни свои <strong>5 последних рабочих задач</strong> и подпиши рядом с каждой <code>Exploit</code> или <code>Explore</code>. Если почти все Exploit — назови 1 новый домен, который интересно исследовать в режиме Explore.</p>",
+      "check": "<ul><li><strong>Норма:</strong> в зрелой компании 80% работы — Exploit, но мышцу Explore важно осознанно тренировать отдельно.</li></ul>",
+      "fields": [
+        {
+          "key": "ee",
+          "label": "Мои 5 задач (Exploit / Explore) + 1 тема для Explore",
+          "hint": "Честный срез твоего баланса."
+        }
+      ],
+      "audit": [
+        "Различаю режимы Exploit и Explore",
+        "Оценил свой текущий баланс"
+      ],
+      "num": 15,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 40,
+      "sprint": 7
+    },
+    {
+      "id": "w14",
+      "mod": "w3",
+      "title": "Выход с «плато однообразия» зрелой ДС",
+      "source": "Статья · Есения Перес-Крус «Beyond the Plateau of Sameness» (нояб 2025)",
+      "url": "https://yeseniaperezcruz.substack.com/p/beyond-the-plateau-of-sameness",
+      "lang": "EN",
+      "duration": 20,
+      "timer": 10,
+      "how": "Опыт Shopify и Vox Media: почему зрелые дизайн-системы со временем делают все экраны безликими и как вернуть выразительность и фокус без потери скорости.",
+      "task": "<p>Отметь <strong>1 экран или сценарий</strong> из своего опыта, где жёсткие универсальные компоненты стёрли важный акцент, и опиши, как бы ты вернул туда выразительность без слома системы.</p>",
+      "check": "<ul><li><strong>Идея:</strong> дизайн-система — это общий язык, а не запрет на иерархию и разные акценты для разных задач.</li></ul>",
+      "fields": [
+        {
+          "key": "pl",
+          "label": "1 пример «однообразия» + как вернуть фокус без слома ДС",
+          "hint": "Короткий разбор на 4–5 строк."
+        }
+      ],
+      "audit": [
+        "Понял ловушку «плато однообразия»",
+        "Разобрал 1 пример из опыта"
+      ],
+      "num": 14,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 41,
+      "sprint": 7
+    },
+    {
+      "id": "a13",
+      "mod": "a3",
+      "title": "Storybook Workbench: агентный аудит UI-кода",
+      "source": "Статья + Скилл · Evil Martians «Storybook Workbench» (июль 2026)",
+      "url": "https://evilmartians.com/chronicles/storybook-workbench-audit-vibe-coded-uis-and-find-hidden-bugs-in-hours",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 20,
+      "how": "Как за пару часов находить в вайбкоженных и продуктовых интерфейсах дубли компонентов, стихийные стили и скрытые баги с помощью независимого агента-критика.",
+      "task": "<p>Возьми 1 свой кодовый прототип и запусти <strong>независимую чистую сессию агента-ревьюера</strong> с 3 критериями: (1) найти хардкод цветов/отступов; (2) найти дубли; (3) проверить 375px / 1440px и focus-состояния.</p>",
+      "check": "<ul><li><strong>Сильный паттерн:</strong> агент в чистой сессии-критике всегда видит больше косяков, чем сессия, которая этот код писала.</li></ul>",
+      "fields": [
+        {
+          "key": "aud",
+          "label": "Какие 3–5 скрытых огрехов нашёл независимый агент-ревьюер?",
+          "hint": "Зафиксируй свой мини-чек-лист аудита."
+        }
+      ],
+      "audit": [
+        "Прогнал прототип через независимого агента-критика",
+        "Собрал 3 постоянных критерия аудита"
+      ],
+      "num": 13,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 42,
+      "sprint": 7
+    },
+    {
+      "id": "p17",
+      "mod": "p3",
+      "title": "Метрика PURE Score: оцифровка удобства без тестов",
+      "source": "Статья · Павел Шечков (Habr) «Метрика Pure Score» (март 2026)",
+      "url": "https://habr.com/ru/articles/763984/",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Экспертная оценка юзабилити, которая переводит сценарий от точки А до Б в сумму баллов (1 зелёный / 2 жёлтый / 3 красный) — сильный инструмент для защиты редизайна цифрами.",
+      "task": "<p>Оцени <strong>1 сценарий из 5–7 шагов</strong> в любом сервисе по шкале <strong>1 / 2 / 3</strong>, посчитай итоговый балл PURE и покажи, как правка «красного» шага снизит сумму.</p>",
+      "check": "<ul><li><strong>Правило PURE:</strong> наличие хотя бы одной «тройки» окрашивает весь сценарий в красный цвет.</li></ul>",
+      "fields": [
+        {
+          "key": "pure",
+          "label": "Шаги + оценки 1/2/3 + сумма до и прогноз после",
+          "hint": "Сформулируй вывод в 1 цифровую фразу."
+        }
+      ],
+      "audit": [
+        "Освоил методику PURE Score",
+        "Посчитал балл для реального сценария"
+      ],
+      "num": 17,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 43,
+      "sprint": 8
+    },
+    {
+      "id": "a14",
+      "mod": "a4",
+      "title": "8 нативных B2B AI-паттернов без чат-бокса",
+      "source": "Статья · Евгения Шамрай «Как проектировать UI-паттерны для AI-функций» (янв 2026)",
+      "url": "https://dsgners.ru/evgeniashamray/25395",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Прикладной разбор на русском: почему дежурный чат сбоку не работает в B2B, и какие 8 встроенных поведенческих паттернов (черновики, умные фильтры, подсветка аномалий) реально решают задачи.",
+      "task": "<p>Возьми <strong>1 рутинную задачу из своего B2B-опыта</strong> и спроектируй для неё встроенную AI-помощь <strong>с запретом на чат-бокс</strong>: какой паттерн выбираешь и на каких данных системы он работает.</p>",
+      "check": "<ul><li><strong>Признак сильного решения:</strong> человеку вообще не нужно писать промпт — помощь встроена в его привычный шаг.</li></ul>",
+      "fields": [
+        {
+          "key": "b2b",
+          "label": "Рутина + нативный AI-паттерн без чата + источник данных",
+          "hint": "Опиши поведение системы за 5–6 строк."
+        }
+      ],
+      "audit": [
+        "Изучил 8 B2B AI-паттернов",
+        "Спроектировал AI-помощь без чата"
+      ],
+      "num": 14,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 44,
+      "sprint": 8
+    },
+    {
+      "id": "w10",
+      "mod": "w2",
+      "title": "Задача 5 (сложная): Рабочий дашборд терапевта",
+      "source": "Книга Дашинского (PDF) · Глава 5, стр. 139",
+      "url": "",
+      "lang": "EN",
+      "duration": 35,
+      "timer": 30,
+      "how": "Высокая плотность данных и критическая цена ошибки: 10–15 мин на приём, история за 5 лет, аллергии и анализы.",
+      "task": "<p><em>Build a desktop app dashboard for a general practice doctor.</em> Вопросы врачу → 4 идеи (включая безопасное ИИ-саммари со ссылками на исходники) → структура экрана → защита от ошибок и метрики.</p>",
+      "check": "<ul><li><strong>Сильные ходы:</strong> закреплённый блок аллергий и текущих лекарств; фильтр «Только отклонения»; проверка конфликта лекарств ДО выписки рецепта.</li></ul>",
+      "fields": [
+        {
+          "key": "q",
+          "label": "Контекст 10-мин приёма + 4 идеи → выбор",
+          "hint": "ДО, ВО ВРЕМЯ и ПОСЛЕ приёма."
+        },
+        {
+          "key": "s",
+          "label": "Структура дашборда + защита от ошибки + метрики",
+          "hint": "Как отделить критичное от 5-летнего архива?"
+        }
+      ],
+      "audit": [
+        "Отделил критичное от архива",
+        "Заложил защиту ДО опасного действия"
+      ],
+      "num": 10,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 45,
+      "sprint": 8
+    },
+    {
+      "id": "p18",
+      "mod": "p3",
+      "title": "Связка UX-метрик с целями бизнеса",
+      "source": "Статья · NN/g «Aligning UX Metrics with Organizational Goals» (нояб 2025)",
+      "url": "https://www.nngroup.com/articles/ux-metrics-goals/",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 15,
+      "how": "Как отсеять красивые метрики для отчётности и привязать UX-показатели напрямую к деньгам, времени или рискам компании.",
+      "task": "<p>Для <strong>2 любых UX-правок</strong> построй цепочку: <strong>Правка UI → Поведенческая UX-метрика → Бизнес-показатель → Защитная метрика</strong>.</p>",
+      "check": "<ul><li><strong>Фильтр NN/g:</strong> «Какое именно решение мы изменим, если эта цифра упадёт на 10%?»</li></ul>",
+      "fields": [
+        {
+          "key": "met",
+          "label": "2 полные цепочки (UI → UX → Бизнес → Защитная)",
+          "hint": "Без воды и vanity metrics."
+        }
+      ],
+      "audit": [
+        "Связал дизайн с бизнес-целями",
+        "Добавил защитные метрики"
+      ],
+      "num": 18,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 46,
+      "sprint": 8
+    },
+    {
+      "id": "a15",
+      "mod": "a4",
+      "title": "Агентный UX: предпросмотр плана, доверие и откат",
+      "source": "Статья · В. Йокко (Smashing Magazine) «Designing For Agentic AI» (март 2026)",
+      "url": "https://www.smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns",
+      "lang": "EN",
+      "duration": 30,
+      "timer": 20,
+      "how": "6 практических UX-паттернов для автономных систем: предпросмотр намерений, регулятор автономности, логи действий, работа с неуверенностью и безопасный откат (Undo).",
+      "task": "<p>Дополни свой B2B AI-сценарий из Урока 14 четырьмя механизмами доверия: (1) предпросмотр плана; (2) 3 уровня автономности; (3) показ неуверенности/источников; (4) лог и кнопка отката.</p>",
+      "check": "<ul><li><strong>Тест 10 секунд:</strong> пользователь мгновенно понимает, что агент сделает, где стоит перепроверить и как всё вернуть назад.</li></ul>",
+      "fields": [
+        {
+          "key": "trust",
+          "label": "4 механизма доверия для моего AI-сценария",
+          "hint": "План · Автономность · Неуверенность · Откат."
+        }
+      ],
+      "audit": [
+        "Проработал все 4 механизма калибровки доверия",
+        "Умею проектировать безопасный откат агента"
+      ],
+      "num": 15,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 47,
+      "sprint": 8
+    },
+    {
+      "id": "p19",
+      "mod": "p3",
+      "title": "Спокойная аргументация решений без исследований",
+      "source": "Статья · Selectel (Habr) «Как аргументировать дизайн-решение без исследований и конфликтов»",
+      "url": "https://habr.com/ru/companies/selectel/articles/886650/",
+      "lang": "RU",
+      "duration": 25,
+      "timer": 15,
+      "how": "Твёрдые опоры для защиты решений без вкусовщины: цель бизнеса, частота сценария, эвристики, гайдлайны, гештальт, цена ошибки и доступность.",
+      "task": "<p>К <strong>одному спорному UI-решению</strong> напиши <strong>3 спокойных аргумента без слов «красивее», «чище», «удобнее» и «мне кажется»</strong> + 1 партнёрский вопрос стейкхолдеру.</p>",
+      "check": "<ul><li><strong>Сильный тон:</strong> не защищаешь свой макет, а вместе со стейкхолдером защищаешь цель пользователя и бизнеса.</li></ul>",
+      "fields": [
+        {
+          "key": "arg",
+          "label": "Суть спора + 3 объективных аргумента + партнёрский вопрос",
+          "hint": "Опора на цель, частоту и цену ошибки."
+        }
+      ],
+      "audit": [
+        "Не использовал вкусовые оценки",
+        "Курс 1 полностью пройден!"
+      ],
+      "num": 19,
+      "track": "product",
+      "trackLabel": "Продуктовое мышление",
+      "trackShort": "Продукт",
+      "trackIcon": "🧭",
+      "seq": 48,
+      "sprint": 8
+    },
+    {
+      "id": "w15",
+      "mod": "w4",
+      "title": "Полный прогон 1 (35 мин): Каталог Spotify для Mac",
+      "source": "Книга Дашинского (PDF) · Глава 5, стр. 147",
+      "url": "",
+      "lang": "EN",
+      "duration": 35,
+      "timer": 35,
+      "how": "Боевой 35-минутный прогон <strong>вслух</strong>. Тайминг: 5 м постановка → 6 м вопросы → 7 м идеи → 11 м решение → 6 м сбои и метрики.",
+      "task": "<p>Spotify даёт артистам нативное Mac-приложение для управления каталогом (альбомы, обложки, тексты, мерч). Прогони всю задачу за 35 минут вслух с фокусом на структуру, массовые правки и проверку перед релизом.</p>",
+      "check": "<ul><li><strong>Сильный скелет:</strong> иерархия (Артист → Релизы → Треки → Мерч), пакетные правки, предпросмотр мобилки и чек-лист ошибок до публикации.</li></ul>",
+      "fields": [
+        {
+          "key": "r1",
+          "label": "Конспект прогона: вопросы → идеи → Mac-решение → сбои и метрики",
+          "hint": "Отметь в конце, как держался темп."
+        }
+      ],
+      "audit": [
+        "Проговорил задачу вслух за 35 минут",
+        "Использовал сильные стороны Mac-приложения"
+      ],
+      "num": 15,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 49,
+      "sprint": 9
+    },
+    {
+      "id": "a16",
+      "mod": "a4",
+      "title": "Research-in-the-Loop: исследования на скорости ИИ",
+      "source": "Статья · NN/g «Research-In-The-Loop» (дек 2026)",
+      "url": "https://www.nngroup.com/articles/research-in-the-loop/",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 15,
+      "how": "Как не выкидывать UX-исследования, когда фичи с ИИ собираются за дни: команда заранее зашивает гипотезу, признаки успеха/вреда и сбор данных прямо в спецификацию фичи.",
+      "task": "<p>Допиши к спецификации своего AI-сценария короткий блок <strong>Research-in-the-Loop</strong>: какие <strong>3 события</strong> агент должен сразу залогировать (признак успеха, признак вреда, доля ручных правок за ИИ).</p>",
+      "check": "<ul><li><strong>Важно:</strong> дашборд покажет, ЧТО люди откатили, но ПОЧЕМУ — по-прежнему выясняет живой разговор с пользователем.</li></ul>",
+      "fields": [
+        {
+          "key": "ritl",
+          "label": "Блок Research-in-the-Loop: гипотеза + 3 события + сигнал на живое интервью",
+          "hint": "Конкретные измеримые события."
+        }
+      ],
+      "audit": [
+        "Понял модель Research-in-the-Loop",
+        "Вшил блок проверки прямо в спецификацию"
+      ],
+      "num": 16,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 50,
+      "sprint": 9
+    },
+    {
+      "id": "w16",
+      "mod": "w4",
+      "title": "Полный прогон 2 (35 мин): Воронка Enterprise Gmail",
+      "source": "Книга Дашинского (PDF) · Глава 5, стр. 147–148",
+      "url": "",
+      "lang": "EN",
+      "duration": 35,
+      "timer": 35,
+      "how": "Тренировка на <strong>редизайн готовой сложной воронки</strong> (а не с нуля!): диагностика узкого места (PURE) + пересборка шагов.",
+      "task": "<p>Регистрация малого бизнеса в Enterprise Gmail требует настройки домена, DNS, биллинга и команды — многие отваливаются. Пересобери онбординг за 35 минут вслух.</p>",
+      "check": "<ul><li><strong>Сильный ход:</strong> дать начать работу за 2 мин на временном адресе, отложить DNS на позже и добавить кнопку «Отправить инструкцию сисадмину».</li></ul>",
+      "fields": [
+        {
+          "key": "r2",
+          "label": "Диагностика воронки → пересобранные шаги → крайние случаи и метрики",
+          "hint": "Как быстрее довести до первой ценности?"
+        }
+      ],
+      "audit": [
+        "Сделал чёткую диагностику до правок",
+        "Проговорил решение за 35 минут"
+      ],
+      "num": 16,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 51,
+      "sprint": 9
+    },
+    {
+      "id": "a17",
+      "mod": "a4",
+      "title": "The Rise of the Model Designer: проектируем evals",
+      "source": "Статья · Бэррон Вебстер (Figma) «The Rise of the Model Designer» (янв 2026)",
+      "url": "https://www.aidesignfieldguide.com/articles/barron-webster",
+      "lang": "EN",
+      "duration": 25,
+      "timer": 15,
+      "how": "Сильный разбор того, как меняется роль сеньора в ИИ-продуктах: вместо отрисовки всех экранов ты проектируешь поведение модели, её инструменты и <strong>evals</strong> (критерии оценки качества).",
+      "task": "<p>Для своей AI-функции сформулируй <strong>4 конкретных eval-критерия</strong>: 2 признака отличного результата модели и 2 критических провала, при которых ответ нельзя показывать пользователю.</p>",
+      "check": "<ul><li><strong>Уровень 2027:</strong> дизайнер, приходящий к команде со спецификацией и eval-критериями качества, говорит на одном языке с AI-инженерами.</li></ul>",
+      "fields": [
+        {
+          "key": "ev",
+          "label": "4 eval-критерия (2 признака качества + 2 стоп-провала)",
+          "hint": "Проверяемо и без абстракций."
+        }
+      ],
+      "audit": [
+        "Понял роль Model Designer и evals",
+        "Сформулировал 4 критерия оценки модели"
+      ],
+      "num": 17,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 52,
+      "sprint": 9
+    },
+    {
+      "id": "w17",
+      "mod": "w4",
+      "title": "Полный прогон 3 (35 мин): Редизайн LinkedIn или Airbnb",
+      "source": "Книга Дашинского (PDF) · Глава 5, стр. 139 (LinkedIn) или стр. 148 (Airbnb)",
+      "url": "",
+      "lang": "EN",
+      "duration": 35,
+      "timer": 35,
+      "how": "Финальный прогон курса на выбор: улучшить поиск работы в LinkedIn (стр. 139) или поиск жилья в Airbnb (стр. 148).",
+      "task": "<p>Прогони выбранный кейс целиком за <strong>35 минут вслух</strong>: цель и узкое место → сегмент → 3–4 идеи (включая уместный AI UX) → решение → сбои → метрики.</p>",
+      "check": "<ul><li><strong>Итог:</strong> ты спокойно ведёшь и текстовые задачи с нуля, и редизайн сложных готовых интерфейсов.</li></ul>",
+      "fields": [
+        {
+          "key": "r3",
+          "label": "Итоговый конспект прогона + 3 главных сдвига за весь Курс 2",
+          "hint": "Что уже даётся уверенно на автомате?"
+        }
+      ],
+      "audit": [
+        "Прошёл финальный 35-минутный прогон",
+        "Курс 2 полностью пройден!"
+      ],
+      "num": 17,
+      "track": "whiteboard",
+      "trackLabel": "Вайтборд и UI-крафт",
+      "trackShort": "Вайтборд / UI",
+      "trackIcon": "🎯",
+      "seq": 53,
+      "sprint": 9
+    },
+    {
+      "id": "a18",
+      "mod": "a4",
+      "title": "Mirror mode + сборка итогового живого прототипа",
+      "source": "Статья · Мэтт Стрём-Аун «Mirror mode» (дек 2026)",
+      "url": "https://mattstromawn.com/writing/mirror-mode/",
+      "lang": "EN",
+      "duration": 45,
+      "timer": 30,
+      "how": "Зрелый Git-воркфлоу для дизайнера в коде: отдельная ветка <code>prototype</code> с регулярным rebase от <code>main</code> и моками API поверх реальных данных — без разрыва с продакшеном.",
+      "task": "<p>Собери <strong>1 цельный мини-прототип в коде</strong> по своему AI-сценарию из Модуля 4, пройдя весь новый стек: короткая спецификация + <code>DESIGN.md</code> → переключение состояний («Норма / Неуверенность / Откат») → 1 раунд правок через Notate/Agentation → аудит агентом-критиком.</p>",
+      "check": "<ul><li><strong>Финал Курса 3:</strong> у тебя в руках зрелый системный AI-стек продуктового дизайнера 2027 года — от контекста и скиллов до живого проверенного прототипа.</li></ul>",
+      "fields": [
+        {
+          "key": "fin",
+          "label": "Что собрал в итоговом прототипе + мой личный AI-стек 2027 (топ-5)",
+          "hint": "Оставь только те инструменты, которые реально легли в руку."
+        }
+      ],
+      "audit": [
+        "Собрал 1 живой прототип по всему стеку",
+        "Курс 3 полностью пройден!"
+      ],
+      "num": 18,
+      "track": "ai",
+      "trackLabel": "Дизайнер × ИИ 2027",
+      "trackShort": "ИИ-стек",
+      "trackIcon": "🤖",
+      "seq": 54,
+      "sprint": 9
+    }
+  ]
+};
+const STORAGE_KEY = "pd2027_single_course_v1";
+
+let state = loadState();
+let currentSeq = state.lastSeq || 1;
+let activeFilter = "all";
+let openSprints = new Set([getLessonBySeq(currentSeq).sprint]);
+
+let timerSec = 15 * 60;
+let timerInterval = null;
+let timerRunning = false;
+
+function loadState() {
+  let base = { done: {}, answers: {}, audits: {}, lastSeq: 1, theme: "light" };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return Object.assign(base, p, {
+        done: p.done || {},
+        answers: p.answers || {},
+        audits: p.audits || {}
+      });
+    }
+    const prev = localStorage.getItem("pd2027_3courses_v1") || localStorage.getItem("pd2027_workbook_v2");
+    if (prev) {
+      const parsed = JSON.parse(prev);
+      if (parsed.theme) base.theme = parsed.theme;
+    }
+  } catch (e) {}
+  return base;
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  const el = document.getElementById("saveInd");
+  if (el) el.textContent = "Сохранено · " + new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2300);
+}
+
+function getLessonBySeq(seq) {
+  return COURSE.lessons.find(l => l.seq === seq) || COURSE.lessons[0];
+}
+
+function hasNotes(id) {
+  const ans = state.answers[id] || {};
+  return Object.values(ans).some(v => (v || "").trim().length > 0);
+}
+
+function renderSidebar() {
+  const tree = document.getElementById("sidebarTree");
+  tree.innerHTML = "";
+
+  const totalDone = COURSE.lessons.filter(l => state.done[l.id]).length;
+  const total = COURSE.lessons.length;
+  document.getElementById("progText").textContent = `${totalDone} / ${total}`;
+  document.getElementById("progFill").style.width = `${Math.round((totalDone / total) * 100)}%`;
+
+  COURSE.sprints.forEach(sp => {
+    const items = COURSE.lessons.filter(l => l.sprint === sp.num);
+    const doneCnt = items.filter(l => state.done[l.id]).length;
+    const isOpen = openSprints.has(sp.num) || activeFilter !== "all";
+
+    const grp = document.createElement("div");
+    grp.className = "sprint-group" + (isOpen ? " open" : "");
+
+    const head = document.createElement("button");
+    head.className = "sprint-toggle";
+    head.innerHTML = `
+      <span class="sprint-toggle-left">
+        <span class="sprint-chev">${isOpen ? "▾" : "▸"}</span>
+        <span class="sprint-name">${sp.title}</span>
+      </span>
+      <span class="sprint-stat ${doneCnt === items.length ? "all-done" : ""}">${doneCnt}/${items.length}</span>
+    `;
+    head.addEventListener("click", () => {
+      if (openSprints.has(sp.num)) openSprints.delete(sp.num);
+      else openSprints.add(sp.num);
+      renderSidebar();
+    });
+    grp.appendChild(head);
+
+    const list = document.createElement("div");
+    list.className = "sprint-items";
+
+    items.forEach(l => {
+      const btn = document.createElement("button");
+      const dimmed = activeFilter !== "all" && l.track !== activeFilter;
+      btn.className = "les-row"
+        + (l.seq === currentSeq ? " active" : "")
+        + (state.done[l.id] ? " done" : "")
+        + (hasNotes(l.id) ? " has-note" : "")
+        + (dimmed ? " dimmed" : "");
+      btn.innerHTML = `
+        <span class="les-status">${state.done[l.id] ? "✓" : ""}</span>
+        <span class="les-row-body">
+          <div class="les-row-title">${l.seq}. ${l.title}</div>
+          <div class="les-row-meta">
+            <span class="tdot ${l.track}"></span>
+            <span>${l.trackShort}</span>
+            <span>·</span>
+            <span>${l.duration} мин</span>
+          </div>
+        </span>
+      `;
+      btn.addEventListener("click", () => selectLesson(l.seq));
+      list.appendChild(btn);
+    });
+
+    grp.appendChild(list);
+    tree.appendChild(grp);
+  });
+}
+
+function selectLesson(seq, scrollTop) {
+  const l = getLessonBySeq(seq);
+  currentSeq = l.seq;
+  state.lastSeq = l.seq;
+  openSprints.add(l.sprint);
+  saveState();
+  stopTimer();
+
+  const sp = COURSE.sprints.find(s => s.num === l.sprint);
+  document.getElementById("topCrumb").innerHTML = `<strong>Спринт ${sp.num}</strong> · Урок ${l.seq} из ${COURSE.lessons.length}`;
+
+  const tr = document.getElementById("lesTrack");
+  tr.className = "track-badge " + l.track;
+  tr.textContent = `${l.trackIcon} ${l.trackLabel}`;
+
+  document.getElementById("lesMeta").textContent = `Урок ${l.seq} из ${COURSE.lessons.length} · ~${l.duration} мин · ${l.lang}`;
+  document.getElementById("lesTitle").textContent = l.title;
+  document.getElementById("lesSource").textContent = l.source;
+  document.getElementById("lesHow").innerHTML = l.how;
+
+  const linkEl = document.getElementById("lesLink");
+  const trBtn = document.getElementById("btnTranslate");
+  if (l.url) {
+    linkEl.href = l.url;
+    linkEl.style.display = "inline-flex";
+  } else {
+    linkEl.style.display = "none";
+  }
+  const showTr = l.lang === "EN" && !!l.url;
+  trBtn.style.display = showTr ? "inline-flex" : "none";
+  document.getElementById("lesActions").style.display = (l.url || showTr) ? "flex" : "none";
+
+  document.getElementById("lesTask").innerHTML = l.task;
+
+  const revBtn = document.getElementById("revealBtn");
+  const revContent = document.getElementById("revealContent");
+  revContent.classList.remove("open");
+  revBtn.textContent = "▸ Показать ориентир / пример разбора (открой после того, как напишешь сам)";
+  revContent.innerHTML = l.check;
+
+  setTimerMinutes(l.timer);
+
+  const wb = document.getElementById("wbFields");
+  wb.innerHTML = "";
+  const ans = state.answers[l.id] || {};
+  l.fields.forEach(f => {
+    const div = document.createElement("div");
+    div.className = "field";
+    const taId = `ta_${l.id}_${f.key}`;
+    div.innerHTML = `
+      <label for="${taId}">${f.label}</label>
+      <div class="hint">${f.hint}</div>
+      <textarea id="${taId}" placeholder="Пиши коротко, своими словами…"></textarea>
+    `;
+    const ta = div.querySelector("textarea");
+    ta.value = ans[f.key] || "";
+    ta.addEventListener("input", () => {
+      if (!state.answers[l.id]) state.answers[l.id] = {};
+      state.answers[l.id][f.key] = ta.value;
+      saveState();
+      renderSidebar();
+    });
+    wb.appendChild(div);
+  });
+
+  const auditBox = document.getElementById("auditList");
+  auditBox.innerHTML = "";
+  const aud = state.audits[l.id] || {};
+  l.audit.forEach((text, i) => {
+    const lbl = document.createElement("label");
+    lbl.className = "chk-item";
+    lbl.innerHTML = `<input type="checkbox" ${aud[i] ? "checked" : ""}><span>${text}</span>`;
+    lbl.querySelector("input").addEventListener("change", (e) => {
+      if (!state.audits[l.id]) state.audits[l.id] = {};
+      state.audits[l.id][i] = e.target.checked;
+      saveState();
+    });
+    auditBox.appendChild(lbl);
+  });
+
+  const btnMain = document.getElementById("btnCompleteNext");
+  const isLast = l.seq === COURSE.lessons.length;
+  if (state.done[l.id]) {
+    btnMain.className = "btn success";
+    btnMain.textContent = isLast ? "✓ Курс завершён (снять)" : `✓ Пройдено · К уроку ${l.seq + 1} →`;
+  } else {
+    btnMain.className = "btn primary";
+    btnMain.textContent = isLast ? "✓ Завершить курс" : "✓ Завершить и дальше →";
+  }
+
+  document.getElementById("btnPrev").disabled = l.seq <= 1;
+
+  renderSidebar();
+  closeMobileSidebar();
+  if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function isMobileView() {
+  return window.innerWidth <= 920;
+}
+function closeMobileSidebar() {
+  document.getElementById("sidebar").classList.remove("mobile-open");
+  document.getElementById("sbBackdrop").classList.remove("open");
+}
+function toggleSidebar() {
+  const sb = document.getElementById("sidebar");
+  if (isMobileView()) {
+    const opening = !sb.classList.contains("mobile-open");
+    sb.classList.toggle("mobile-open", opening);
+    document.getElementById("sbBackdrop").classList.toggle("open", opening);
+  } else {
+    sb.classList.toggle("collapsed");
+  }
+}
+
+function formatClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+function updateClockUI() {
+  const el = document.getElementById("timerDisplay");
+  el.textContent = formatClock(timerSec);
+  el.classList.toggle("done-ring", timerSec === 0);
+}
+function setTimerMinutes(m) {
+  stopTimer();
+  timerSec = m * 60;
+  updateClockUI();
+}
+function stopTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  timerRunning = false;
+  document.getElementById("timerToggle").textContent = "Старт";
+}
+function toggleTimer() {
+  if (timerRunning) { stopTimer(); return; }
+  if (timerSec <= 0) timerSec = getLessonBySeq(currentSeq).timer * 60;
+  timerRunning = true;
+  document.getElementById("timerToggle").textContent = "Пауза";
+  timerInterval = setInterval(() => {
+    timerSec = Math.max(0, timerSec - 1);
+    updateClockUI();
+    if (timerSec === 0) {
+      stopTimer();
+      showToast("Время вышло! Можно открыть ориентир.");
+    }
+  }, 1000);
+}
+
+function copyText(txt, ok) {
+  navigator.clipboard.writeText(txt).then(() => showToast(ok)).catch(() => showToast("Не удалось скопировать — используй ⬇ .md"));
+}
+
+function buildMarkdown() {
+  const lines = [
+    "# Воркбук · Продуктовый дизайнер 2027 (54 урока)",
+    `Дата экспорта: ${new Date().toLocaleDateString("ru-RU")}`,
+    ""
+  ];
+  COURSE.sprints.forEach(sp => {
+    lines.push(`# ${sp.title}`);
+    lines.push("");
+    COURSE.lessons.filter(l => l.sprint === sp.num).forEach(l => {
+      const ans = state.answers[l.id] || {};
+      const hasAny = Object.values(ans).some(v => (v || "").trim().length > 0);
+      const st = state.done[l.id] ? "✅ Пройдено" : "⬜ В процессе";
+      lines.push(`## Урок ${l.seq}. ${l.title} (${l.trackIcon} ${l.trackShort}) — ${st}`);
+      lines.push(`*Материал:* ${l.source}${l.url ? ` (${l.url})` : ""}`);
+      lines.push("");
+      if (hasAny) {
+        l.fields.forEach(f => {
+          const val = (ans[f.key] || "").trim();
+          if (val) {
+            lines.push(`### ${f.label}`);
+            lines.push(val);
+            lines.push("");
+          }
+        });
+      } else {
+        lines.push("_Записей пока нет._\n");
+      }
+      lines.push("---\n");
+    });
+  });
+  return lines.join("\n");
+}
+
+function downloadMarkdown() {
+  const md = buildMarkdown();
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `workbook-pd2027-${new Date().toISOString().slice(0, 10)}.md`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Воркбук скачан в .md!");
+}
+
+function openJournal() {
+  const body = document.getElementById("journalBody");
+  body.innerHTML = "";
+  let count = 0;
+  COURSE.lessons.forEach(l => {
+    const ans = state.answers[l.id] || {};
+    const filled = l.fields.filter(f => (ans[f.key] || "").trim().length > 0);
+    if (filled.length === 0 && !state.done[l.id]) return;
+    count++;
+    const card = document.createElement("div");
+    card.className = "journal-entry";
+    let h = `<h4>${state.done[l.id] ? "✅" : "📝"} Урок ${l.seq}. ${l.title} (${l.trackIcon} ${l.trackShort})</h4>`;
+    if (filled.length === 0) {
+      h += `<div style="font-size:13px;color:var(--ink-dim);">Отмечен пройденным без текстовых заметок.</div>`;
+    } else {
+      filled.forEach(f => {
+        const safe = (ans[f.key] || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        h += `<div class="journal-qa"><b>${f.label}</b><div>${safe}</div></div>`;
+      });
+    }
+    card.innerHTML = h;
+    body.appendChild(card);
+  });
+  if (count === 0) {
+    body.innerHTML = `<p style="color:var(--ink-dim);">Пока записей нет — начни с Урока 1, и все твои ответы автоматически соберутся здесь.</p>`;
+  }
+  document.getElementById("journalModal").classList.add("open");
+}
+
+function applyTheme(t) {
+  state.theme = t;
+  if (t === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.getElementById("btnTheme").textContent = "☀️";
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+    document.getElementById("btnTheme").textContent = "🌙";
+  }
+  saveState();
+}
+
+document.getElementById("btnToggleSb").addEventListener("click", toggleSidebar);
+document.getElementById("btnCloseMobSb").addEventListener("click", closeMobileSidebar);
+document.getElementById("sbBackdrop").addEventListener("click", closeMobileSidebar);
+
+document.getElementById("btnCopySync").addEventListener("click", () => {
+  try {
+    const json = JSON.stringify(state);
+    const b64 = btoa(unescape(encodeURIComponent(json)));
+    copyText("PD27:" + b64, "Код прогресса скопирован! Вставь его на другом устройстве.");
+  } catch (e) {
+    showToast("Не удалось создать код переноса");
+  }
+});
+
+document.getElementById("btnImportSync").addEventListener("click", () => {
+  const raw = window.prompt("Вставь код прогресса (начинается с PD27:):");
+  if (!raw || !raw.trim()) return;
+  try {
+    const clean = raw.trim().replace(/^PD27:/, "");
+    const decoded = decodeURIComponent(escape(atob(clean)));
+    const parsed = JSON.parse(decoded);
+    if (!parsed || typeof parsed !== "object" || !parsed.done) throw new Error("bad");
+    state = Object.assign(state, parsed, {
+      done: parsed.done || {},
+      answers: parsed.answers || {},
+      audits: parsed.audits || {}
+    });
+    saveState();
+    applyTheme(state.theme || "light");
+    selectLesson(state.lastSeq || 1, false);
+    openJournal();
+    showToast("Прогресс успешно загружен!");
+  } catch (e) {
+    showToast("Неверный формат кода — проверь, что скопировал полностью.");
+  }
+});
+
+document.querySelectorAll(".f-pill").forEach(p => {
+  p.addEventListener("click", () => {
+    activeFilter = p.dataset.filter;
+    document.querySelectorAll(".f-pill").forEach(x => x.classList.toggle("active", x === p));
+    renderSidebar();
+  });
+});
+
+document.getElementById("revealBtn").addEventListener("click", () => {
+  const c = document.getElementById("revealContent");
+  const open = c.classList.toggle("open");
+  document.getElementById("revealBtn").textContent = open
+    ? "▾ Скрыть ориентир"
+    : "▸ Показать ориентир / пример разбора (открой после того, как напишешь сам)";
+});
+
+document.getElementById("timerToggle").addEventListener("click", toggleTimer);
+document.getElementById("timerReset").addEventListener("click", () => setTimerMinutes(getLessonBySeq(currentSeq).timer));
+
+document.getElementById("btnCompleteNext").addEventListener("click", () => {
+  const l = getLessonBySeq(currentSeq);
+  const wasDone = !!state.done[l.id];
+  if (!wasDone) {
+    state.done[l.id] = true;
+    saveState();
+    showToast(`Урок ${l.seq} завершён!`);
+    if (l.seq < COURSE.lessons.length) {
+      selectLesson(l.seq + 1, true);
+    } else {
+      selectLesson(l.seq, false);
+    }
+  } else {
+    if (l.seq < COURSE.lessons.length) {
+      selectLesson(l.seq + 1, true);
+    } else {
+      state.done[l.id] = false;
+      saveState();
+      selectLesson(l.seq, false);
+    }
+  }
+});
+
+document.getElementById("btnPrev").addEventListener("click", () => {
+  if (currentSeq > 1) selectLesson(currentSeq - 1, true);
+});
+
+document.getElementById("btnCopyReview").addEventListener("click", () => {
+  const l = getLessonBySeq(currentSeq);
+  const ans = state.answers[l.id] || {};
+  let body = "";
+  l.fields.forEach(f => { body += `\n### ${f.label}\n${(ans[f.key] || "— (не заполнено)").trim()}\n`; });
+  const p = `Как мой персональный ментор, дай спокойный и конструктивный разбор моего задания.\n\nУрок ${l.seq}: ${l.title} (${l.trackLabel})\nМатериал: ${l.source}\n\nМои записи:${body}\n\nРазбери коротко по 3 пунктам:\n1. Что получилось сильно и системно.\n2. Где можно усилить формулировку, логику или решение.\n3. Один конкретный пример усиления.`;
+  copyText(p, "Ответ + промпт на разбор скопированы!");
+});
+
+document.getElementById("btnCopyExtra").addEventListener("click", () => {
+  const l = getLessonBySeq(currentSeq);
+  const p = `Как мой персональный методолог, я прошёл Урок ${l.seq} «${l.title}» (${l.source}).\n\nПридумай для меня ещё 1 свежее практическое мини-задание на 15–20 минут в новом домене, чтобы глубже закрепить именно этот навык, и задай 2 критерия самопроверки.`;
+  copyText(p, "Запрос на доп. мини-задание скопирован!");
+});
+
+document.getElementById("btnTranslate").addEventListener("click", () => {
+  const l = getLessonBySeq(currentSeq);
+  const p = `Сделай спокойную прикладную выжимку на русском языке по материалу «${l.title}» (${l.url}) для опытного продуктового дизайнера: 5–7 главных мыслей без воды, 1–2 конкретных примера и на что опереться в практике.`;
+  copyText(p, "Промпт для выжимки на русском скопирован!");
+});
+
+document.getElementById("btnExport").addEventListener("click", downloadMarkdown);
+document.getElementById("btnExportFromModal").addEventListener("click", downloadMarkdown);
+document.getElementById("btnGuide").addEventListener("click", () => document.getElementById("guideModal").classList.add("open"));
+document.getElementById("btnJournal").addEventListener("click", openJournal);
+document.getElementById("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.addEventListener("click", () => document.getElementById(b.dataset.close).classList.remove("open"));
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+applyTheme(state.theme || "light");
+const hashMatch = location.hash.match(/^#u(\d+)$/);
+selectLesson(hashMatch ? parseInt(hashMatch[1], 10) : currentSeq, false);
+</script>
+</body>
+</html>
