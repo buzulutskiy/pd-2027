@@ -621,6 +621,208 @@
     font-weight: 650;
   }
 
+
+  /* EMBEDDED INTERACTIVE CHEATSHEET + QUIZ (PRACTICUM-STYLE) */
+  .quiz-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-tab {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 750;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.12s ease;
+  }
+  .q-tab:hover { border-color: var(--ink); color: var(--ink); }
+  .q-tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .q-tab .q-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+
+  .q-panel { display: none; }
+  .q-panel.active { display: block; }
+
+  .cs-box { font-size: 14.3px; line-height: 1.62; color: var(--ink-soft); }
+  .cs-lead {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--t-product-bg);
+    border: 1px solid color-mix(in srgb, var(--t-product) 28%, transparent);
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .cs-box h4 {
+    margin: 14px 0 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cs-box ol, .cs-box ul { margin: 0 0 12px 20px; padding: 0; }
+  .cs-box li { margin-bottom: 6px; }
+  .cs-box strong { color: var(--ink); }
+
+  .q-score-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+    margin-bottom: 14px;
+    background: var(--surface);
+  }
+  .q-card-num {
+    font-size: 11.2px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-dim);
+    margin-bottom: 5px;
+  }
+  .q-card-text {
+    font-size: 14.6px;
+    font-weight: 750;
+    color: var(--ink);
+    line-height: 1.48;
+    margin-bottom: 11px;
+  }
+  .q-opts { display: flex; flex-direction: column; gap: 7px; }
+  .q-opt {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.8px;
+    line-height: 1.45;
+    padding: 9px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    transition: all 0.12s ease;
+  }
+  .q-opt:hover { border-color: var(--ink); }
+  .q-opt-letter {
+    font-weight: 850;
+    font-size: 12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-opt.correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: var(--ink);
+  }
+  .q-opt.correct .q-opt-letter { background: var(--green); border-color: var(--green); color: #fff; }
+  [data-theme="dark"] .q-opt.correct .q-opt-letter { color: #0a1f10; }
+  .q-opt.wrong {
+    background: rgba(220, 38, 38, 0.09);
+    border-color: #dc2626;
+    color: var(--ink);
+  }
+  .q-opt.wrong .q-opt-letter { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .q-why {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13.3px;
+    line-height: 1.52;
+    background: var(--surface-soft);
+    border-left: 3px solid var(--green);
+    color: var(--ink-soft);
+  }
+  .q-why.is-wrong { border-left-color: #dc2626; }
+
+  .pr-ctx {
+    font-size: 13px;
+    color: var(--ink-dim);
+    margin-bottom: 6px;
+  }
+  .pr-bad {
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: rgba(217, 119, 6, 0.09);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.48;
+  }
+  .pr-ta-sm { min-height: 54px !important; }
+  .pr-ta-md { min-height: 78px !important; }
+  .pr-rev-btn {
+    margin-top: 10px;
+    background: transparent;
+    border: 1px dashed var(--border-strong);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .pr-rev-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .pr-rev-box {
+    display: none;
+    margin-top: 9px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: var(--green-bg);
+    border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+    font-size: 13.4px;
+    line-height: 1.54;
+    color: var(--ink);
+  }
+  .pr-rev-box.open { display: block; }
+  .q-next-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
   /* SELF-CHECK + CHECKLIST */
   .reveal-btn {
     width: 100%;
@@ -886,12 +1088,13 @@
           <div class="source-actions" id="lesActions">
             <a class="btn subtle" id="lesLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">↗ Открыть материал</a>
             <button class="btn subtle" id="btnTranslate" style="display:none;">🌐 Выжимка на русском</button>
+            <button class="btn primary" id="btnGoQuiz" style="display:none;padding:6px 12px;font-size:12.8px;">🧪 Шпаргалка и тест ↓</button>
           </div>
         </div>
       </section>
 
       <!-- STEP 2: PRACTICE + WORKBOOK -->
-      <section class="step-section">
+      <section class="step-section" id="practiceSection">
         <div class="step-header">
           <span class="step-label"><span class="step-num">2</span> Выполни практику</span>
           <div class="mini-timer">
@@ -902,6 +1105,7 @@
         </div>
         <div class="practice-card">
           <div class="task-text" id="lesTask"></div>
+          <div id="quizContainer" style="display:none;"></div>
           <div id="wbFields"></div>
           <div class="save-line" id="saveInd">Автосохранение включено</div>
         </div>
@@ -1120,10 +1324,10 @@ const COURSE = {
       "source": "Книга «Спроси маму» · Глава 1 «Тест для мамы»",
       "url": "",
       "lang": "RU",
-      "duration": 25,
-      "timer": 15,
-      "how": "Прочитай только Главу 1 (~12 мин), особенно таблицу «Хороший вопрос / плохой вопрос». Запомни 3 критерия: спрашивай про жизнь собеседника, про конкретный прошлый опыт, а не про будущее и свою идею.",
-      "task": "<p>Перепиши <strong>4 типовых слабых вопроса</strong> в сильные вопросы о прошлых фактах:</p><ol><li>«Вам было бы удобно, если мы добавим умный поиск?»</li><li>«Вы бы пользовались этим разделом каждую неделю?»</li><li>«Какую функцию вы бы хотели видеть в новом кабинете?»</li><li>«Вашей команде понравится такая утренняя сводка?»</li></ol>",
+      "duration": 35,
+      "timer": 20,
+      "how": "<p>Прочитай Главу 1 («Тест для мамы» + раздел «Хороший вопрос / плохой вопрос») в книге <em>«Спроси маму»</em>. Запомни три опоры: говори о жизни собеседника (не о своей идее), спрашивай о конкретике в прошлом (не о мнениях и «купили бы?»), больше слушай.</p><p>Ниже прямо внутри урока встроена <strong>шпаргалка с ключевыми понятиями</strong> и полноценный <strong>двухчастный тест</strong>: 10 вопросов на понимание теории + 8 боевых вопросов на переформулировку.</p>",
+      "task": "<p>Сначала за 2–3 минуты пробегись по <strong>📌 Шпаргалке</strong>, затем пройди <strong>🧠 Часть 1 (Теория · 10 вопросов)</strong> и закрепи рукой в <strong>✍️ Части 2 (Практика · 8 переформулировок)</strong>.</p>",
       "check": "<ul><li><strong>1:</strong> «Как вы в последний раз искали нужную информацию — покажите шаг за шагом?»</li><li><strong>2:</strong> «Как часто на прошлой неделе возникала эта задача и чем вы её закрывали?»</li><li><strong>3:</strong> «Какая задача в продукте в последний раз отняла больше всего нервов?»</li><li><strong>4:</strong> «Как сейчас начинается рабочее утро команды — откуда вы узнаёте, что требует внимания?»</li></ul>",
       "fields": [
         {
@@ -1133,8 +1337,9 @@ const COURSE = {
         }
       ],
       "audit": [
-        "Прочитал Главу 1 «Спроси маму»",
-        "Переписал все 4 вопроса в вопросы о фактах"
+        "Прочитал Главу 1 («Тест для мамы» + «Хороший / плохой вопрос»)",
+        "Прошёл теоретический тест на понимание (Часть 1 · 10 вопросов)",
+        "Самостоятельно переформулировал все 8 вопросов (Часть 2) и сверился с эталоном"
       ],
       "num": 1,
       "track": "product",
@@ -1143,7 +1348,181 @@ const COURSE = {
       "trackIcon": "🧭",
       "seq": 1,
       "sprint": 1,
-      "stage": 1
+      "stage": 1,
+      "quiz": {
+        "title": "Тест и тренажёр по Главе 1 «Тест для мамы»",
+        "cheatsheet": "\n      <div class=\"cs-lead\">\n        <strong>Главная идея главы:</strong> никто не обязан говорить тебе правду — люди будут мягко врать, чтобы не обидеть тебя. <strong>Плохое интервью хуже, чем отсутствие интервью</strong>: оно даёт ложную уверенность (как «убеждать пьяного, что он трезв»).\n      </div>\n      <h4>Три правила «Теста для мамы»</h4>\n      <ol>\n        <li><strong>Говори о жизни собеседника, а не о своей идее</strong> (в идеале человек даже не догадывается, что у тебя есть идея).</li>\n        <li><strong>Спрашивай о конкретике из прошлого</strong>, а не о мнениях, гипотезах и обещаниях на будущее.</li>\n        <li><strong>Меньше говори — больше слушай.</strong></li>\n      </ol>\n      <h4>Ключевые понятия и законы Главы 1</h4>\n      <ul>\n        <li><strong>Ложное подтверждение (false positive):</strong> комплимент или гипотетическое «да, купил бы!», которое ни к чему не обязывает собеседника, но толкает тебя делать ненужный продукт.</li>\n        <li><strong>«Обычно» vs «В последний раз»:</strong> вопрос «что вы <em>обычно</em> делаете?» даёт приглаженный пересказ («новости, судоку»). Вопрос «что делали <em>в последний раз</em>?» вытаскивает факты (искала жильё в Google, не знает про App Store).</li>\n        <li><strong>Разделение ролей (проблема vs решение):</strong> на стороне клиента — проблема, на твоей стороне — решение. Люди знают свои боли, но не знают, какой продукт им построить.</li>\n        <li><strong>Ложная проблема («катастрофа на словах»):</strong> клиент может кричать про «катастрофу», но вопросы <em>«каковы последствия?»</em> и <em>«что вы уже пытались сделать?»</em> показывают, что он даже не гуглил решение или закрыл боль стажёрами. <strong>Не искал сам → не купит у тебя.</strong></li>\n        <li><strong>Пас перед ударом в волейболе:</strong> «Каким должен быть продукт вашей мечты?» сам по себе плох (список хотелок), но полезен как заход, если сразу копать: <em>«Зачем вам эта функция? Какую цель она закрывает?»</em></li>\n        <li><strong>Ценовой ориентир вместо гипотетической цены:</strong> «сколько бы вы заплатили?» всегда врёт. Ценность видна по тому, <strong>сколько денег и времени человек тратит сейчас</strong> (£100 за костыль vs £120 000 агентству).</li>\n        <li><strong>Сигнал рекомендации:</strong> если в конце на вопрос <em>«С кем ещё мне стоит поговорить?»</em> человек уклоняется — либо боль для него не важна, либо ты вёл беседу навязчиво.</li>\n        <li><strong>«Костыль» новичка:</strong> <em>«Есть ли ещё вопросы, которые мне следовало бы задать?»</em> даёт собеседнику мягко направить тебя к важному, пока ты не знаешь отрасль.</li>\n        <li><strong>Полезный разговор:</strong> меняет твои решения — вместо размытой идеи появляются сегменты и риски (как с iPad: <em>нишевые рецепты для опытных через газеты</em> vs <em>базовые для новичков через App Store</em>).</li>\n      </ul>\n    ",
+        "theory": [
+          {
+            "q": "Почему в книге говорится, что плохо проведённое интервью хуже, чем вообще не общаться с клиентами?",
+            "opts": [
+              "Потому что оно отнимает время у разработки.",
+              "Потому что даёт ложное чувство уверенности, и ты перестаёшь быть осторожным.",
+              "Потому что портит репутацию бренда среди ранних клиентов.",
+              "Потому что собеседники запоминают сырую идею и уходят к конкурентам."
+            ],
+            "ans": 1,
+            "why": "Когда понимаешь, что мало знаешь, ты действуешь осторожно. А ложные комплименты толкают вложить время и деньги в провальную идею — Фитцпатрик сравнивает это с тем, чтобы «убеждать пьяного, что он трезв»."
+          },
+          {
+            "q": "В чём было главное отличие второго (успешного) разговора с мамой про iPad от первого (провального)?",
+            "opts": [
+              "Во втором разговоре сын заранее назвал более низкую цену, чтобы не пугать маму.",
+              "Во втором разговоре сын вообще не упоминал свою идею приложения и говорил только о жизни мамы.",
+              "Во втором разговоре сын попросил маму оценить прототип, а не идею на словах.",
+              "Во втором разговоре сын сразу пошёл с вопросами про кулинарные книги, минуя общие темы."
+            ],
+            "ans": 1,
+            "why": "Мама не смогла соврать, потому что вообще не знала, что у сына есть идея. Убрать упоминание своей идеи — самое простое и сильное улучшение интервью."
+          },
+          {
+            "q": "Ты спрашиваешь собеседника: «Какими функциями должен обладать продукт вашей мечты?» Какой вердикт даёт Роб Фитцпатрик?",
+            "opts": [
+              "Отличный вопрос — сразу даёт готовый список фич для MVP.",
+              "Ужасный вопрос — его нельзя задавать ни при каких обстоятельствах.",
+              "Неплохой вопрос, только если использовать его как «пас» и сразу копать мотивацию («зачем вам это?»).",
+              "Хороший вопрос, но только для B2B-клиентов, а не для обычных пользователей."
+            ],
+            "ans": 2,
+            "why": "В книге это сравнение с пасом перед ударом в волейболе: сам по себе список хотелок бесполезен, но если сразу спросить «почему это важно?» и «какую проблему это решает?», ты вытаскиваешь реальные мотивы и ограничения."
+          },
+          {
+            "q": "Во время интервью клиент машет руками и говорит: «У нас со сверкой отчётов просто КАТАСТРОФА, это бесит всех каждую неделю!» Что проверить в первую очередь?",
+            "opts": [
+              "Сколько денег он готов заплатить за инструмент, который уберёт эту катастрофу.",
+              "Какие функции должны быть в новом инструменте сверки.",
+              "Каковы реальные последствия этой ситуации и пытался ли он вообще как-то её решить сам.",
+              "С кем из его коллег нужно созвониться, чтобы подтвердить масштаб проблемы."
+            ],
+            "ans": 2,
+            "why": "Некоторые «катастрофы на словах» на деле не являются проблемами (в книге клиент пожал плечами: «мы просто бросили на это стажёров»). Если человек даже не искал решение сам, он не купит твоё."
+          },
+          {
+            "q": "Почему вопрос «Заплатили бы вы $50 за продукт, который решает задачу Y?» не становится хорошим, даже если назвать точную цифру $50?",
+            "opts": [
+              "Потому что $50 — слишком высокая цена для первого разговора.",
+              "Потому что цифры создают иллюзию надёжных данных, хотя это всё равно оптимистичная фантазия о будущем без обязательств.",
+              "Потому что клиент начнёт торговаться и собьёт тебе маржу.",
+              "Потому что о цене можно спрашивать только лицо, принимающее решение о бюджете."
+            ],
+            "ans": 1,
+            "why": "Цифры обманчиво выглядят как факты, но любой прогноз на будущее — это оптимистичная ложь. Надёжны только прошлые траты или реальный задаток/предзаказ."
+          },
+          {
+            "q": "Во втором разговоре мама сначала сказала про iPad: «Читаю новости, играю в судоку, общаюсь с подругами». Какой шаг сына вытащил реальный инсайт про поиск жилья в Google?",
+            "opts": [
+              "Он спросил: «А чем тебе НЕ нравится твой iPad?»",
+              "Он спросил: «А для чего ты использовала его в последний раз?»",
+              "Он попросил её открыть историю браузера и показать сайты.",
+              "Он спросил: «А какие приложения для путешествий ты знаешь?»"
+            ],
+            "ans": 1,
+            "why": "Вопрос про «обычно» даёт общий стереотипный ответ. Переход к конкретному последнему случаю («в последний раз») моментально вытаскивает реальное поведение и канал поиска."
+          },
+          {
+            "q": "Что даёт хороший вопрос «Как вы решаете эту проблему сейчас?» помимо понимания текущего процесса?",
+            "opts": [
+              "Готовый список конкурентов для копирования интерфейса.",
+              "Понимание, сколько клиент готов будет заплатить в следующем году.",
+              "Реальный ценовой ориентир — на что и сколько денег или усилий клиент тратит уже сейчас.",
+              "Повод сразу презентовать своё решение на контрасте с текущим."
+            ],
+            "ans": 2,
+            "why": "Люди редко честно назовут цену будущего продукта, но их текущие расходы (£100/мес за костыль vs £120 000/год агентству) сразу показывают масштаб реальной ценности."
+          },
+          {
+            "q": "В книге приводится пример с финансистами, которые просили улучшить мессенджер, а в итоге выяснилось, что им нужно решение вроде Dropbox. Какой вопрос докопался от «фичи» до настоящей цели?",
+            "opts": [
+              "«Сколько времени у вас уходит на переписку в день?»",
+              "«Какими мессенджерами вы пользовались раньше?»",
+              "«Почему вас это беспокоит?»",
+              "«Кто в компании оплачивает мессенджер?»"
+            ],
+            "ans": 2,
+            "why": "Вопрос «Почему вас это беспокоит?» переводит разговор от симптома («неудобная почта/чат») к реальной цели («нужна уверенность, что все смотрят актуальную версию файла»)."
+          },
+          {
+            "q": "В конце интервью собеседник тепло хвалил беседу, но на вопрос «С кем ещё мне стоит поговорить?» уклонился и никого не порекомендовал. Как правильно это понять?",
+            "opts": [
+              "Надо мягко настоять и попросить хотя бы 1–2 контакта завтра в письме.",
+              "Это норма — люди просто стесняются давать чужие контакты.",
+              "Это сигнал: либо проблема его на самом деле не волнует, либо ты вёл разговор формально/навязчиво — прошлые похвалы стоит делить на ноль.",
+              "Значит, нужно сначала показать ему готовый прототип, тогда он поделится контактами."
+            ],
+            "ans": 2,
+            "why": "Рекомендация — отличный лакмусовый тест. Не настаивай, а честно отметь для себя, что реальной боли или доверия в этом разговоре не было."
+          },
+          {
+            "q": "Какое утверждение точнее всего передаёт «сухой остаток» Главы 1 о ролях клиента и дизайнера/предпринимателя?",
+            "opts": [
+              "Клиенты лучше всех знают, какой продукт им нужен — наша задача точно записать их требования.",
+              "На стороне клиента — проблема, на твоей стороне — решение; ты собираешь факты о его жизни и ограничениях, а решение придумываешь сам.",
+              "Сначала нужно придумать решение, а потом на интервью аккуратно подвести клиента к тому, чтобы он его подтвердил.",
+              "На интервью вообще нельзя задавать наводящих вопросов — даже лёгкий толчок в нужную тему полностью портит данные."
+            ],
+            "ans": 1,
+            "why": "Клиенты владеют проблемой, мотивами и ограничениями, а ты отвечаешь за продукт. (Кстати, лёгкий направляющий толчок иногда допустим — как у сына с вопросом «Ты пользовалась для этого приложением?» — если он не навязывает комплимент идее.)"
+          }
+        ],
+        "practice": [
+          {
+            "id": "pr1",
+            "context": "Ты делаешь сервис планирования питания и списка покупок.",
+            "bad": "«Как вам кажется, приложение, которое само собирает меню на неделю и список продуктов, — это хорошая идея?»",
+            "trap": "Запрос мнения о твоей идее. Собеседник почти наверняка вежливо скажет «да, прикольно!», чтобы не обидеть тебя.",
+            "example": "«Расскажите, как вы в последний раз планировали еду на неделю и собирали список покупок? Что в этом процессе заняло больше всего времени или пошло не по плану?»"
+          },
+          {
+            "id": "pr2",
+            "context": "Ты делаешь B2B-сервис автоматического сбора закрывающих документов от подрядчиков.",
+            "bad": "«Вы бы купили сервис, который сам напоминает подрядчикам прислать акты и складывает их в одну папку?»",
+            "trap": "Гипотетический вопрос о покупке в будущем («бы») + навязывание своего решения. Люди чрезмерно оптимистичны насчёт будущего.",
+            "example": "«Как вы закрывали акты с подрядчиками в прошлом месяце — шаг за шагом? Сколько часов ушло на напоминания и поиск файлов, и пробовали ли вы уже как-то это автоматизировать?»"
+          },
+          {
+            "id": "pr3",
+            "context": "Ты делаешь трекер привычек и фокуса для фрилансеров.",
+            "bad": "«Сколько в месяц вы готовы были бы платить за умный трекер задач?»",
+            "trap": "Гипотетическая цена: названная цифра выглядит правдоподобно, но никак не связана с реальной готовностью платить.",
+            "example": "«Какими инструментами для задач и фокуса вы пользуетесь сейчас? Есть ли среди них платные подписки, и за что именно вы решили за них заплатить?»"
+          },
+          {
+            "id": "pr4",
+            "context": "Ты делаешь приложение для владельцев собак (поиск проверенных выгульщиков).",
+            "bad": "«Вы ведь тоже терпеть не можете, когда задерживаетесь на работе, а собаку некому выгулять?»",
+            "trap": "Наводящий вопрос с заряженной эмоцией («терпеть не можете» — как пример со шнурками в книге). Вынуждает согласиться с проблемой, даже если она не стоит денег.",
+            "example": "«Вспомните последний раз, когда вы задержались на работе или уехали на весь день — как тогда выгуляли собаку? Пытались ли вы когда-нибудь искать для этого помощника со стороны?»"
+          },
+          {
+            "id": "pr5",
+            "context": "Ты исследуешь, как люди учат английский по видео.",
+            "bad": "«Как вы обычно учите новые слова, когда смотрите сериалы на английском?»",
+            "trap": "Слово «обычно» даёт приглаженный, идеализированный ответ («выписываю в блокнот и повторяю»), а не реальное поведение.",
+            "example": "«Вспомните последнюю серию на английском, которую вы смотрели: когда попалось незнакомое слово, что именно вы сделали в ту секунду?»"
+          },
+          {
+            "id": "pr6",
+            "context": "Пользователь сам сказал на созвоне: «В вашей программе не хватает выгрузки в PDF с красивым графиком!»",
+            "bad": "«Понял, запишу в бэклог. А какие ещё функции должны быть в идеальном отчёте?»",
+            "trap": "Собирание списка хотелок без понимания цели («пас без удара»). Клиент называет решение, а не проблему.",
+            "example": "«А что вы делаете с этим отчётом дальше — кому и зачем его отправляете? Как вы обходитесь без PDF сейчас и что именно ломается в текущий момент?»"
+          },
+          {
+            "id": "pr7",
+            "context": "Ты делаешь платформу для онлайн-школ, и методист эмоционально жалуется: «Собирать домашние задания из чатов — это ад, мы сходим с ума!»",
+            "bad": "Задача: не верь эмоциям на слово — напиши 2 вопроса, которые проверят, настоящая ли это боль или «притерпелись».",
+            "trap": "Эмоциональная жалоба («КАТАСТРОФА!») часто маскирует проблему, с которой на деле смирились и за которую не будут платить.",
+            "example": "1) «Какие конкретные последствия были за последний месяц из-за домашек в чатах — теряли учеников, срывали сроки, платили кураторам сверхурочно?» 2) «Что вы уже пробовали внедрить, чтобы уйти от чатов, и почему это не сработало?»"
+          },
+          {
+            "id": "pr8",
+            "context": "Ты общаешься с руководителем отдела продаж в B2B-компании, и встреча подходит к концу (осталось 3 минуты).",
+            "bad": "Задача: напиши 2–3 закрывающих вопроса из Главы 1 (про деньги/решение, упущенное важное и следующий шаг).",
+            "trap": "Закончить встречу просто «спасибо, было полезно» — значит потерять понимание, кто реально платит в B2B, упустить слепые зоны и остаться без новых контактов.",
+            "example": "1) «Если бы вы решали эту задачу новым инструментом, из чьего бюджета шла бы покупка и кто ещё участвует в согласовании?» 2) «Есть ли что-то важное про вашу работу, о чём я забыл спросить?» 3) «С кем ещё из коллег или знакомых руководителей мне стоит об этом поговорить?»"
+          }
+        ]
+      }
     },
     {
       "id": "a01",
@@ -4772,6 +5151,7 @@ const STORAGE_KEY = "pd2027_single_course_v1";
 
 let state = loadState();
 let currentSeq = state.lastSeq || 1;
+let activeQuizTab = "cheat";
 let activeFilter = "all";
 let openSprints = new Set([getLessonBySeq(currentSeq).sprint]);
 
@@ -4819,7 +5199,8 @@ function getLessonBySeq(seq) {
 
 function hasNotes(id) {
   const ans = state.answers[id] || {};
-  return Object.values(ans).some(v => (v || "").trim().length > 0);
+  const qz = (state.quiz && state.quiz[id]) || {};
+  return Object.values(ans).some(v => (v || "").trim().length > 0) || Object.keys(qz).length > 0;
 }
 
 function renderSidebar() {
@@ -4889,7 +5270,7 @@ function renderSidebar() {
               <span class="tdot ${l.track}"></span>
               <span>${l.trackShort}</span>
               <span>·</span>
-              <span>${l.duration} мин</span>
+              <span>${l.duration} мин${l.quiz ? " · 🧪 Тест" : ""}</span>
             </div>
           </span>
         `;
@@ -4900,6 +5281,187 @@ function renderSidebar() {
       grp.appendChild(list);
       tree.appendChild(grp);
     });
+  });
+}
+
+
+const LETTERS = ["А", "Б", "В", "Г"];
+
+function renderQuiz(l) {
+  const box = document.getElementById("quizContainer");
+  const qz = l.quiz;
+  if (!qz) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+  box.style.display = "block";
+  if (!state.quiz) state.quiz = {};
+  const qAns = state.quiz[l.id] || {};
+  const tAns = state.answers[l.id] || {};
+
+  const thTotal = qz.theory.length;
+  const thAnswered = Object.keys(qAns).length;
+  const thCorrect = qz.theory.filter((item, idx) => qAns[idx] === item.ans).length;
+
+  const prTotal = qz.practice.length;
+  const prFilled = qz.practice.filter(item => ((tAns[item.id + "_rw"] || "").trim().length > 0)).length;
+
+  box.innerHTML = `
+    <div class="quiz-tabs" role="tablist">
+      <button class="q-tab ${activeQuizTab === "cheat" ? "active" : ""}" data-qtab="cheat">📌 Шпаргалка</button>
+      <button class="q-tab ${activeQuizTab === "theory" ? "active" : ""}" data-qtab="theory">🧠 Часть 1 · Теория <span class="q-pill">${thCorrect}/${thTotal}</span></button>
+      <button class="q-tab ${activeQuizTab === "practice" ? "active" : ""}" data-qtab="practice">✍️ Часть 2 · Практика <span class="q-pill">${prFilled}/${prTotal}</span></button>
+    </div>
+
+    <div class="q-panel ${activeQuizTab === "cheat" ? "active" : ""}" id="qPanelCheat">
+      <div class="cs-box">${qz.cheatsheet}</div>
+      <div class="q-next-row">
+        <span style="font-size:12.5px;color:var(--ink-dim);">Перечитал понятия — переходи к проверке понимания.</span>
+        <button class="btn primary" id="btnStartTheory">Начать Часть 1 · Теория (${thTotal}) →</button>
+      </div>
+    </div>
+
+    <div class="q-panel ${activeQuizTab === "theory" ? "active" : ""}" id="qPanelTheory">
+      <div class="q-score-bar">
+        <span>Отвечено: <strong>${thAnswered} / ${thTotal}</strong> · Верно: <strong style="color:var(--green);">${thCorrect} / ${thTotal}</strong></span>
+        <button class="btn subtle" id="btnResetTheory" style="padding:4px 10px;font-size:12px;">↻ Пройти заново</button>
+      </div>
+      <div id="qTheoryList"></div>
+      <div class="q-next-row">
+        <button class="btn subtle" id="btnBackCheat">← К шпаргалке</button>
+        <button class="btn primary" id="btnToPractice">Перейти к Части 2 · Практика (${prTotal}) →</button>
+      </div>
+    </div>
+
+    <div class="q-panel ${activeQuizTab === "practice" ? "active" : ""}" id="qPanelPractice">
+      <div class="q-score-bar">
+        <span>Переформулировано: <strong>${prFilled} / ${prTotal}</strong></span>
+        <span style="font-size:12px;color:var(--ink-dim);font-weight:500;">Сначала напиши сам, потом открывай разбор</span>
+      </div>
+      <div id="qPracticeList"></div>
+      <div class="q-next-row">
+        <button class="btn subtle" id="btnBackTheory">← К теории</button>
+        <button class="btn primary" id="btnCopyQuizReview">📋 Отдать все 8 ответов на разбор ментору</button>
+      </div>
+    </div>
+  `;
+
+  // Tab switch handlers
+  box.querySelectorAll(".q-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      activeQuizTab = tab.dataset.qtab;
+      renderQuiz(l);
+    });
+  });
+  box.querySelector("#btnStartTheory").addEventListener("click", () => {
+    activeQuizTab = "theory";
+    renderQuiz(l);
+    document.getElementById("practiceSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  box.querySelector("#btnBackCheat").addEventListener("click", () => { activeQuizTab = "cheat"; renderQuiz(l); });
+  box.querySelector("#btnToPractice").addEventListener("click", () => {
+    activeQuizTab = "practice";
+    renderQuiz(l);
+    document.getElementById("practiceSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  box.querySelector("#btnBackTheory").addEventListener("click", () => { activeQuizTab = "theory"; renderQuiz(l); });
+  box.querySelector("#btnResetTheory").addEventListener("click", () => {
+    state.quiz[l.id] = {};
+    saveState();
+    renderQuiz(l);
+    renderSidebar();
+    showToast("Ответы теории сброшены — можно пройти заново!");
+  });
+  box.querySelector("#btnCopyQuizReview").addEventListener("click", () => {
+    document.getElementById("btnCopyReview").click();
+  });
+
+  // Render Theory questions
+  const tList = box.querySelector("#qTheoryList");
+  qz.theory.forEach((item, idx) => {
+    const picked = qAns[idx];
+    const hasPicked = picked !== undefined;
+    const card = document.createElement("div");
+    card.className = "q-card";
+    let optsHtml = item.opts.map((opt, oi) => {
+      let cls = "q-opt";
+      if (hasPicked) {
+        if (oi === item.ans) cls += " correct";
+        else if (oi === picked && oi !== item.ans) cls += " wrong";
+      }
+      return `<button class="${cls}" data-q="${idx}" data-o="${oi}"><span class="q-opt-letter">${LETTERS[oi]}</span><span>${opt}</span></button>`;
+    }).join("");
+    let whyHtml = "";
+    if (hasPicked) {
+      const ok = picked === item.ans;
+      whyHtml = `<div class="q-why ${ok ? "" : "is-wrong"}"><strong>${ok ? "✓ Верно." : "✕ Не совсем (верный вариант — " + LETTERS[item.ans] + ")."}</strong> ${item.why}</div>`;
+    }
+    card.innerHTML = `
+      <div class="q-card-num">Вопрос ${idx + 1} из ${thTotal}</div>
+      <div class="q-card-text">${item.q}</div>
+      <div class="q-opts">${optsHtml}</div>
+      ${whyHtml}
+    `;
+    card.querySelectorAll(".q-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!state.quiz[l.id]) state.quiz[l.id] = {};
+        state.quiz[l.id][idx] = parseInt(btn.dataset.o, 10);
+        saveState();
+        renderQuiz(l);
+        renderSidebar();
+      });
+    });
+    tList.appendChild(card);
+  });
+
+  // Render Practice cards
+  const pList = box.querySelector("#qPracticeList");
+  qz.practice.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const trapKey = item.id + "_trap";
+    const rwKey = item.id + "_rw";
+    card.innerHTML = `
+      <div class="q-card-num">Практика ${idx + 1} из ${prTotal}</div>
+      <div class="pr-ctx"><strong>Контекст:</strong> ${item.context}</div>
+      <div class="pr-bad">${item.bad}</div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="ta_${l.id}_${trapKey}">1. В чём ловушка?</label>
+        <textarea class="pr-ta-sm" id="ta_${l.id}_${trapKey}" placeholder="Коротко в 1 фразу…"></textarea>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="ta_${l.id}_${rwKey}">2. Твоя переформулировка (1–2 сильных вопроса)</label>
+        <textarea class="pr-ta-md" id="ta_${l.id}_${rwKey}" placeholder="Как спросишь про прошлое и реальные факты без упоминания идеи?"></textarea>
+      </div>
+      <button class="pr-rev-btn" type="button">▸ Показать разбор и пример эталона</button>
+      <div class="pr-rev-box">
+        <div style="margin-bottom:6px;"><strong>Ловушка:</strong> ${item.trap}</div>
+        <div><strong>Сильная переформулировка:</strong> ${item.example}</div>
+      </div>
+    `;
+    const ta1 = card.querySelector(`#ta_${l.id}_${trapKey}`);
+    const ta2 = card.querySelector(`#ta_${l.id}_${rwKey}`);
+    ta1.value = tAns[trapKey] || "";
+    ta2.value = tAns[rwKey] || "";
+    const onType = (key, ta) => {
+      if (!state.answers[l.id]) state.answers[l.id] = {};
+      state.answers[l.id][key] = ta.value;
+      saveState();
+      const cnt = qz.practice.filter(x => ((state.answers[l.id][x.id + "_rw"] || "").trim().length > 0)).length;
+      const pill = box.querySelector('[data-qtab="practice"] .q-pill');
+      if (pill) pill.textContent = `${cnt}/${prTotal}`;
+      renderSidebar();
+    };
+    ta1.addEventListener("input", () => onType(trapKey, ta1));
+    ta2.addEventListener("input", () => onType(rwKey, ta2));
+    const rBtn = card.querySelector(".pr-rev-btn");
+    const rBox = card.querySelector(".pr-rev-box");
+    rBtn.addEventListener("click", () => {
+      const open = rBox.classList.toggle("open");
+      rBtn.textContent = open ? "▾ Скрыть разбор" : "▸ Показать разбор и пример эталона";
+    });
+    pList.appendChild(card);
   });
 }
 
@@ -4932,8 +5494,10 @@ function selectLesson(seq, scrollTop) {
     linkEl.style.display = "none";
   }
   const showTr = l.lang === "EN" && !!l.url;
+  const goQBtn = document.getElementById("btnGoQuiz");
   trBtn.style.display = showTr ? "inline-flex" : "none";
-  document.getElementById("lesActions").style.display = (l.url || showTr) ? "flex" : "none";
+  goQBtn.style.display = l.quiz ? "inline-flex" : "none";
+  document.getElementById("lesActions").style.display = (l.url || showTr || l.quiz) ? "flex" : "none";
 
   document.getElementById("lesTask").innerHTML = l.task;
 
@@ -4942,13 +5506,20 @@ function selectLesson(seq, scrollTop) {
   revContent.classList.remove("open");
   revBtn.textContent = "▸ Показать ориентир / пример разбора (открой после того, как напишешь сам)";
   revContent.innerHTML = l.check;
+  revBtn.style.display = l.quiz ? "none" : "block";
 
   setTimerMinutes(l.timer);
 
   const wb = document.getElementById("wbFields");
   wb.innerHTML = "";
+  if (l.quiz) {
+    activeQuizTab = "cheat";
+    renderQuiz(l);
+  } else {
+    renderQuiz(l);
+  }
   const ans = state.answers[l.id] || {};
-  l.fields.forEach(f => {
+  (l.quiz ? [] : l.fields).forEach(f => {
     const div = document.createElement("div");
     div.className = "field";
     const taId = `ta_${l.id}_${f.key}`;
@@ -5076,7 +5647,25 @@ function buildMarkdown() {
       lines.push(`## Урок ${l.seq}. ${l.title} (${l.trackIcon} ${l.trackShort}) — ${st}`);
       lines.push(`*Материал:* ${l.source}${l.url ? ` (${l.url})` : ""}`);
       lines.push("");
-      if (hasAny) {
+      if (l.quiz) {
+        const qAns = (state.quiz && state.quiz[l.id]) || {};
+        const ok = l.quiz.theory.filter((x, i) => qAns[i] === x.ans).length;
+        lines.push(`### Часть 1 · Теория: ${ok} / ${l.quiz.theory.length} (отвечено ${Object.keys(qAns).length})`);
+        lines.push("");
+        let anyPr = false;
+        l.quiz.practice.forEach((item, idx) => {
+          const tr = (ans[item.id + "_trap"] || "").trim();
+          const rw = (ans[item.id + "_rw"] || "").trim();
+          if (tr || rw) {
+            anyPr = true;
+            lines.push(`**Практика ${idx + 1}.** ${item.bad}`);
+            if (tr) lines.push(`- Ловушка: ${tr}`);
+            if (rw) lines.push(`- Переформулировка: ${rw}`);
+            lines.push("");
+          }
+        });
+        if (!anyPr && Object.keys(qAns).length === 0) lines.push("_Тест пока не пройден._\n");
+      } else if (hasAny) {
         l.fields.forEach(f => {
           const val = (ans[f.key] || "").trim();
           if (val) {
@@ -5111,13 +5700,24 @@ function openJournal() {
   let count = 0;
   COURSE.lessons.forEach(l => {
     const ans = state.answers[l.id] || {};
-    const filled = l.fields.filter(f => (ans[f.key] || "").trim().length > 0);
-    if (filled.length === 0 && !state.done[l.id]) return;
+    const qAns = (state.quiz && state.quiz[l.id]) || {};
+    const qCnt = Object.keys(qAns).length;
+    const filled = l.quiz
+      ? l.quiz.practice.filter(item => ((ans[item.id + "_rw"] || "").trim().length > 0 || (ans[item.id + "_trap"] || "").trim().length > 0))
+      : l.fields.filter(f => (ans[f.key] || "").trim().length > 0);
+    if (filled.length === 0 && qCnt === 0 && !state.done[l.id]) return;
     count++;
     const card = document.createElement("div");
     card.className = "journal-entry";
     let h = `<h4>${state.done[l.id] ? "✅" : "📝"} Урок ${l.seq}. ${l.title} (${l.trackIcon} ${l.trackShort})</h4>`;
-    if (filled.length === 0) {
+    if (l.quiz) {
+      const ok = l.quiz.theory.filter((x, i) => qAns[i] === x.ans).length;
+      h += `<div class="journal-qa"><b>Часть 1 · Теория</b><div>Верно: ${ok} из ${l.quiz.theory.length} (отвечено ${qCnt})</div></div>`;
+      filled.forEach((item, i) => {
+        const safe = (((ans[item.id + "_trap"] ? "Ловушка: " + ans[item.id + "_trap"] + "\n" : "") + (ans[item.id + "_rw"] || "")).trim()).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        h += `<div class="journal-qa"><b>Практика ${i + 1} · ${item.context}</b><div>${safe}</div></div>`;
+      });
+    } else if (filled.length === 0) {
       h += `<div style="font-size:13px;color:var(--ink-dim);">Отмечен пройденным без текстовых заметок.</div>`;
     } else {
       filled.forEach(f => {
@@ -5171,7 +5771,8 @@ document.getElementById("btnImportSync").addEventListener("click", () => {
     state = Object.assign(state, parsed, {
       done: parsed.done || {},
       answers: parsed.answers || {},
-      audits: parsed.audits || {}
+      audits: parsed.audits || {},
+      quiz: parsed.quiz || {}
     });
     saveState();
     applyTheme(state.theme || "light");
@@ -5225,6 +5826,13 @@ document.getElementById("btnCompleteNext").addEventListener("click", () => {
   }
 });
 
+document.getElementById("btnGoQuiz").addEventListener("click", () => {
+  const l = getLessonBySeq(currentSeq);
+  if (l && l.quiz) {
+    document.getElementById("practiceSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
 document.getElementById("btnPrev").addEventListener("click", () => {
   if (currentSeq > 1) selectLesson(currentSeq - 1, true);
 });
@@ -5233,9 +5841,25 @@ document.getElementById("btnCopyReview").addEventListener("click", () => {
   const l = getLessonBySeq(currentSeq);
   const ans = state.answers[l.id] || {};
   let body = "";
-  l.fields.forEach(f => { body += `\n### ${f.label}\n${(ans[f.key] || "— (не заполнено)").trim()}\n`; });
+  if (l.quiz) {
+    const qAns = (state.quiz && state.quiz[l.id]) || {};
+    const ok = l.quiz.theory.filter((x, i) => qAns[i] === x.ans).length;
+    const missed = l.quiz.theory
+      .map((x, i) => (qAns[i] !== undefined && qAns[i] !== x.ans) ? `Вопрос ${i + 1}: выбрал ${LETTERS[qAns[i]]} (верно ${LETTERS[x.ans]})` : null)
+      .filter(Boolean);
+    body += `\n### Часть 1 · Теория: ${ok} из ${l.quiz.theory.length}`;
+    if (missed.length) body += `\nОшибки: ${missed.join("; ")}`;
+    body += `\n\n### Часть 2 · Практика переформулировки`;
+    l.quiz.practice.forEach((item, idx) => {
+      const tr = (ans[item.id + "_trap"] || "—").trim();
+      const rw = (ans[item.id + "_rw"] || "— (не заполнено)").trim();
+      body += `\n${idx + 1}. ${item.bad}\n   - Ловушка: ${tr}\n   - Моя переформулировка: ${rw}\n`;
+    });
+  } else {
+    l.fields.forEach(f => { body += `\n### ${f.label}\n${(ans[f.key] || "— (не заполнено)").trim()}\n`; });
+  }
   const p = `Как мой персональный ментор, дай спокойный и конструктивный разбор моего задания.\n\nУрок ${l.seq}: ${l.title} (${l.trackLabel})\nМатериал: ${l.source}\n\nМои записи:${body}\n\nРазбери коротко по 3 пунктам:\n1. Что получилось сильно и системно.\n2. Где можно усилить формулировку, логику или решение.\n3. Один конкретный пример усиления.`;
-  copyText(p, "Ответ + промпт на разбор скопированы!");
+  copyText(p, "Ответы теста + промпт на разбор скопированы!");
 });
 
 document.getElementById("btnCopyExtra").addEventListener("click", () => {
