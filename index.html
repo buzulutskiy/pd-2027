@@ -1496,18 +1496,18 @@
       <div class="sb-brand">
         <div class="sb-logo">27</div>
         <div>
-          <div class="sb-title">Продуктовый дизайнер 2027</div>
-          <div class="sb-sub" id="sbSub">10 модулей · 36 шагов по Дашинскому · 15–25 мин</div>
+          <div class="sb-title">Вайтборд по Дашинскому</div>
+          <div class="sb-sub" id="sbSub">10 модулей · 36 шагов · 15–25 мин</div>
         </div>
         <button class="sb-close-mob" id="btnCloseMobSb" aria-label="Закрыть меню">✕</button>
       </div>
-      <div class="mode-switch" id="modeSwitch" role="tablist">
+      <div class="mode-switch" id="modeSwitch" role="tablist" style="display:none;">
         <button class="m-btn active" data-mode="wb8020">🎯 36 шагов (~11.5 ч)</button>
         <button class="m-btn" data-mode="full">📚 На потом (105)</button>
       </div>
       <div class="sb-prog-row">
         <span>Прогресс курса</span>
-        <span id="progText">0 / 105</span>
+        <span id="progText">0 / 36</span>
       </div>
       <div class="sb-prog-track"><div class="sb-prog-fill" id="progFill"></div></div>
       <div class="sb-filters" id="sbFilters" aria-label="Подсветка тем">
@@ -1616,26 +1616,23 @@
 <div class="modal-bg" id="guideModal">
   <div class="modal">
     <div class="modal-head">
-      <h3>🧭 Как устроен курс (4 ступени · 16 спринтов · 105 шагов)</h3>
+      <h3>🧭 Как устроен курс (10 модулей · 36 шагов · ~11.5 ч)</h3>
       <button class="btn subtle" data-close="guideModal">Закрыть</button>
     </div>
     <div class="modal-body">
-      <h4>Главная цель курса</h4>
-      <p>Честно ответить делом на вопрос: <strong>«Кто я как продуктовый дизайнер в 2027 году, и чему я научился, чтобы не быть просто рисовальщиком макетов, которого заменит ИИ?»</strong></p>
+      <h4>Главная цель</h4>
+      <p>Спокойно и в полноте освоить классическую схему вайтборда из книги Артёма Дашинского <em>Solving Product Design Exercises</em> (плюс точечные приёмы вопросов из «Спроси маму»), чтобы на живом собеседовании уверенно раскладывать любую задачу от первой фразы до вайрфреймов и метрик.</p>
 
-      <h4>1. Четыре прогрессивные ступени</h4>
+      <h4>Единая карта 7 ящиков на доске FigJam</h4>
+      <p><strong>5W</strong> (<code>1. Why</code> → <code>2. Who</code> → <code>3. When &amp; Where</code> → <code>4. What</code>) → <strong>дизайн</strong> (<code>5. Prioritize</code> → <code>6. Solve</code>) → <strong>1H</strong> (<code>7. How</code>).</p>
       <ul>
-        <li><strong>Ступень 1 · База (Спринты 1–4):</strong> сильные вопросы, «Спроси маму», словарь метрик и HEART, анти-штамп идей, скелет 7 шагов Дашинского, <code>CLAUDE.md</code>, <code>DESIGN.md</code> и DevTools.</li>
-        <li><strong>Ступень 2 · Расширение (Спринты 5–9):</strong> глубокая генерация идей, поведенческие метрики (Task Success Rate, Retention), ручная полировка UI, физика пружин 60 fps, CSS Container Queries, OKLCH, контракты с разработкой и визуальные правки кода.</li>
-        <li><strong>Ступень 3 · Мастерство 2027 (Спринты 10–15):</strong> Теория ограничений, REST API и <code>.env</code>, Guardrails, <code>ui-taste-skill</code>, PURE Score, Git/PR, Storybook-аудит, B2C-подача и демо-ролики, нативный AI UX и агентный откат, A/B-тесты, своя БД в Supabase, evals, Mirror mode и 3 полных 35-минутных прогона.</li>
-        <li><strong>Ступень 4 · 🎓 Большой выпускной проект (Спринт 16):</strong> 6 последовательных этапов сборки сквозного B2B+B2C продукта от Discovery до живого прототипа с базой данных, видео-демо и твоего личного манифеста 2027.</li>
+        <li><strong>Модуль 0 (0.1–0.2):</strong> вход в вайтборд, вся карта на одном сквозном примере из книги («Waze для велосипедистов») и чтение брифа.</li>
+        <li><strong>Модули 1–8:</strong> по одному узкому навыку за 15–25 минут + проверочный зачёт в конце каждого модуля на реальных задачах Дашинского (Глава 5) и живых кейсах.</li>
+        <li><strong>Модуль 9:</strong> 3 полных 35-минутных боевых прогона с другом или женой + твоя личная 1-страничная шпаргалка.</li>
       </ul>
 
-      <h4>2. Один урок = один материал + умное чередование</h4>
-      <p>Внутри каждого спринта темы специально чередуются, чтобы не выгорать на чём-то одном: <strong>🧭 Продукт</strong> ↔ <strong>📊 Метрики</strong> ↔ <strong>💡 Идеи</strong> ↔ <strong>🎯 UI / Вайтборд</strong> ↔ <strong>🤖 ИИ</strong> ↔ <strong>⚙️ Код</strong>. В конце каждого спринта — <strong>🏆 Итог спринта</strong>, который связывает все 6–7 уроков в один взрослый кейс.</p>
-
-      <h4>3. Свободный темп, воркбук и перенос на телефон</h4>
-      <p>Все задания на 100% автономны — не нужна текущая работа. Записи сохраняются автоматически в браузере; в окне <strong>«📓 Воркбук»</strong> есть код переноса между Mac и телефоном и выгрузка в <code>.md</code>.</p>
+      <h4>Как проходить и сохранять прогресс</h4>
+      <p>В каждом шаге есть разбор на сквозном примере, честная пометка источника (<em>По книге Дашинского</em> / <em>Наша подсказка</em> / <em>«Спроси маму»</em>) и короткое задание в FigJam. Прогресс и заметки сохраняются в браузере; в окне <strong>«📓 Воркбук»</strong> есть код переноса между Mac и телефоном.</p>
     </div>
   </div>
 </div>
@@ -7154,7 +7151,7 @@ const COURSE = {
 const STORAGE_KEY = "pd2027_single_course_v1";
 
 let state = loadState();
-let currentMode = state.mode || "wb8020";
+let currentMode = "wb8020";
 let currentSeq = state.lastSeq || 1;
 let currentWbSeq = state.wbLastSeq || 1;
 let openWbStages = new Set([0]);
