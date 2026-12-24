@@ -1811,10 +1811,10 @@ const COURSE = {
       "source": "Статья · Кай Вонг «Being an AI-native designer isn't what you think it is» (28 дизайн-лидов)",
       "url": "https://thedesignersfieldguide.substack.com/p/being-an-ai-native-designer-isnt",
       "lang": "EN",
-      "duration": 20,
-      "timer": 10,
-      "how": "Трезвый срез рынка: ценят не знание 50 генераторов, а критическое мышление, разбор туманных задач и умение делегировать ИИ только то, что можешь внятно поставить и проверить.",
-      "task": "<p>Прогони <strong>4 типовые задачи сеньор-дизайнера</strong> через фильтр из 3 вопросов статьи (ясна ли задача? понятен ли хороший результат? замечу ли ошибку?) и раздели их на «отдавать ИИ» и «оставлять себе»:</p><ol><li>Свести 25 заметок с интервью в таблицу повторяющихся жалоб с цитатами.</li><li>Собрать 12 состояний поля ввода и строки таблицы по готовым токенам.</li><li>Определить стратегию входа продукта в новый сегмент без готового ТЗ.</li><li>Проверить тексты ошибок, крайние случаи и контрастность в готовом макете.</li></ol>",
+      "duration": 30,
+      "timer": 20,
+      "how": "<p>Прочитай статью Кая Вонга (опрос 28 дизайн-лидов) — оригинал по ссылке ниже или полный перевод 1-в-1 в локальной читалке <code>reader.html</code>.</p><p>Ниже — <strong>новый формат активной практики без лишних вкладок</strong>: 3 последовательных блока (аналогия + пара <strong>❌ Плохо → ✅ Хорошо</strong> + живые задания, где ответ нужно вытащить из своей головы). Любой ответ или целый блок можно скопировать в 1 клик на разбор.</p>",
+      "task": "<p>Прочитай статью и сразу пройди <strong>3 последовательных блока практики ниже</strong> — без формальных галочек, вытаскивая решения и формулировки своей головой.</p>",
       "check": "<ul><li><strong>Главный риск:</strong> делегировать ИИ то, в чём у тебя нет чётких критериев проверки. Стратегия без ТЗ остаётся за человеком, а сводка заметок, состояния и чек-лист краёв отлично делегируются с твоей финальной проверкой.</li></ul>",
       "fields": [
         {
@@ -1825,7 +1825,8 @@ const COURSE = {
       ],
       "audit": [
         "Прочитал опрос 28 дизайн-лидов",
-        "Разделил 4 задачи по фильтру проверяемости"
+        "Сформулировал вопросы для распутывания тумана и свой живой ответ на вопрос про AI-native",
+        "Прогнал задачи через фильтр из 3 вопросов и определил свою зону ревьюера"
       ],
       "num": 1,
       "track": "ai",
@@ -1834,7 +1835,135 @@ const COURSE = {
       "trackIcon": "🤖",
       "seq": 2,
       "sprint": 1,
-      "stage": 1
+      "stage": 1,
+      "quiz": {
+        "version": 1,
+        "mode": "practice_only",
+        "title": "Активный разбор · Кто такой AI-native дизайнер (3 блока)",
+        "blocks": [
+          {
+            "id": "a1_b1",
+            "num": "1",
+            "title": "Распутывать туман до макетов (Breaking Ambiguity)",
+            "sub": "Главный навык по опросу 28 дизайн-лидов — критическое мышление, а не знание 50 нейросетей",
+            "analogy": "🍳 <strong>Аналогия:</strong> пусть ИИ моет посуду и стирает бельё, а ты как шеф решаешь, <em>что именно мы готовим и для кого</em>. Быстрый прототип без понимания цели — просто быстрее сваренный ненужный суп.",
+            "markers": "«Давайте быстро накидаем маркетплейс / прототип в ИИ к пятнице», «Я знаю 20 генераторов UI»",
+            "replace": "«Зачем мы делаем это именно сейчас?», «Чего хотим добиться для бизнеса?», «Для кого это на самом деле?»"
+          },
+          {
+            "id": "a1_b2",
+            "num": "2",
+            "title": "Фильтр из 3 вопросов до промпта (Делегирование)",
+            "sub": "ИИ ошибается с абсолютной уверенностью — отдавай только то, что можешь чётко поставить и проверить сам",
+            "analogy": "🩺 <strong>Аналогия:</strong> хирург и ассистент. Ассистенту можно отдать подать инструмент и заполнить карту, но нельзя отдавать разрез в зоне, где ты сам не видишь, туда ли он режет.",
+            "markers": "«Подведи итоги исследования и скажи, что улучшить» / отдавать ИИ задачу в незнакомой тебе сфере",
+            "replace": "1) Задача чётко описана в 2 фразах? 2) Я заранее знаю критерий сильного ответа? 3) Я замечу, если ИИ уверенно соврёт?"
+          },
+          {
+            "id": "a1_b3",
+            "num": "🎯",
+            "title": "Мостик к вайтборду и твоему позиционированию 2027",
+            "sub": "Как соединить человеческое суждение и скорость ИИ — и спокойно объяснять это на собеседовании",
+            "analogy": "🏗️ <strong>Аналогия:</strong> архитектор и 3D-принтер для домов. Принтер напечатает стены за час, но если ты не продумал фундамент и планировку — он просто быстрее построит бесполезный дом.",
+            "markers": "«Сделал макет за 10 минут в ИИ — посмотрите!» (без объяснения, какую проблему он решает)",
+            "replace": "«Сначала я диагностировал узкое место и ограничения, отсек лишнее, а ИИ использовал для рутины: собрать цитаты и быстро проверить 2 конкретные гипотезы»"
+          }
+        ],
+        "theory": [],
+        "practice": [
+          {
+            "id": "a1_p1",
+            "block": "a1_b1",
+            "marker": "«Быстро накидай прототип в ИИ к пятнице»",
+            "context": "Продакт пишет в чат: «Конкуренты запустили реферальную программу, руководство волнуется. Давай к пятнице быстро соберём прототип нашей рефералки в ИИ и покажем на демо!»",
+            "bad": "Задание: (1) Объясни своими словами, в чём риск такого «быстрого прототипа» по статье Кая Вонга. (2) Напиши 3 конкретных вопроса продакту, чтобы распутать туман ДО того, как откроешь Figma или ИИ.",
+            "label1": "1. В чём риск быстрого прототипа (своими словами)?",
+            "ph1": "Почему дизайн-лиды из статьи не ценят «просто быстрый прототип»?",
+            "label2": "2. Твои 3 вопроса продакту до макетов",
+            "ph2": "Сформулируй 3 спокойных вопроса про цель, бизнес-эффект и аудиторию…",
+            "trap": "Скорость генерации в ИИ создаёт опасную иллюзию прогресса: можно за 30 минут красиво нарисовать решение неправильной проблемы и потратить недели команды впустую.",
+            "example": "1) Риск: лидам не нужен «быстрый прототип», если нельзя объяснить, зачем он и что даёт бизнесу — это просто ускоренное производство ненужной фичи. 2) Вопросы: «Зачем нам рефералка именно сейчас — у нас просел приток новых клиентов или выросла цена привлечения?», «Какой конкретный результат через 3 месяца мы посчитаем успехом?», «Кто из наших текущих пользователей вообще уже советует нас друзьям и почему?»"
+          },
+          {
+            "id": "a1_p2",
+            "block": "a1_b1",
+            "marker": "Вопрос лида: «Что значит быть AI-native дизайнером?»",
+            "context": "На собеседовании дизайн-лид спрашивает тебя в лоб: «У нас в вакансии написано AI-native дизайнер. Расскажи, как ты видишь эту роль и как сам работаешь с ИИ?»",
+            "bad": "Задание: напиши свой короткий, спокойный ответ на 3–5 предложений (как на живом созвоне) — без перечисления 20 нейросетей, а через суть из статьи.",
+            "label1": "1. Какие 2 штампа ты сознательно НЕ будешь говорить?",
+            "ph1": "Например: «я знаю все промпты» или «ИИ рисует за меня всё»…",
+            "label2": "2. Твой живой ответ дизайн-лиду (3–5 предложений)",
+            "ph2": "Опирайся на разделение: что остаётся за тобой, а какую рутину ты отдаёшь ИИ…",
+            "trap": "Большинство кандидатов начинают хвастаться списком инструментов или показывать чат-боты, а лиды ищут того, кто умеет распутывать туман и грамотно делегировать рутину.",
+            "example": "«Для меня AI-native — это не про знание всех генераторов, а про два шага. Сначала я сам разбираюсь с неопределённостью: зачем задача бизнесу, где реальная боль пользователя и какие есть ограничения — здесь ИИ не заменит суждение. А когда рамка ясна, я отдаю ИИ тяжёлую рутину — сводку расшифровок интервью, крайние состояния, черновые варианты для быстрой проверки — но всегда с чётким критерием качества и моей финальной проверкой»."
+          },
+          {
+            "id": "a1_p3",
+            "block": "a1_b2",
+            "marker": "Фильтр 3 вопросов: отдаю ИИ vs оставляю себе",
+            "context": "У тебя на столе 4 задачи: (А) Вытащить из 15 расшифровок интервью 3 повторяющиеся жалобы про оплату с цитатами; (Б) Определить, в какой новый сегмент рынка выходить продукту без ТЗ; (В) Собрать 12 состояний поля ввода и строки таблицы по готовым токенам; (Г) Сделать разбор юридических и налоговых рисков конкурента в незнакомой тебе отрасли.",
+            "bad": "Задание: прогони все 4 задачи (А, Б, В, Г) через 3 вопроса фильтра из статьи (ясна ли задача? знаю ли хороший результат? замечу ли ошибку?) и раздели на «отдаю ИИ» и «оставляю себе».",
+            "label1": "1. Что отдаёшь ИИ (и как именно перепроверишь)?",
+            "ph1": "Назови буквы и конкретный способ проверки, чтобы ИИ не подсунул ошибку…",
+            "label2": "2. Что оставляешь себе (и на каком из 3 вопросов задача «срезалась»)?",
+            "ph2": "Укажи буквы и почему здесь делегировать ИИ опасно…",
+            "trap": "Самая коварная здесь задача (Г): она кажется «рутинным ресерчем», но проваливает 3-й вопрос фильтра — в незнакомой юридической сфере ты не заметишь, где ИИ уверенно соврал.",
+            "example": "Отдаю ИИ: (А) сводка 15 расшифровок — задача ясна, критерий понятен, выборочно сверяю цитаты с исходниками; (В) 12 состояний по готовым токенам — как дизайнер я сразу увижу кривой отступ или контраст. Оставляю себе: (Б) выход в новый сегмент — нет чёткой постановки и эталона (провалены вопросы 1 и 2); (Г) юридические риски в незнакомой сфере — провален вопрос 3, я не компетентный ревьюер и не поймаю уверенную галлюцинацию."
+          },
+          {
+            "id": "a1_p4",
+            "block": "a1_b2",
+            "marker": "Размытый промпт → чёткая постановка задачи",
+            "context": "Ты провёл 5 коротких юзабилити-тестов экрана оформления заказа и хочешь сэкономить время на разборе заметок с помощью ИИ.",
+            "bad": "Плохой промпт: «Вот мои заметки с тестов — подведи итоги исследования и скажи, что улучшить в дизайне». Перепиши его в сильную постановку по правилам статьи.",
+            "label1": "1. Почему плохой промпт выдаст «воду»?",
+            "ph1": "Чего в нём не хватает по фильтру из статьи?",
+            "label2": "2. Твоя чёткая постановка задачи для ИИ",
+            "ph2": "Задай чёткую цель, формат ответа и критерий проверки…",
+            "trap": "В плохом промпте ты отдаёшь ИИ и разбор, и продуктовое решение («скажи, что улучшить»), не задав фокус и критерии — в ответ получишь общие банальности вроде «сделайте кнопку заметнее».",
+            "example": "«Вот 5 расшифровок юзабилити-теста экрана оплаты. Выдели 3 самые частые точки, где пользователи останавливались или переспрашивали. По каждой точке выведи таблицу: [шаг экрана / дословная цитата участника / сколько из 5 человек столкнулись]. Решения не предлагай — мне нужны только факты с цитатами для проверки»."
+          },
+          {
+            "id": "a1_p5",
+            "block": "a1_b2",
+            "marker": "Критерий «слабый vs сильный ответ» ДО промпта (пример с курткой)",
+            "context": "Помнишь пример из статьи про выбор размера куртки (слабый ответ: «соответствует размеру» vs сильный: «судя по вашим возвратам M, возьмите L»)? Теперь ты поручаешь ИИ написать текст ошибки, когда у клиента не прошла оплата подписки.",
+            "bad": "Задание: ДО того как просить ИИ, сформулируй для себя эталон — 1 пример слабого шаблонного ответа (который ты сразу забракуешь) и 1 пример сильного ответа с контекстом.",
+            "label1": "1. Слабый ответ (шаблон без пользы)",
+            "ph1": "Как обычно отвечают ИИ и ленивые интерфейсы?",
+            "label2": "2. Сильный ответ (с контекстом и действием)",
+            "ph2": "Что в нём делает текст реально полезным человеку?",
+            "trap": "Если не представить разницу между слабым и сильным результатом ДО запуска промпта, ты не сможешь оценить то, что вернёт модель, и пропустишь шаблонную отписку в прод.",
+            "example": "Слабый: «Ошибка оплаты. Попробуйте ещё раз позже» (нет причины и нет следующего шага). Сильный: «Банк отклонил списание 1 490 ₽ по карте ••4812 — похоже, не хватило лимита на онлайн-покупки. Подписка активна ещё 3 дня: можно оплатить другой картой или повторить после смены лимита в банке»."
+          },
+          {
+            "id": "a1_p6",
+            "block": "a1_b3",
+            "marker": "Разделение ролей на реальной задаче (как с навигацией в статье)",
+            "context": "Ты разобрал сценарий личного кабинета и понял: пользователи путаются в 14 пунктах меню и бросают оплату счёта. Нужно за 1 день подготовить обновлённую структуру и защиту для команды.",
+            "bad": "Задание: раздели работу честно на две части — какие 3 решения ты ОБЯЗАТЕЛЬНО принимаешь сам своей головой, а какие 2 рутинные задачи отдаёшь ИИ (чтобы сэкономить часы без потери качества).",
+            "label1": "1. Что оставляю себе (3 ключевых решения)",
+            "ph1": "Диагноз, ограничения, выбор паттерна…",
+            "label2": "2. Что отдаю ИИ (2 рутинные подзадачи + проверка)",
+            "ph2": "Где ИИ реально «помоет посуду», не испортив суть?",
+            "trap": "Если отдать ИИ «переделай нам меню», он просто перекрасит те же 14 пунктов. Главная ценность — твоя диагностика, что 9 из 14 пунктов вообще не нужны на первом уровне.",
+            "example": "Себе: (1) определить главную причину путаницы и какие 4 сценария реально критичны; (2) решить, как сгруппировать разделы под реальные задачи ролей; (3) выбрать 2 принципиально разных варианта навигации и аргументировать компромиссы. ИИ: (1) вытащить из логов и интервью точные цитаты для слайдов защиты; (2) быстро набросать в коде или макете 2 выбранных мной варианта меню + пустые/мобильные состояния, чтобы покрутить их руками."
+          },
+          {
+            "id": "a1_p7",
+            "block": "a1_b3",
+            "marker": "Личная граница компетентного ревьюера",
+            "context": "Главное правило Кая Вонга: «Делегируйте только те задачи, в которых вы способны выступить компетентным ревьюером».",
+            "bad": "Задание: честно про себя — назови 1 область дизайна, где у тебя сильная насмотренность и ты сразу поймаешь ошибку ИИ, и 1 область, где ИИ может «провести» тебя уверенным тоном (и как ты себя там подстрахуешь).",
+            "label1": "1. Моя сильная зона ревьюера (где поймаю ошибку ИИ сразу)",
+            "ph1": "Что ты за годы опыта видишь глазами за 5 секунд?",
+            "label2": "2. Моя зона риска (где ИИ может меня провести) + страховка",
+            "ph2": "Например: метрики/A-B, бэкенд-ограничения, незнакомый домен… Как подстрахуешься?",
+            "trap": "Опаснее всего думать «я сеньор, я всё замечу». В новых для себя зонах (например, в расчёте выборки A/B-теста или правилах БД) уверенный тон ИИ легко усыпляет бдительность.",
+            "example": "Сильная зона: сложные B2B-формы, таблицы, логика состояний и визуальная иерархия — сразу вижу лишний шум, сломанный сценарий и слабый контраст. Зона риска: сложная продуктовая аналитика и SQL/RLS-правила в коде — там ИИ может выдать красиво звучащую ошибку. Страховка: не принимать на веру, просить ИИ объяснить допущения и проверять ключевые формулы на маленьком ручном примере или с профильным специалистом."
+          }
+        ]
+      }
     },
     {
       "id": "m01",
@@ -5550,7 +5679,7 @@ function renderSidebar() {
               <span class="tdot ${l.track}"></span>
               <span>${l.trackShort}</span>
               <span>·</span>
-              <span>${l.duration} мин${l.quiz ? " · 🧪 Тест" : ""}</span>
+              <span>${l.duration} мин${l.quiz ? (l.quiz.mode === "practice_only" ? " · ✍️ Тренажёр" : " · 🧪 Тест") : ""}</span>
             </div>
           </span>
         `;
@@ -5585,149 +5714,167 @@ function renderQuiz(l) {
   }
   const qAns = state.quiz[l.id] || {};
   const tAns = state.answers[l.id] || {};
+  const isPracticeOnly = qz.mode === "practice_only";
 
-  const thTotal = qz.theory.length;
+  const thTotal = (qz.theory || []).length;
   const thAnswered = Object.keys(qAns).length;
-  const thCorrect = qz.theory.filter((item, idx) => qAns[idx] === item.ans).length;
+  const thCorrect = (qz.theory || []).filter((item, idx) => qAns[idx] === item.ans).length;
 
   const prTotal = qz.practice.length;
   const prFilled = qz.practice.filter(item => ((tAns[item.id + "_rw"] || "").trim().length > 0)).length;
 
   const blocks = qz.blocks && qz.blocks.length ? qz.blocks : [{ id: "_all", num: "1", title: "Задания", sub: "", markers: "", replace: "" }];
 
-  box.innerHTML = `
-    <div class="quiz-tabs" role="tablist">
-      <button class="q-tab ${activeQuizTab === "cheat" ? "active" : ""}" data-qtab="cheat">📌 Шпаргалка</button>
-      <button class="q-tab ${activeQuizTab === "theory" ? "active" : ""}" data-qtab="theory">🧠 Часть 1 · Теория <span class="q-pill">${thCorrect}/${thTotal}</span></button>
-      <button class="q-tab ${activeQuizTab === "practice" ? "active" : ""}" data-qtab="practice">✍️ Часть 2 · Практика <span class="q-pill">${prFilled}/${prTotal}</span></button>
-    </div>
-
-    <div class="q-panel ${activeQuizTab === "cheat" ? "active" : ""}" id="qPanelCheat">
-      <div class="cs-box">${qz.cheatsheet}</div>
-      <div class="q-next-row">
-        <span style="font-size:12.5px;color:var(--ink-dim);">Запомнил 4 блока и слова-маркеры — иди в теорию.</span>
-        <button class="btn primary" id="btnStartTheory">Начать Часть 1 · Теория (${thTotal}) →</button>
-      </div>
-    </div>
-
-    <div class="q-panel ${activeQuizTab === "theory" ? "active" : ""}" id="qPanelTheory">
+  if (isPracticeOnly) {
+    box.innerHTML = `
       <div class="q-score-bar">
-        <span>Отвечено: <strong>${thAnswered} / ${thTotal}</strong> · Верно: <strong style="color:var(--green);">${thCorrect} / ${thTotal}</strong></span>
-        <button class="btn subtle" id="btnResetTheory" style="padding:4px 10px;font-size:12px;">↻ Пройти заново</button>
-      </div>
-      <div id="qTheoryList"></div>
-      <div class="q-next-row">
-        <button class="btn subtle" id="btnBackCheat">← К шпаргалке</button>
-        <button class="btn primary" id="btnToPractice">Перейти к Части 2 · Практика (${prTotal}) →</button>
-      </div>
-    </div>
-
-    <div class="q-panel ${activeQuizTab === "practice" ? "active" : ""}" id="qPanelPractice">
-      <div class="q-score-bar">
-        <span>Переформулировано: <strong>${prFilled} / ${prTotal}</strong></span>
+        <span>Выполнено: <strong id="prOnlyCount">${prFilled} / ${prTotal}</strong></span>
         <span style="font-size:12px;color:var(--ink-dim);font-weight:500;">Иди блок за блоком — любой ответ или блок можно скопировать на разбор</span>
       </div>
       <div id="qPracticeList"></div>
-      <div class="q-next-row">
-        <button class="btn subtle" id="btnBackTheory">← К теории</button>
+      <div class="q-next-row" style="justify-content:flex-end;">
         <button class="btn primary" id="btnCopyQuizReview">📋 Скопировать все ${prTotal} ответов на разбор</button>
       </div>
-    </div>
-  `;
-
-  box.querySelectorAll(".q-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-      activeQuizTab = tab.dataset.qtab;
-      renderQuiz(l);
+    `;
+    box.querySelector("#btnCopyQuizReview").addEventListener("click", () => {
+      document.getElementById("btnCopyReview").click();
     });
-  });
-  box.querySelector("#btnStartTheory").addEventListener("click", () => {
-    activeQuizTab = "theory";
-    renderQuiz(l);
-    document.getElementById("practiceSection").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-  box.querySelector("#btnBackCheat").addEventListener("click", () => { activeQuizTab = "cheat"; renderQuiz(l); });
-  box.querySelector("#btnToPractice").addEventListener("click", () => {
-    activeQuizTab = "practice";
-    renderQuiz(l);
-    document.getElementById("practiceSection").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-  box.querySelector("#btnBackTheory").addEventListener("click", () => { activeQuizTab = "theory"; renderQuiz(l); });
-  box.querySelector("#btnResetTheory").addEventListener("click", () => {
-    state.quiz[l.id] = {};
-    saveState();
-    renderQuiz(l);
-    renderSidebar();
-    showToast("Ответы теории сброшены — можно пройти заново!");
-  });
-  box.querySelector("#btnCopyQuizReview").addEventListener("click", () => {
-    document.getElementById("btnCopyReview").click();
-  });
+  } else {
+    box.innerHTML = `
+      <div class="quiz-tabs" role="tablist">
+        <button class="q-tab ${activeQuizTab === "cheat" ? "active" : ""}" data-qtab="cheat">📌 Шпаргалка</button>
+        <button class="q-tab ${activeQuizTab === "theory" ? "active" : ""}" data-qtab="theory">🧠 Часть 1 · Теория <span class="q-pill">${thCorrect}/${thTotal}</span></button>
+        <button class="q-tab ${activeQuizTab === "practice" ? "active" : ""}" data-qtab="practice">✍️ Часть 2 · Практика <span class="q-pill">${prFilled}/${prTotal}</span></button>
+      </div>
 
-  // Render Theory grouped sequentially by the 4 blocks
-  const tList = box.querySelector("#qTheoryList");
-  blocks.forEach(blk => {
-    const items = qz.theory
-      .map((item, idx) => ({ item, idx }))
-      .filter(x => blk.id === "_all" || x.item.block === blk.id);
-    if (!items.length) return;
-
-    const blkCorrect = items.filter(x => qAns[x.idx] === x.item.ans).length;
-    const wrap = document.createElement("div");
-    wrap.className = "q-block-wrap";
-
-    if (blk.id !== "_all") {
-      const head = document.createElement("div");
-      head.className = "q-block-head" + (blk.id === "b4" ? " is-wb" : "");
-      head.innerHTML = `
-        <div class="q-block-title">
-          <span class="q-block-title-l"><span class="cs-gnum ${blk.id === "b4" ? "cs-gnum-wb" : ""}">${blk.num}</span> Блок: ${blk.title}</span>
-          <span class="sprint-stat ${blkCorrect === items.length ? "all-done" : ""}">${blkCorrect}/${items.length}</span>
+      <div class="q-panel ${activeQuizTab === "cheat" ? "active" : ""}" id="qPanelCheat">
+        <div class="cs-box">${qz.cheatsheet}</div>
+        <div class="q-next-row">
+          <span style="font-size:12.5px;color:var(--ink-dim);">Запомнил 4 блока и пары «плохо → хорошо» — иди в теорию.</span>
+          <button class="btn primary" id="btnStartTheory">Начать Часть 1 · Теория (${thTotal}) →</button>
         </div>
-        <div class="q-block-sub">${blk.sub}</div>
-      `;
-      wrap.appendChild(head);
-    }
+      </div>
 
-    items.forEach(({ item, idx }) => {
-      const picked = qAns[idx];
-      const hasPicked = picked !== undefined;
-      const card = document.createElement("div");
-      card.className = "q-card";
-      let optsHtml = item.opts.map((opt, oi) => {
-        let cls = "q-opt";
-        if (hasPicked) {
-          if (oi === item.ans) cls += " correct";
-          else if (oi === picked && oi !== item.ans) cls += " wrong";
-        }
-        return `<button class="${cls}" data-q="${idx}" data-o="${oi}"><span class="q-opt-letter">${LETTERS[oi]}</span><span>${opt}</span></button>`;
-      }).join("");
-      let whyHtml = "";
-      if (hasPicked) {
-        const ok = picked === item.ans;
-        whyHtml = `<div class="q-why ${ok ? "" : "is-wrong"}"><strong>${ok ? "✓ Верно." : "✕ Не совсем (верный вариант — " + LETTERS[item.ans] + ")."}</strong> ${item.why}</div>`;
-      }
-      card.innerHTML = `
-        <div class="q-card-num">Вопрос ${idx + 1} из ${thTotal}</div>
-        <div class="q-card-text">${item.q}</div>
-        <div class="q-opts">${optsHtml}</div>
-        ${whyHtml}
-      `;
-      card.querySelectorAll(".q-opt").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (!state.quiz[l.id]) state.quiz[l.id] = {};
-          state.quiz[l.id][idx] = parseInt(btn.dataset.o, 10);
-          saveState();
-          renderQuiz(l);
-          renderSidebar();
-        });
+      <div class="q-panel ${activeQuizTab === "theory" ? "active" : ""}" id="qPanelTheory">
+        <div class="q-score-bar">
+          <span>Отвечено: <strong>${thAnswered} / ${thTotal}</strong> · Верно: <strong style="color:var(--green);">${thCorrect} / ${thTotal}</strong></span>
+          <button class="btn subtle" id="btnResetTheory" style="padding:4px 10px;font-size:12px;">↻ Пройти заново</button>
+        </div>
+        <div id="qTheoryList"></div>
+        <div class="q-next-row">
+          <button class="btn subtle" id="btnBackCheat">← К шпаргалке</button>
+          <button class="btn primary" id="btnToPractice">Перейти к Части 2 · Практика (${prTotal}) →</button>
+        </div>
+      </div>
+
+      <div class="q-panel ${activeQuizTab === "practice" ? "active" : ""}" id="qPanelPractice">
+        <div class="q-score-bar">
+          <span>Переформулировано: <strong>${prFilled} / ${prTotal}</strong></span>
+          <span style="font-size:12px;color:var(--ink-dim);font-weight:500;">Иди блок за блоком — любой ответ или блок можно скопировать на разбор</span>
+        </div>
+        <div id="qPracticeList"></div>
+        <div class="q-next-row">
+          <button class="btn subtle" id="btnBackTheory">← К теории</button>
+          <button class="btn primary" id="btnCopyQuizReview">📋 Скопировать все ${prTotal} ответов на разбор</button>
+        </div>
+      </div>
+    `;
+
+    box.querySelectorAll(".q-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeQuizTab = tab.dataset.qtab;
+        renderQuiz(l);
       });
-      wrap.appendChild(card);
     });
-    tList.appendChild(wrap);
-  });
+    box.querySelector("#btnStartTheory").addEventListener("click", () => {
+      activeQuizTab = "theory";
+      renderQuiz(l);
+      document.getElementById("practiceSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    box.querySelector("#btnBackCheat").addEventListener("click", () => { activeQuizTab = "cheat"; renderQuiz(l); });
+    box.querySelector("#btnToPractice").addEventListener("click", () => {
+      activeQuizTab = "practice";
+      renderQuiz(l);
+      document.getElementById("practiceSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    box.querySelector("#btnBackTheory").addEventListener("click", () => { activeQuizTab = "theory"; renderQuiz(l); });
+    box.querySelector("#btnResetTheory").addEventListener("click", () => {
+      state.quiz[l.id] = {};
+      saveState();
+      renderQuiz(l);
+      renderSidebar();
+      showToast("Ответы теории сброшены — можно пройти заново!");
+    });
+    box.querySelector("#btnCopyQuizReview").addEventListener("click", () => {
+      document.getElementById("btnCopyReview").click();
+    });
 
-  // Render Practice grouped sequentially by the 4 blocks + trigger-word hints + per-card & per-block Copy!
+    // Render Theory grouped sequentially by blocks
+    const tList = box.querySelector("#qTheoryList");
+    blocks.forEach(blk => {
+      const items = (qz.theory || [])
+        .map((item, idx) => ({ item, idx }))
+        .filter(x => blk.id === "_all" || x.item.block === blk.id);
+      if (!items.length) return;
+
+      const blkCorrect = items.filter(x => qAns[x.idx] === x.item.ans).length;
+      const wrap = document.createElement("div");
+      wrap.className = "q-block-wrap";
+
+      if (blk.id !== "_all") {
+        const isWb = blk.num === "🎯";
+        const head = document.createElement("div");
+        head.className = "q-block-head" + (isWb ? " is-wb" : "");
+        head.innerHTML = `
+          <div class="q-block-title">
+            <span class="q-block-title-l"><span class="cs-gnum ${isWb ? "cs-gnum-wb" : ""}">${blk.num}</span> Блок: ${blk.title}</span>
+            <span class="sprint-stat ${blkCorrect === items.length ? "all-done" : ""}">${blkCorrect}/${items.length}</span>
+          </div>
+          <div class="q-block-sub">${blk.sub}</div>
+        `;
+        wrap.appendChild(head);
+      }
+
+      items.forEach(({ item, idx }) => {
+        const picked = qAns[idx];
+        const hasPicked = picked !== undefined;
+        const card = document.createElement("div");
+        card.className = "q-card";
+        let optsHtml = item.opts.map((opt, oi) => {
+          let cls = "q-opt";
+          if (hasPicked) {
+            if (oi === item.ans) cls += " correct";
+            else if (oi === picked && oi !== item.ans) cls += " wrong";
+          }
+          return `<button class="${cls}" data-q="${idx}" data-o="${oi}"><span class="q-opt-letter">${LETTERS[oi]}</span><span>${opt}</span></button>`;
+        }).join("");
+        let whyHtml = "";
+        if (hasPicked) {
+          const ok = picked === item.ans;
+          whyHtml = `<div class="q-why ${ok ? "" : "is-wrong"}"><strong>${ok ? "✓ Верно." : "✕ Не совсем (верный вариант — " + LETTERS[item.ans] + ")."}</strong> ${item.why}</div>`;
+        }
+        card.innerHTML = `
+          <div class="q-card-num">Вопрос ${idx + 1} из ${thTotal}</div>
+          <div class="q-card-text">${item.q}</div>
+          <div class="q-opts">${optsHtml}</div>
+          ${whyHtml}
+        `;
+        card.querySelectorAll(".q-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (!state.quiz[l.id]) state.quiz[l.id] = {};
+            state.quiz[l.id][idx] = parseInt(btn.dataset.o, 10);
+            saveState();
+            renderQuiz(l);
+            renderSidebar();
+          });
+        });
+        wrap.appendChild(card);
+      });
+      tList.appendChild(wrap);
+    });
+  }
+
+  // Render Practice grouped sequentially by blocks + analogy + Bad/Good pair + per-card & per-block Copy!
   const pList = box.querySelector("#qPracticeList");
   let globalPrIdx = 0;
   blocks.forEach(blk => {
@@ -5739,15 +5886,20 @@ function renderQuiz(l) {
     wrap.className = "q-block-wrap";
 
     if (blk.id !== "_all") {
+      const isWb = blk.num === "🎯";
       const head = document.createElement("div");
-      head.className = "q-block-head" + (blk.id === "b4" ? " is-wb" : "");
+      head.className = "q-block-head" + (isWb ? " is-wb" : "");
       head.innerHTML = `
         <div class="q-block-title">
-          <span class="q-block-title-l"><span class="cs-gnum ${blk.id === "b4" ? "cs-gnum-wb" : ""}">${blk.num}</span> Навык: ${blk.title}</span>
+          <span class="q-block-title-l"><span class="cs-gnum ${isWb ? "cs-gnum-wb" : ""}">${blk.num}</span> Навык: ${blk.title}</span>
           <span class="sprint-stat ${blkFilled === items.length ? "all-done" : ""}" id="blkStat_${blk.id}">${blkFilled}/${items.length}</span>
         </div>
         <div class="q-block-sub">${blk.sub}</div>
-        <div class="cs-pair" style="margin-bottom:0;"><div class="cs-bad"><strong>❌ Плохо (слова-ловушки):</strong> ${blk.markers}</div><div class="cs-good"><strong>✅ Хорошо (готовые формулировки):</strong> ${blk.replace}</div></div>
+        ${blk.analogy ? `<div class="cs-analogy ${isWb ? "cs-analogy-wb" : ""}" style="margin-bottom:8px;">${blk.analogy}</div>` : ""}
+        <div class="cs-pair" style="margin-bottom:0;">
+          <div class="cs-bad"><strong>❌ Плохо (как не надо):</strong> ${blk.markers}</div>
+          <div class="cs-good"><strong>✅ Хорошо (как надо):</strong> ${blk.replace}</div>
+        </div>
       `;
       wrap.appendChild(head);
     }
@@ -5759,26 +5911,30 @@ function renderQuiz(l) {
       card.className = "q-card";
       const trapKey = item.id + "_trap";
       const rwKey = item.id + "_rw";
+      const lbl1 = item.label1 || "1. В чём ловушка?";
+      const ph1 = item.ph1 || "Коротко в 1 фразу…";
+      const lbl2 = item.label2 || "2. Твоя переформулировка (1–2 сильных вопроса)";
+      const ph2 = item.ph2 || "Как спросишь про прошлое и реальные факты?";
       card.innerHTML = `
         <div class="q-card-num">Практика ${blk.num}.${localIdx + 1} (шаг ${cardNum} из ${prTotal})</div>
-        ${item.marker ? `<div class="pr-marker-tag">👀 Маркер: ${item.marker}</div>` : ""}
+        ${item.marker ? `<div class="pr-marker-tag">👀 Фокус: ${item.marker}</div>` : ""}
         <div class="pr-ctx"><strong>Контекст:</strong> ${item.context}</div>
         <div class="pr-bad">${item.bad}</div>
         <div class="field" style="margin-bottom:10px;">
-          <label for="ta_${l.id}_${trapKey}">1. В чём ловушка?</label>
-          <textarea class="pr-ta-sm" id="ta_${l.id}_${trapKey}" placeholder="Коротко в 1 фразу…"></textarea>
+          <label for="ta_${l.id}_${trapKey}">${lbl1}</label>
+          <textarea class="pr-ta-sm" id="ta_${l.id}_${trapKey}" placeholder="${ph1}"></textarea>
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label for="ta_${l.id}_${rwKey}">2. Твоя переформулировка (1–2 сильных вопроса)</label>
-          <textarea class="pr-ta-md" id="ta_${l.id}_${rwKey}" placeholder="Как спросишь про прошлое и реальные факты?"></textarea>
+          <label for="ta_${l.id}_${rwKey}">${lbl2}</label>
+          <textarea class="pr-ta-md" id="ta_${l.id}_${rwKey}" placeholder="${ph2}"></textarea>
         </div>
         <div class="pr-card-actions">
           <button class="pr-rev-btn" type="button">▸ Показать разбор и эталон</button>
           <button class="btn subtle pr-copy-one" type="button" style="padding:5px 10px;font-size:12px;">📋 Скопировать ответ</button>
         </div>
         <div class="pr-rev-box">
-          <div style="margin-bottom:6px;"><strong>Ловушка:</strong> ${item.trap}</div>
-          <div><strong>Сильная переформулировка:</strong> ${item.example}</div>
+          <div style="margin-bottom:6px;"><strong>Суть / ловушка:</strong> ${item.trap}</div>
+          <div><strong>Сильный ориентир:</strong> ${item.example}</div>
         </div>
       `;
       const ta1 = card.querySelector(`#ta_${l.id}_${trapKey}`);
@@ -5792,6 +5948,8 @@ function renderQuiz(l) {
         const cnt = qz.practice.filter(x => ((state.answers[l.id][x.id + "_rw"] || "").trim().length > 0)).length;
         const pill = box.querySelector('[data-qtab="practice"] .q-pill');
         if (pill) pill.textContent = `${cnt}/${prTotal}`;
+        const prOnly = box.querySelector('#prOnlyCount');
+        if (prOnly) prOnly.textContent = `${cnt} / ${prTotal}`;
         const bCnt = items.filter(x => ((state.answers[l.id][x.id + "_rw"] || "").trim().length > 0)).length;
         const bEl = box.querySelector(`#blkStat_${blk.id}`);
         if (bEl) {
@@ -5814,7 +5972,7 @@ function renderQuiz(l) {
         const curAns = state.answers[l.id] || {};
         const tr = (curAns[trapKey] || "— (не заполнено)").trim();
         const rw = (curAns[rwKey] || "— (не заполнено)").trim();
-        const txt = `Разбери, пожалуйста, мой ответ из Урока ${l.seq} (Блок «${blk.title}», Практика ${blk.num}.${localIdx + 1}):\n\nКонтекст: ${item.context}\nИсходный вопрос: ${item.bad}\n\n1. В чём ловушка (мой ответ): ${tr}\n2. Моя переформулировка: ${rw}\n\nСкажи коротко: на какие слова-маркеры я правильно отреагировал, где ещё можно усилить формулировку (если можно — через аналогию) и дай 1 докрученный вариант.`;
+        const txt = `Разбери, пожалуйста, мой ответ из Урока ${l.seq} («${l.title}», Блок «${blk.title}», Практика ${blk.num}.${localIdx + 1}):\n\nКонтекст: ${item.context}\nЗадание: ${item.bad}\n\n${lbl1}: ${tr}\n${lbl2}: ${rw}\n\nСкажи коротко: что получилось сильно, где ещё можно докрутить логику или формулировку (если можно — через аналогию) и дай 1 усиленный вариант.`;
         copyText(txt, `Ответ ${blk.num}.${localIdx + 1} скопирован — вставляй в чат!`);
       });
 
@@ -5831,9 +5989,9 @@ function renderQuiz(l) {
         items.forEach((item, i) => {
           const tr = (curAns[item.id + "_trap"] || "—").trim();
           const rw = (curAns[item.id + "_rw"] || "— (не заполнено)").trim();
-          body += `\n${blk.num}.${i + 1}. ${item.bad}\n   - Контекст: ${item.context}\n   - Ловушка (мой ответ): ${tr}\n   - Моя переформулировка: ${rw}\n`;
+          body += `\n${blk.num}.${i + 1}. ${item.bad}\n   - Контекст: ${item.context}\n   - ${item.label1 || "Ловушка"}: ${tr}\n   - ${item.label2 || "Мой ответ"}: ${rw}\n`;
         });
-        const txt = `Разбери, пожалуйста, мой Блок «${blk.title}» из Урока ${l.seq} («${l.title}»):${body}\nДай спокойный разбор по каждому пункту: что сработало, на какие слова-маркеры обратить внимание и как докрутить слабые места (с аналогиями).`;
+        const txt = `Разбери, пожалуйста, мой Блок «${blk.title}» из Урока ${l.seq} («${l.title}»):${body}\nДай спокойный разбор по каждому пункту: что сработало, где усилить (с аналогиями) и 1 конкретный пример докрутки.`;
         copyText(txt, `Весь блок «${blk.title}» скопирован — вставляй в чат!`);
       });
       wrap.appendChild(foot);
@@ -5875,6 +6033,7 @@ function selectLesson(seq, scrollTop) {
   const goQBtn = document.getElementById("btnGoQuiz");
   trBtn.style.display = showTr ? "inline-flex" : "none";
   goQBtn.style.display = l.quiz ? "inline-flex" : "none";
+  if (l.quiz) goQBtn.textContent = l.quiz.mode === "practice_only" ? "✍️ Перейти к практике ↓" : "🧪 Шпаргалка и тест ↓";
   document.getElementById("lesActions").style.display = (l.url || showTr || l.quiz) ? "flex" : "none";
 
   document.getElementById("lesTask").innerHTML = l.task;
@@ -6028,8 +6187,8 @@ function buildMarkdown() {
       lines.push("");
       if (l.quiz) {
         const qAns = (state.quiz && state.quiz[l.id]) || {};
-        const ok = l.quiz.theory.filter((x, i) => qAns[i] === x.ans).length;
-        lines.push(`### Часть 1 · Теория: ${ok} / ${l.quiz.theory.length} (отвечено ${Object.keys(qAns).length})`);
+        const ok = (l.quiz.theory || []).filter((x, i) => qAns[i] === x.ans).length;
+        if ((l.quiz.theory || []).length > 0) lines.push(`### Часть 1 · Теория: ${ok} / ${l.quiz.theory.length} (отвечено ${Object.keys(qAns).length})`);
         lines.push("");
         let anyPr = false;
         l.quiz.practice.forEach((item, idx) => {
@@ -6090,8 +6249,8 @@ function openJournal() {
     card.className = "journal-entry";
     let h = `<h4>${state.done[l.id] ? "✅" : "📝"} Урок ${l.seq}. ${l.title} (${l.trackIcon} ${l.trackShort})</h4>`;
     if (l.quiz) {
-      const ok = l.quiz.theory.filter((x, i) => qAns[i] === x.ans).length;
-      h += `<div class="journal-qa"><b>Часть 1 · Теория</b><div>Верно: ${ok} из ${l.quiz.theory.length} (отвечено ${qCnt})</div></div>`;
+      const ok = (l.quiz.theory || []).filter((x, i) => qAns[i] === x.ans).length;
+      if ((l.quiz.theory || []).length > 0) h += `<div class="journal-qa"><b>Часть 1 · Теория</b><div>Верно: ${ok} из ${l.quiz.theory.length} (отвечено ${qCnt})</div></div>`;
       filled.forEach((item, i) => {
         const safe = (((ans[item.id + "_trap"] ? "Ловушка: " + ans[item.id + "_trap"] + "\n" : "") + (ans[item.id + "_rw"] || "")).trim()).replace(/</g, "&lt;").replace(/>/g, "&gt;");
         h += `<div class="journal-qa"><b>Практика ${i + 1} · ${item.context}</b><div>${safe}</div></div>`;
@@ -6222,11 +6381,11 @@ document.getElementById("btnCopyReview").addEventListener("click", () => {
   let body = "";
   if (l.quiz) {
     const qAns = (state.quiz && state.quiz[l.id]) || {};
-    const ok = l.quiz.theory.filter((x, i) => qAns[i] === x.ans).length;
+    const ok = (l.quiz.theory || []).filter((x, i) => qAns[i] === x.ans).length;
     const missed = l.quiz.theory
       .map((x, i) => (qAns[i] !== undefined && qAns[i] !== x.ans) ? `Вопрос ${i + 1}: выбрал ${LETTERS[qAns[i]]} (верно ${LETTERS[x.ans]})` : null)
       .filter(Boolean);
-    body += `\n### Часть 1 · Теория: ${ok} из ${l.quiz.theory.length}`;
+    if ((l.quiz.theory || []).length > 0) body += `\n### Часть 1 · Теория: ${ok} из ${l.quiz.theory.length}`;
     if (missed.length) body += `\nОшибки: ${missed.join("; ")}`;
     body += `\n\n### Часть 2 · Практика переформулировки`;
     l.quiz.practice.forEach((item, idx) => {
