@@ -7321,7 +7321,7 @@ function selectWbLesson(seq, scrollTop) {
     <p class="wb-why">${l.why}</p>
 
     <div class="wb-read-card">
-      <div class="wb-sec-label">1. Разбор темы (2–3 минуты)</div>
+      <div class="wb-sec-label">Разбор темы (2–3 минуты)</div>
       <p class="q-guide-crit">${l.criterion}</p>
       <p class="q-guide-analogy"><strong>Аналогия:</strong> ${l.analogy}</p>
 
@@ -7332,46 +7332,7 @@ function selectWbLesson(seq, scrollTop) {
         ${pairsHtml}
       </div>
     </div>
-
-    <div class="wb-action-card">
-      <div class="wb-sec-label">${l.is_mock ? "2. Короткий прогон с другом / женой" : (l.is_check ? "2. Проверочная работа модуля в FigJam (15–20 мин)" : "2. Одно короткое задание в FigJam (10–15 мин)")}</div>
-      <div class="wb-body" style="margin:6px 0 14px;padding-top:0;border-top:none;">${l.figjam_task}</div>
-
-      <div class="wb-action-btns">
-        <button class="btn primary" id="btnWbMentor">${l.is_mock ? "💬 Разобрать итоги прогона в чате" : (l.is_check ? "💬 Сдать зачёт модуля в чате" : "💬 Закрепить и разобрать в чате")}</button>
-        ${l.is_mock ? `<button class="btn subtle" id="btnWbFriendCard">🎭 Слепая карточка для друга / жены</button>` : ""}
-      </div>
-
-      <div class="fj-done-box">
-        <div class="fj-done-title">Когда можно ставить галочку и идти дальше</div>
-        <div style="font-size:13.4px;line-height:1.5;color:var(--ink);">${l.done_criteria}</div>
-      </div>
-
-      <div class="wb-note-box">
-        <label for="wbNoteInput">Мои заметки / ссылка на фрейм в FigJam (необязательно)</label>
-        <textarea id="wbNoteInput" placeholder="Запиши сюда свою формулу или ссылку на доску…"></textarea>
-      </div>
-    </div>
   `;
-
-  view.querySelector("#btnWbMentor").addEventListener("click", () => {
-    copyText(l.mentor_prompt, "Промпт для закрепления скопирован — вставляй в чат!");
-  });
-  const friendBtn = view.querySelector("#btnWbFriendCard");
-  if (friendBtn) {
-    friendBtn.addEventListener("click", () => {
-      const p = `Сделай для меня «слепую» карточку ведущего (для жены или друга, без дизайн-жаргона) под микро-шаг ${l.code} «${l.title}» (${mod.title}). Включи: 1) Стартовую фразу вслух; 2) Скрытые факты (выдавать только в ответ на мои вопросы); 3) Подсказки по таймингу; 4) Простой чек-лист из 5 пунктов. Оформи так, чтобы я мог не читая переслать её партнёру.`;
-      copyText(p, "Запрос на слепую карточку скопирован — вставляй в чат!");
-    });
-  }
-  const ta = view.querySelector("#wbNoteInput");
-  ta.value = (state.wbNotes && state.wbNotes[l.id]) || "";
-  ta.addEventListener("input", () => {
-    if (!state.wbNotes) state.wbNotes = {};
-    state.wbNotes[l.id] = ta.value;
-    saveState();
-    renderWbSidebar();
-  });
 
   const btnMain = document.getElementById("btnCompleteNext");
   const isLast = l.seq === WB_COURSE.skills.length;
